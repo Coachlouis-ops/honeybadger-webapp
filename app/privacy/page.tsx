@@ -1,107 +1,61 @@
+import type { Metadata } from "next";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Privacy",
+  description:
+    "How Honey Badger Technologies uses the details you send on the contact form, and how to see, correct, or delete them.",
+  alternates: { canonical: "/privacy" },
+};
+
 export default function PrivacyPage() {
   return (
-    <main className="bg-[#0b071d] text-white px-6 py-16 max-w-4xl mx-auto">
-
-      <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
-
-      <p className="text-gray-400 mb-6">
-        This Privacy Policy explains how Honey Badger Technologies PTY LTD collects, uses,
-        and protects your information when you interact with our websites, platforms, and services.
-      </p>
-
-      {/* ================= DATA COLLECTION ================= */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">1. Information We Collect</h2>
-        <p className="text-gray-300">
-          We may collect personal information including your name, email address, and any
-          information submitted through contact forms or platform usage.
+    <section className="section">
+      <div className="wrap prose">
+        <h1>Privacy</h1>
+        <p>
+          {site.legalName} (registration {site.registration}) respects the
+          Protection of Personal Information Act (POPIA). This note is about
+          this website.
         </p>
-      </section>
-
-      {/* ================= HOW DATA IS USED ================= */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">2. How We Use Information</h2>
-        <p className="text-gray-300">
-          Your information is used to provide services, respond to enquiries, improve platform
-          performance, and communicate important updates related to our services.
+        <h2>What you can send us</h2>
+        <p>
+          If you use the contact form, we receive the name, email, phone,
+          company, topic, and message you type, and a record that you agreed we
+          may use those details to reply. You choose what to write.
         </p>
-      </section>
-
-      {/* ================= EMAIL HANDLING ================= */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">3. Email Communication</h2>
-        <p className="text-gray-300">
-          We use secure third-party services such as Resend to send transactional and
-          communication emails. Your email information is not sold or shared for marketing purposes.
+        <p>
+          Please do not send banking details or an identity number. This form
+          does not ask for them, and we do not want them here.
         </p>
-      </section>
-
-      {/* ================= PAYMENTS ================= */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">4. Payments</h2>
-        <p className="text-gray-300">
-          Payments on our platforms are handled by secure third-party providers such as Stripe
-          and PayFast. Honey Badger Technologies does not store full payment card details.
+        <h2>How we use it</h2>
+        <p>
+          We use these details to read your message and to contact you about
+          it. We will not sell this information, and we will not use it for
+          anything else without a lawful reason.
         </p>
-      </section>
-
-      {/* ================= DATA STORAGE ================= */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">5. Data Storage</h2>
-        <p className="text-gray-300">
-          Data is securely stored using cloud-based infrastructure including databases and
-          services such as Firebase. We take reasonable steps to protect your data from
-          unauthorized access or misuse.
+        <p>
+          The message is emailed to {site.email} so we can reply. We do not use
+          this site to follow you around the web.
         </p>
-      </section>
-
-      {/* ================= COOKIES ================= */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">6. Cookies</h2>
-        <p className="text-gray-300">
-          Our website uses cookies to enhance user experience, analyse traffic, and improve
-          functionality. By using our site, you consent to the use of cookies.
+        <h2>See, correct, or delete your details</h2>
+        <p>
+          You can ask to see, correct, or delete your details, or withdraw your
+          consent, by emailing{" "}
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
-      </section>
-
-      {/* ================= USER RIGHTS ================= */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">7. Your Rights</h2>
-        <p className="text-gray-300">
-          You may request access, correction, or deletion of your personal information at any time
-          by contacting us directly.
+        <h2>Contact</h2>
+        <p>
+          {site.address}
+          <br />
+          Email <a href={`mailto:${site.email}`}>{site.email}</a>
+          <br />
+          WhatsApp{" "}
+          <a href={site.whatsappHref} rel="noopener noreferrer">
+            {site.whatsappDisplay}
+          </a>
         </p>
-      </section>
-
-      {/* ================= THIRD PARTIES ================= */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">8. Third-Party Services</h2>
-        <p className="text-gray-300">
-          Our platforms may integrate with third-party services for functionality and performance.
-          These services have their own privacy policies and terms.
-        </p>
-      </section>
-
-      {/* ================= CONTACT ================= */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">9. Contact</h2>
-        <p className="text-gray-300">
-          For any privacy-related queries, please contact us at:
-        </p>
-        <p className="text-purple-400 mt-2">
-          info@honeybadgertech.com
-        </p>
-      </section>
-
-      {/* ================= LEGAL ================= */}
-      <section>
-        <h2 className="text-2xl font-bold mb-4">10. Updates</h2>
-        <p className="text-gray-300">
-          We may update this Privacy Policy from time to time. Continued use of our services
-          constitutes acceptance of any changes.
-        </p>
-      </section>
-
-    </main>
+      </div>
+    </section>
   );
 }
