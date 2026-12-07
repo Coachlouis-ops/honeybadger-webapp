@@ -28,7 +28,7 @@ export function ShopCard({
 
   return (
     <article className={`card ${accent}`}>
-      <ProductPhoto item={item} name={copy.name} />
+      <ProductPhoto item={item} alt={copy.image_alt || copy.name} />
       <div className="card-body">
         <div className="card-title">
           <h3>{copy.name}</h3>

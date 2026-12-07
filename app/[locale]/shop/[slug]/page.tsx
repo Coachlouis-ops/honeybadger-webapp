@@ -60,7 +60,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
   return (
     <section className="section">
       <div className="wrap product-layout">
-        <ProductPhoto item={item} name={copy.name} />
+        <ProductPhoto item={item} alt={copy.image_alt || copy.name} wide />
         <div className="product-copy">
           <nav className="crumb" aria-label={t("aria.breadcrumb")}>
             <Link href="/shop">{t("nav.shop")}</Link>

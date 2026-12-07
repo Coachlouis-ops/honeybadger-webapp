@@ -23,6 +23,7 @@ export type ShopItem = {
   description: string;
   image: string;
   image_ready: boolean;
+  image_alt?: string;
   named_with_permission: boolean;
   apply_enabled: boolean;
   category: ShopCategory;
@@ -39,8 +40,10 @@ export const shopItems: readonly ShopItem[] = [
     sort_order: 1,
     name: "Multi-supplier search",
     description: "Search and compare across many suppliers.",
-    image: "/shop/01-multi-supplier.jpg",
-    image_ready: false,
+    image: "/shop/01-multi-supplier.webp",
+    image_ready: true,
+    image_alt:
+      "A laptop on a desk showing a furniture search, with tiles for searching, comparing suppliers, and asking for information.",
     named_with_permission: false,
     apply_enabled: false,
     category: "shops",
@@ -58,8 +61,10 @@ export const shopItems: readonly ShopItem[] = [
     name: "Company management system",
     description:
       "A closed-loop company management system, with smart automation from the first lead to the final invoice.",
-    image: "/shop/02-company-management.jpg",
-    image_ready: false,
+    image: "/shop/02-company-management.webp",
+    image_ready: true,
+    image_alt:
+      "A dark screen for leads, quotes, invoices, stock, visits, sales and cashflow, next to a person in a suit.",
     named_with_permission: false,
     apply_enabled: false,
     category: "business_systems",
@@ -78,8 +83,10 @@ export const shopItems: readonly ShopItem[] = [
     sort_order: 3,
     name: "Complete business system",
     description: "A complete business system in one desktop app.",
-    image: "/shop/03-complete-business-system.jpg",
-    image_ready: false,
+    image: "/shop/03-complete-business-system.webp",
+    image_ready: true,
+    image_alt:
+      "A laptop showing charts for sales, stock and a map, next to tiles for marketing, sales, finance and stock.",
     named_with_permission: false,
     apply_enabled: false,
     category: "business_systems",
@@ -96,8 +103,10 @@ export const shopItems: readonly ShopItem[] = [
     sort_order: 4,
     name: "Industrial catalogue with quote cart",
     description: "An industrial catalogue with a quote cart.",
-    image: "/shop/04-industrial-catalogue.jpg",
-    image_ready: false,
+    image: "/shop/04-industrial-catalogue.webp",
+    image_ready: true,
+    image_alt:
+      "Bearings, gears and a chain on a bench, next to a phone showing a parts catalogue and a quote cart.",
     named_with_permission: false,
     apply_enabled: false,
     category: "shops",
@@ -114,8 +123,10 @@ export const shopItems: readonly ShopItem[] = [
     sort_order: 5,
     name: "Branded storefront app",
     description: "A branded storefront app.",
-    image: "/shop/05-branded-storefront.jpg",
-    image_ready: false,
+    image: "/shop/05-branded-storefront.webp",
+    image_ready: true,
+    image_alt:
+      "A phone showing a furniture shop with sofas, beds and dining, next to a leather sofa in a room.",
     named_with_permission: false,
     apply_enabled: false,
     category: "shops",
@@ -240,6 +251,28 @@ export const shopItems: readonly ShopItem[] = [
     ],
     note: "This one is still a private preview. It is not a public launch, and applications are not open.",
   },
+  {
+    slug: "company-product-catalogue",
+    sort_order: 12,
+    name: "Company product catalogue",
+    description: "A company product catalogue with search and a quote request.",
+    image: "/shop/12-company-product-catalogue.webp",
+    image_ready: true,
+    image_alt:
+      "A phone showing products by category, with search and a quote request, next to headphones, shoes and a drill.",
+    named_with_permission: false,
+    apply_enabled: false,
+    category: "shops",
+    built_for:
+      "Any company that wants its products online by category, so a buyer can search and ask for a quote.",
+    detail:
+      "In plain terms: the products are shown by category, a buyer can search, and they can ask for a quote.",
+    also_works_for: [
+      "A wholesaler",
+      "A factory with a product range",
+      "A shop that sells more than one kind of product",
+    ],
+  },
 ];
 
 const allowedStatus = new Set<ShopStatus>(["in_development", "coming_soon"]);
@@ -275,6 +308,7 @@ export function localizedShopItem(item: ShopItem, locale: string): LocalizedShop
       also_works_for: item.also_works_for,
       detail: item.detail,
       note: item.note,
+      image_alt: item.image_alt,
     };
   }
   const af = shopCopyAf[item.slug];
@@ -286,6 +320,7 @@ export function localizedShopItem(item: ShopItem, locale: string): LocalizedShop
     also_works_for: af?.also_works_for ?? item.also_works_for,
     detail: af?.detail ?? item.detail,
     note: af?.note ?? item.note,
+    image_alt: af?.image_alt ?? item.image_alt,
   };
 }
 

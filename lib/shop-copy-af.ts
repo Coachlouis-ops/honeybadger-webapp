@@ -5,12 +5,15 @@ export type ShopAfCopy = {
   also_works_for: readonly string[];
   detail?: string;
   note?: string;
+  image_alt?: string;
 };
 
 export const shopCopyAf: Record<string, ShopAfCopy> = {
   "multi-supplier-search": {
     name: "Soek oor baie verskaffers",
     description: "Soek en vergelyk oor baie verskaffers heen.",
+    image_alt:
+      "’n Skootrekenaar op ’n tafel wat ’n meubelsoektog wys, met teëls om te soek, verskaffers te vergelyk, en inligting te vra.",
     built_for:
       "’n Soektog vir meubels en huishoudelike goed, waar ’n koper produkte van meer as een verskaffer op een plek kan filter en vergelyk.",
     also_works_for: ["Boumateriaal", "Motoronderdele", "Landbougereedskap"],
@@ -19,6 +22,8 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
     name: "Maatskappybestuurstelsel",
     description:
       "’n Toe-lus maatskappybestuurstelsel, met slim outomatisering van die eerste navraag tot die finale faktuur.",
+    image_alt:
+      "’n Donker skerm vir navrae, kwotasies, fakture, voorraad, besoeke, verkope en kontantvloei, langs ’n persoon in ’n pak.",
     detail:
       "In gewone woorde: die werk loop van die eerste navraag tot by die finale faktuur, in een stelsel.",
     built_for:
@@ -32,6 +37,8 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   "complete-business-system": {
     name: "Volledige besigheidstelsel",
     description: "’n Volledige besigheidstelsel in een rekenaarprogram.",
+    image_alt:
+      "’n Skootrekenaar met grafieke vir verkope, voorraad en ’n kaart, langs teëls vir bemarking, verkope, finansies en voorraad.",
     built_for:
       "Verkope, voorraad, aflewerings en die boeke, saam in een rekenaarstelsel.",
     also_works_for: [
@@ -43,6 +50,8 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   "industrial-catalogue": {
     name: "Nywerheidskatalogus met kwotasie-mandjie",
     description: "’n Nywerheidskatalogus met ’n kwotasie-mandjie.",
+    image_alt:
+      "Laers, ratte en ’n ketting op ’n bank, langs ’n foon wat ’n onderdelekatalogus en ’n kwotasie-mandjie wys.",
     built_for:
       "’n Handel in laers en kragoordrag, sodat ’n koper ’n onderdeel kan kry en ’n kwotasie kan vra.",
     also_works_for: [
@@ -54,6 +63,8 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   "branded-storefront-app": {
     name: "Handelsmerk-winkeltoep",
     description: "’n Handelsmerk-winkeltoep.",
+    image_alt:
+      "’n Foon wat ’n meubelwinkel wys, met banke, beddens en eetkamermeubels, langs ’n leerbank in ’n kamer.",
     built_for:
       "’n Meubelkoper wat ’n handelsmerk-katalogus op ’n foon wil blaai en ’n navraag wil stuur.",
     also_works_for: [
@@ -129,6 +140,21 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
       "Krieket of hokkie",
       "’n Skool- of klubpad in ’n ander sport",
       "Enige sport waar jong spelers deur talentoekers gesien moet word",
+    ],
+  },
+  "company-product-catalogue": {
+    name: "Maatskappy-produkkatalogus",
+    description: "’n Maatskappy-produkkatalogus met soek en ’n kwotasieversoek.",
+    image_alt:
+      "’n Foon wat produkte volgens kategorie wys, met soek en ’n kwotasieversoek, langs oorfone, skoene en ’n boor.",
+    detail:
+      "In gewone woorde: die produkte word volgens kategorie gewys, ’n koper kan soek, en hulle kan ’n kwotasie vra.",
+    built_for:
+      "Enige maatskappy wat sy produkte aanlyn volgens kategorie wil wys, sodat ’n koper kan soek en ’n kwotasie kan vra.",
+    also_works_for: [
+      "’n Groothandel",
+      "’n Fabriek met ’n produkreeks",
+      "’n Winkel wat meer as een soort produk verkoop",
     ],
   },
 };
