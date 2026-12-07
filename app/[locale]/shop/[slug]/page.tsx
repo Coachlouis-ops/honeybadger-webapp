@@ -73,6 +73,16 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
           <h1>{copy.name}</h1>
           <p className="core">{copy.description}</p>
           {copy.detail ? <p>{copy.detail}</p> : null}
+          {copy.features && copy.features.length > 0 ? (
+            <>
+              <h2>{t("product.features")}</h2>
+              <ul>
+                {copy.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </>
+          ) : null}
           <h2>{t("product.builtFor")}</h2>
           <p>{copy.built_for}</p>
           <h2>{t("product.also")}</h2>

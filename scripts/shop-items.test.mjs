@@ -11,6 +11,14 @@ test("the supplier marketplace is not in the shop", () => {
   assert.equal(af.includes("Verskaffersmark"), false);
 });
 
+test("the old player development item is not in the shop", () => {
+  assert.equal(items.includes("player-development-app"), false);
+  assert.equal(af.includes("player-development-app"), false);
+  assert.equal(items.includes("sport-management-talent-agency"), true);
+  assert.equal(af.includes("sport-management-talent-agency"), true);
+  assert.equal(/Badger Sports|SA Badger/i.test(items + af), false);
+});
+
 test("the shop list has 12 items and every apply switch is off", () => {
   const slugs = [...items.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
   assert.equal(slugs.length, 12);

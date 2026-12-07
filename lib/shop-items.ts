@@ -12,6 +12,7 @@ export type ShopCategory =
   | "business_systems"
   | "shops"
   | "local"
+  | "sport"
   | "coming_soon";
 
 export type ShopStatus = "in_development" | "coming_soon";
@@ -30,6 +31,7 @@ export type ShopItem = {
   status?: ShopStatus;
   built_for: string;
   also_works_for: readonly string[];
+  features?: readonly string[];
   detail?: string;
   note?: string;
 };
@@ -220,24 +222,30 @@ export const shopItems: readonly ShopItem[] = [
     ],
   },
   {
-    slug: "player-development-app",
+    slug: "sport-management-talent-agency",
     sort_order: 10,
-    name: "Player development app",
-    description: "Player development, plus profiles that can be seen by scouts.",
-    image: "/shop/11-player-development.jpg",
-    image_ready: false,
+    name: "Sport management and talent agency system",
+    description: "Develop, represent, manage and grow your athletes in one system.",
+    image: "/shop/14-sport-management.webp",
+    image_ready: true,
+    image_alt:
+      "Athletes on a sports field, next to a list of player development, talent, contracts, teams and scouting.",
     named_with_permission: false,
     apply_enabled: false,
-    category: "coming_soon",
-    status: "coming_soon",
-    built_for:
-      "Players who want to develop, keep a profile, and be seen by scouts. It was first shaped for rugby players. The app is still a private preview, not a public launch.",
-    also_works_for: [
-      "Cricket or hockey",
-      "A school or club pathway in another sport",
-      "Any sport where young players need to be seen by scouts",
+    category: "sport",
+    built_for: "Sports academies, talent agencies, clubs and schools.",
+    features: [
+      "Player profiles with fitness test results (sprints, endurance, strength, jumps) turned into a simple score out of 10",
+      "Rankings by age group and position, with privacy controls",
+      "Video highlights linked to test results",
+      "Training, food and recovery plans for each position",
+      "Checked scouts and coaches can search for talent; all contact goes through the agency",
+      "Parent approval and controls for under-18 players",
+      "Book tours and camps online",
+      "Team kit shop with cart and delivery",
+      "News and updates",
     ],
-    note: "This one is still a private preview. It is not a public launch, and applications are not open.",
+    also_works_for: ["A sports academy", "A talent agency", "A club", "A school"],
   },
   {
     slug: "company-product-catalogue",
@@ -317,6 +325,7 @@ export function localizedShopItem(item: ShopItem, locale: string): LocalizedShop
       description: item.description,
       built_for: item.built_for,
       also_works_for: item.also_works_for,
+      features: item.features,
       detail: item.detail,
       note: item.note,
       image_alt: item.image_alt,
@@ -329,6 +338,7 @@ export function localizedShopItem(item: ShopItem, locale: string): LocalizedShop
     description: af?.description ?? item.description,
     built_for: af?.built_for ?? item.built_for,
     also_works_for: af?.also_works_for ?? item.also_works_for,
+    features: af?.features ?? item.features,
     detail: af?.detail ?? item.detail,
     note: af?.note ?? item.note,
     image_alt: af?.image_alt ?? item.image_alt,

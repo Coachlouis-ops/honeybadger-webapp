@@ -59,6 +59,7 @@ const af = {
     business: "Besigheidstelsels",
     shops: "Winkels",
     local: "Plaaslik",
+    sport: "Sport",
     coming: "Binnekort",
     browse: "Blaai deur die winkel",
     filterNote: "Kies ’n groep. Alles wys die hele winkel.",
@@ -120,6 +121,7 @@ const af = {
   },
   product: {
     builtFor: "Waarvoor dit gebou is",
+    features: "Wat dit insluit",
     also: "Waar anders dit gebruik kan word",
     description: "{description} Aansoeke is nog nie oop nie. {legal}",
   },

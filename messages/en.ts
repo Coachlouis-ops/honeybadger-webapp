@@ -57,6 +57,7 @@ const en = {
     business: "Business systems",
     shops: "Shops",
     local: "Local",
+    sport: "Sport",
     coming: "Coming soon",
     browse: "Browse the shop",
     filterNote: "Choose a group. Every item is shown when All is selected.",
@@ -118,6 +119,7 @@ const en = {
   },
   product: {
     builtFor: "What it was built for",
+    features: "What it includes",
     also: "Where else it can be used",
     description: "{description} Applications are not open yet. {legal}",
   },

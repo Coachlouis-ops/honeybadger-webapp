@@ -3,6 +3,7 @@ export type ShopAfCopy = {
   description: string;
   built_for: string;
   also_works_for: readonly string[];
+  features?: readonly string[];
   detail?: string;
   note?: string;
   image_alt?: string;
@@ -126,17 +127,24 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
       "Enige handelsmerk wat gereelde plasings en ’n duidelike pad van ’n boodskap na ’n navraag nodig het",
     ],
   },
-  "player-development-app": {
-    name: "Spelerontwikkeling-toep",
-    description: "Spelerontwikkeling, plus profiele wat talentoekers kan sien.",
-    built_for:
-      "Spelers wat wil ontwikkel, ’n profiel wil hou, en deur talentoekers gesien wil word. Dit is eers vir rugbyspelers gevorm. Die toep is nog ’n private voorskou, nie ’n openbare bekendstelling nie.",
-    note: "Hierdie een is nog ’n private voorskou. Dit is nie ’n openbare bekendstelling nie, en aansoeke is nie oop nie.",
-    also_works_for: [
-      "Krieket of hokkie",
-      "’n Skool- of klubpad in ’n ander sport",
-      "Enige sport waar jong spelers deur talentoekers gesien moet word",
+  "sport-management-talent-agency": {
+    name: "Sportbestuur- en talentagentskapstelsel",
+    description: "Ontwikkel, verteenwoordig, bestuur en laat jou atlete groei in een stelsel.",
+    image_alt:
+      "Atlete op ’n sportveld, langs ’n lys van spelerontwikkeling, talent, kontrakte, spanne en soektogte.",
+    built_for: "Sportakademies, talentagentskappe, klubs en skole.",
+    features: [
+      "Spelerprofiele met fiksheidstoetsuitslae (naellope, uithouvermoë, krag, spronge), omgesit in ’n eenvoudige punt uit 10",
+      "Ranglyste volgens ouderdomsgroep en posisie, met privaatheidskontroles",
+      "Video-hoogtepunte wat aan toetsuitslae gekoppel is",
+      "Oefen-, kos- en herstelplanne vir elke posisie",
+      "Gekeurde talentoekers en afrigters kan na talent soek; alle kontak gaan deur die agentskap",
+      "Ouertoestemming en beheer vir spelers onder 18",
+      "Bespreek toere en kampe aanlyn",
+      "Spanklerewinkel met ’n mandjie en aflewering",
+      "Nuus en opdaterings",
     ],
+    also_works_for: ["’n Sportakademie", "’n Talentagentskap", "’n Klub", "’n Skool"],
   },
   "company-product-catalogue": {
     name: "Maatskappy-produkkatalogus",
