@@ -89,6 +89,8 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   "school-community-app": {
     name: "Skoolgemeenskap-toep",
     description: "’n Skoolgemeenskap-toep: nuus, sport, klub en gids.",
+    image_alt:
+      "’n Foon wat ’n skooltoep wys met teëls vir nuus, geleenthede, sport en die gemeenskap, langs ’n stapel boeke.",
     built_for:
       "’n Skoolgemeenskap wat nuus, sportnuus, ’n ledeklub en ’n plaaslike gids nodig het, met Afrikaans in gedagte.",
     also_works_for: [
@@ -122,18 +124,6 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
       "’n Plaaslike winkel",
       "’n Professionele praktyk",
       "Enige handelsmerk wat gereelde plasings en ’n duidelike pad van ’n boodskap na ’n navraag nodig het",
-    ],
-  },
-  "supplier-marketplace": {
-    name: "Verskaffersmark",
-    description: "’n Verskaffersmark vir diensversoeke, in die styl van Uber.",
-    built_for:
-      "’n Mens kies ’n diens, kies uit gelyste verskaffers, en word gekoppel, op Android en iOS.",
-    note: "Hierdie een word nog gebou. Dit is nie gereed om te bestuur nie, en aansoeke is nie oop nie.",
-    also_works_for: [
-      "Huisdienste soos loodgieterwerk of elektriese werk",
-      "Vervoer of aflewerings",
-      "Verskaffers vir geleenthede",
     ],
   },
   "player-development-app": {

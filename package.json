@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "guard": "node scripts/guard-public-copy.mjs"
+    "guard": "node scripts/guard-public-copy.mjs",
+    "test": "node --test scripts/shop-items.test.mjs"
   },
   "dependencies": {
     "next": "16.2.3",

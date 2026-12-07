@@ -163,8 +163,10 @@ export const shopItems: readonly ShopItem[] = [
     sort_order: 7,
     name: "School community app",
     description: "A school community app: news, sport, club and directory.",
-    image: "/shop/07-school-community-app.jpg",
-    image_ready: false,
+    image: "/shop/07-school-community-app.webp",
+    image_ready: true,
+    image_alt:
+      "A phone showing a school app with tiles for news, events, sport and the community, next to a stack of books.",
     named_with_permission: false,
     apply_enabled: false,
     category: "local",
@@ -218,28 +220,8 @@ export const shopItems: readonly ShopItem[] = [
     ],
   },
   {
-    slug: "supplier-marketplace",
-    sort_order: 10,
-    name: "Supplier marketplace",
-    description: "A supplier marketplace for Uber-style service requests.",
-    image: "/shop/10-supplier-marketplace.jpg",
-    image_ready: false,
-    named_with_permission: false,
-    apply_enabled: false,
-    category: "shops",
-    status: "in_development",
-    built_for:
-      "A person picks a service, chooses from listed suppliers, and gets connected, on Android and iOS.",
-    also_works_for: [
-      "Home services such as plumbing or electrical work",
-      "Transport or deliveries",
-      "Event suppliers",
-    ],
-    note: "This one is still being built. It is not ready to run, and applications are not open.",
-  },
-  {
     slug: "player-development-app",
-    sort_order: 11,
+    sort_order: 10,
     name: "Player development app",
     description: "Player development, plus profiles that can be seen by scouts.",
     image: "/shop/11-player-development.jpg",
@@ -259,7 +241,7 @@ export const shopItems: readonly ShopItem[] = [
   },
   {
     slug: "company-product-catalogue",
-    sort_order: 12,
+    sort_order: 11,
     name: "Company product catalogue",
     description: "A company product catalogue with search and a quote request.",
     image: "/shop/12-company-product-catalogue.webp",
@@ -281,7 +263,7 @@ export const shopItems: readonly ShopItem[] = [
   },
   {
     slug: "on-demand-local-services",
-    sort_order: 13,
+    sort_order: 12,
     name: "On-demand local services app",
     description:
       "People find and book trusted local help for repairs, cleaning, the garden, painting, plumbing and electrical work.",

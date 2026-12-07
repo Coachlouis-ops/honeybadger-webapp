@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+const items = readFileSync(new URL("../lib/shop-items.ts", import.meta.url), "utf8");
+const af = readFileSync(new URL("../lib/shop-copy-af.ts", import.meta.url), "utf8");
+
+test("the supplier marketplace is not in the shop", () => {
+  assert.equal(items.includes("supplier-marketplace"), false);
+  assert.equal(af.includes("supplier-marketplace"), false);
+  assert.equal(af.includes("Verskaffersmark"), false);
+});
+
+test("the shop list has 12 items and every apply switch is off", () => {
+  const slugs = [...items.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(slugs.length, 12);
+  assert.equal(new Set(slugs).size, 12);
+  const orders = [...items.matchAll(/sort_order: (\d+)/g)].map((match) => Number(match[1]));
+  assert.deepEqual(orders, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.equal([...items.matchAll(/apply_enabled: true/g)].length, 0);
+  assert.equal([...items.matchAll(/apply_enabled: false/g)].length, 12);
+});
