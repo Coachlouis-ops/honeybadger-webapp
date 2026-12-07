@@ -27,8 +27,8 @@ const afSteps = [
   },
   {
     n: "4",
-    title: "Betaal soos jy groei",
-    body: "Geen boufooi, en geen kapitaal om in te koop nie. Jou maandelikse fooi begin kleiner en styg soos die besigheid groei. Die presiese bedrae verskyn op elke beskikbare item sodra dit vasgestel is. Tot dan is dit net plekhouers, en word dit nie in die openbaar aangebied nie.",
+    title: "Dit is ingesluit",
+    body: "Geen belegging, geen opstartkoste, geen maandelikse fooikontrakte nie. Al die tegnologie, sosiale bladsye en tegniese ondersteuning is ingesluit.",
   },
 ];
 
@@ -47,11 +47,12 @@ export default function AfrikaansPage() {
           <b>Doen besigheid in jou eie taal. Afrikaans en Engels.</b>
         </div>
         <p className="lede">
-          Ons bou apps en stelsels wat jy werklik kan bestuur. Sommige is al in
-          gebruik. Ander kan op die rak sit vir een persoon om te vat en as sy of
-          haar eie besigheid te bestuur. Jy betaal ons nie om dit te bou nie. Jy
-          betaal ’n maandelikse fooi wat kleiner begin en styg soos jou besigheid
-          groei.
+          Ons bied jou ’n besigheid wat ons reeds gebou het. Jou moontlike
+          maatskappy lê in die winkelvenster en wag net dat jy begin. Al die
+          tegnologie, sosiale bladsye en tegniese ondersteuning is ingesluit.
+        </p>
+        <p className="offer-line">
+          Geen belegging, geen opstartkoste, geen maandelikse fooikontrakte nie.
         </p>
         <p className="not-this">
           Die res van die werf is nog in Engels. ’n Volledige Afrikaanse weergawe
@@ -60,7 +61,7 @@ export default function AfrikaansPage() {
         </p>
         <div className="steps" style={{ marginTop: 20 }}>
           {afSteps.map((step) => (
-            <article className="step" key={step.n}>
+            <article className={`step step-${step.n}`} key={step.n}>
               <div className="step-num">{step.n}</div>
               <h2>{step.title}</h2>
               <p>{step.body}</p>

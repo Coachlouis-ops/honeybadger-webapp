@@ -5,7 +5,7 @@ export function Steps() {
     <div className="steps">
       {steps.map((step, index) => (
         <div key={step.n} style={{ display: "contents" }}>
-          <article className="step">
+          <article className={`step step-${step.n}`}>
             <div className="step-num">{step.n}</div>
             <h3>{step.title}</h3>
             <p>{step.body}</p>

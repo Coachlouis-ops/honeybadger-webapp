@@ -1,10 +1,16 @@
 import Link from "next/link";
+import { WhatsAppIcon } from "@/components/brand-icons";
+import { BrandLogo } from "@/components/brand-logo";
+import { SocialLinks } from "@/components/social-links";
 import { nav, site } from "@/lib/site";
 
 export function Footer() {
   return (
     <footer className="footer" id="contact">
       <div className="wrap">
+        <Link className="footer-brand" href="/">
+          <BrandLogo variant="footer" />
+        </Link>
         <div className="lang-line left">
           <b>{site.languageLine}</b>
         </div>
@@ -15,14 +21,23 @@ export function Footer() {
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </li>
           <li>
-            WhatsApp{" "}
-            <a href={site.whatsappHref} rel="noopener noreferrer">
-              {site.whatsappDisplay}
+            <a
+              className="wa-text"
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon className="wa-inline" />
+              WhatsApp {site.whatsappDisplay}
             </a>
           </li>
           <li>{site.address}</li>
         </ul>
+        <SocialLinks />
         <ul className="footer-nav">
+          <li>
+            <Link href="/">Home</Link>
+          </li>
           {nav.map((item) => (
             <li key={item.href}>
               <Link href={item.href}>{item.label}</Link>

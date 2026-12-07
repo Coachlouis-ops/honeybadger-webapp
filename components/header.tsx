@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandLogo } from "@/components/brand-logo";
 import { nav } from "@/lib/site";
 
 export function Header() {
@@ -14,17 +14,7 @@ export function Header() {
       <div className="header-inner">
         <div className="header-top">
           <Link className="brand" href="/">
-            <Image
-              src="/brand/hb-logo.webp"
-              alt=""
-              width={52}
-              height={52}
-              priority
-            />
-            <div className="brand-name">
-              Honey Badger
-              <span>Technologies</span>
-            </div>
+            <BrandLogo variant="header" />
           </Link>
           <div className="lang" aria-label="Language">
             <Link
@@ -48,6 +38,13 @@ export function Header() {
           </div>
         </div>
         <nav className="nav" aria-label="Main">
+          <Link
+            className="home-link"
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
+          >
+            Home
+          </Link>
           {nav.map((item) => {
             const current =
               pathname === item.href || pathname.startsWith(`${item.href}/`);

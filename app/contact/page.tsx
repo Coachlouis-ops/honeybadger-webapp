@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { WhatsAppIcon } from "@/components/brand-icons";
 import { ContactForm } from "@/components/contact-form";
+import { SocialLinks } from "@/components/social-links";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -30,13 +32,19 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             Email <a href={`mailto:${site.email}`}>{site.email}</a>
           </li>
           <li>
-            WhatsApp{" "}
-            <a href={site.whatsappHref} rel="noopener noreferrer">
-              {site.whatsappDisplay}
+            <a
+              className="wa-text"
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon className="wa-inline" />
+              WhatsApp {site.whatsappDisplay}
             </a>
           </li>
           <li>{site.address}</li>
         </ul>
+        <SocialLinks />
         <ContactForm defaultInterest={interest} />
       </div>
     </section>

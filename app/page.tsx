@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { ShopGrid } from "@/components/shop-grid";
 import { Steps } from "@/components/steps";
 import { Ticker } from "@/components/ticker";
@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Want a business of your own?",
-  description: site.standfirst,
+  description: `${site.standfirst} ${site.offerLine}`,
   alternates: { canonical: "/" },
 };
 
@@ -17,20 +17,19 @@ export default function HomePage() {
     <>
       <section className="hero">
         <div className="wrap">
-          <Image
-            className="hero-logo"
-            src="/brand/hb-logo.webp"
-            alt=""
-            width={280}
-            height={280}
-            priority
-          />
+          <BrandLogo variant="hero" />
           <p className="eyebrow">{site.eyebrow}</p>
-          <h1>{site.headline}</h1>
+          <h1>
+            Want a <span className="ink-pink">business</span> of your{" "}
+            <span className="ink-cyan">own</span>? Full-time or a side hustle,
+            pick one off our <span className="ink-orange">shelf</span> and{" "}
+            <span className="ink-lime">start</span>.
+          </h1>
           <div className="lang-line">
             <b>{site.languageLine}</b>
           </div>
           <p className="standfirst">{site.standfirst}</p>
+          <p className="offer-line">{site.offerLine}</p>
           <div className="btn-row">
             <a className="btn btn-primary" href="#shop">
               See the shop

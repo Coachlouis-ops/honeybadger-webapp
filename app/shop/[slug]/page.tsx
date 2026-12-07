@@ -57,7 +57,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <span aria-current="page">{item.name}</span>
           </nav>
           {item.status ? (
-            <span className="badge">{statusLabel(item.status)}</span>
+            <span className={`badge badge-${item.status}`}>
+              {statusLabel(item.status)}
+            </span>
           ) : null}
           <h1>{item.name}</h1>
           <p className="core">{item.description}</p>

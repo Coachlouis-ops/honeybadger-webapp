@@ -17,6 +17,16 @@
   --lilac-warm: #d78df7;
   --silver: #eae1f1;
   --silver-soft: #f5f1f8;
+  --neon-pink: #ff2e93;
+  --neon-cyan: #00d4ff;
+  --neon-lime: #7cff4f;
+  --neon-yellow: #ffc800;
+  --neon-orange: #ff6b1a;
+  --ink-pink: #a3005c;
+  --ink-cyan: #005f7a;
+  --ink-lime: #1e7a10;
+  --ink-orange: #b33e00;
+  --wa-green: #075e54;
   --line: #e6d9f1;
   --ph-bg: #eee6f6;
   --ph-ink: #6b4f8a;
@@ -37,6 +47,11 @@
   --color-hb-muted: #5e4d70;
   --color-hb-silver: #eae1f1;
   --color-hb-soft: #f3ebf8;
+  --color-neon-pink: #ff2e93;
+  --color-neon-cyan: #00d4ff;
+  --color-neon-lime: #7cff4f;
+  --color-neon-yellow: #ffc800;
+  --color-neon-orange: #ff6b1a;
 }
 
 *,
@@ -154,12 +169,11 @@ a:hover {
   color: var(--ink);
 }
 
-.brand img {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  object-fit: cover;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--silver);
+.brand-logo {
+  height: 52px;
+  width: auto;
+  max-width: min(210px, 58vw);
+  object-fit: contain;
 }
 
 .brand-name {
@@ -235,21 +249,24 @@ a:hover {
 
 .hero {
   background:
-    radial-gradient(120% 80% at 80% 0%, rgba(215, 141, 247, 0.28), transparent 55%),
-    radial-gradient(90% 70% at 0% 100%, rgba(156, 90, 207, 0.16), transparent 50%),
-    linear-gradient(180deg, #f6eefa 0%, #fcfafe 70%, #fff8f2 100%);
+    radial-gradient(42% 46% at 92% 8%, rgba(255, 46, 147, 0.28), transparent 62%),
+    radial-gradient(40% 42% at 6% 88%, rgba(0, 212, 255, 0.32), transparent 64%),
+    radial-gradient(34% 36% at 78% 92%, rgba(255, 200, 0, 0.28), transparent 62%),
+    radial-gradient(28% 30% at 18% 12%, rgba(124, 255, 79, 0.22), transparent 60%),
+    linear-gradient(180deg, #fff 0%, #fcfafe 62%, #fff8f2 100%);
   padding: 18px 0 20px;
   text-align: center;
 }
 
 .hero-logo {
-  width: 96px;
-  height: 96px;
-  border-radius: 22px;
-  object-fit: cover;
+  width: min(100%, 420px);
+  height: auto;
+  max-height: none;
+  border-radius: 0;
+  object-fit: contain;
   margin: 0 auto 12px;
   display: block;
-  box-shadow: 0 12px 32px rgba(102, 10, 247, 0.18);
+  box-shadow: none;
 }
 
 .eyebrow {
@@ -358,7 +375,7 @@ a:hover {
 }
 
 .ticker {
-  background: linear-gradient(90deg, #7a32b8, #8b3cc8 40%, #8b3cc8 60%, #7a32b8);
+  background: linear-gradient(90deg, #a3005c, #660af7 28%, #005f7a 58%, #b33e00 82%, #660af7);
   overflow: hidden;
   min-height: 46px;
   display: flex;
@@ -458,6 +475,30 @@ a:hover {
   background: var(--purple);
   border-color: var(--purple);
   color: #fff;
+}
+
+.chip-pink {
+  background: var(--neon-pink);
+  border-color: var(--neon-pink);
+  color: var(--ink);
+}
+
+.chip-orange {
+  background: var(--neon-orange);
+  border-color: var(--neon-orange);
+  color: var(--ink);
+}
+
+.chip-cyan {
+  background: var(--neon-cyan);
+  border-color: #00a8cc;
+  color: var(--ink);
+}
+
+.chip-yellow {
+  background: var(--neon-yellow);
+  border-color: #e0b000;
+  color: var(--ink);
 }
 
 .grid {
@@ -710,6 +751,17 @@ a:hover {
   border-top: 1px solid var(--line);
 }
 
+.footer-brand {
+  display: inline-flex;
+  margin-bottom: 12px;
+}
+
+.footer-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
 .footer .lang-line {
   justify-content: flex-start;
   margin-bottom: 20px;
@@ -924,11 +976,12 @@ a:hover {
 
 @media (max-width: 800px) {
   body {
-    padding-bottom: 84px;
+    padding-bottom: 156px;
   }
 
   .sticky {
-    display: block;
+    display: flex;
+    gap: 8px;
     position: fixed;
     left: 0;
     right: 0;
@@ -941,8 +994,10 @@ a:hover {
   }
 
   .sticky .btn {
-    width: 100%;
+    flex: 1;
+    width: auto;
     min-height: 52px;
+    padding-inline: 12px;
   }
 }
 
@@ -983,9 +1038,9 @@ a:hover {
     padding: 6px 10px;
   }
 
-  .brand img {
-    width: 52px;
-    height: 52px;
+  .brand-logo {
+    height: 64px;
+    max-width: 280px;
   }
 
   .brand-name {
@@ -1001,10 +1056,10 @@ a:hover {
   }
 
   .hero-logo {
-    width: 140px;
-    height: 140px;
+    width: min(100%, 640px);
+    max-height: none;
     margin-bottom: 20px;
-    border-radius: 28px;
+    border-radius: 0;
   }
 
   .hero h1,
@@ -1097,7 +1152,7 @@ a:hover {
   }
 
   .footer {
-    padding: 48px 0 40px;
+    padding: 48px 0 108px;
   }
 
   .form-grid.two {
@@ -1146,5 +1201,195 @@ a:hover {
 
   .ticker-group {
     padding-right: 0;
+  }
+}
+
+.nav a.home-link,
+.btn-home {
+  background: var(--neon-pink);
+  color: var(--ink);
+  border-radius: 999px;
+  border: 2px solid var(--neon-pink);
+  font-weight: 800;
+}
+
+.nav a.home-link {
+  min-height: 48px;
+  padding: 8px 16px;
+}
+
+.nav a.home-link:hover,
+.btn-home:hover {
+  color: var(--ink);
+  background: var(--neon-yellow);
+  border-color: #e0b000;
+}
+
+.nav a.home-link[aria-current="page"] {
+  color: var(--ink);
+  background: var(--neon-pink);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink-pink);
+}
+
+.hero h1 {
+  background-image: linear-gradient(
+    90deg,
+    var(--neon-pink),
+    var(--purple),
+    var(--neon-cyan),
+    var(--neon-yellow),
+    var(--neon-lime)
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 6px;
+  background-position: left bottom;
+  padding-bottom: 10px;
+}
+
+.ink-pink { color: var(--ink-pink); }
+.ink-cyan { color: var(--ink-cyan); }
+.ink-orange { color: var(--ink-orange); }
+.ink-lime { color: var(--ink-lime); }
+
+.offer-line {
+  margin: 0 auto 18px;
+  max-width: 40rem;
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.35;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(90deg, #ff2e93, #660af7, #00d4ff, #ffc800, #7cff4f) border-box;
+}
+
+.accent-pink { border-top: 5px solid var(--neon-pink); }
+.accent-cyan { border-top: 5px solid var(--neon-cyan); }
+.accent-lime { border-top: 5px solid var(--neon-lime); }
+.accent-yellow { border-top: 5px solid var(--neon-yellow); }
+.accent-orange { border-top: 5px solid var(--neon-orange); }
+.accent-purple { border-top: 5px solid var(--purple); }
+
+.badge-in_development {
+  background: var(--neon-pink);
+  color: var(--ink);
+  border-color: var(--neon-pink);
+}
+
+.badge-coming_soon {
+  background: var(--neon-yellow);
+  color: var(--ink);
+  border-color: #e0b000;
+}
+
+.step-1 .step-num { background: var(--purple); color: #fff; }
+.step-2 .step-num { background: var(--neon-pink); color: var(--ink); }
+.step-3 .step-num { background: var(--neon-cyan); color: var(--ink); }
+.step-4 .step-num { background: var(--neon-lime); color: var(--ink); }
+
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 4px 0 16px;
+  padding: 0;
+}
+
+.social-link {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 2px solid var(--silver);
+}
+
+.social-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.social-facebook { color: #1877f2; border-color: #1877f2; }
+.social-instagram { color: #c13584; border-color: #c13584; }
+.social-linkedin { color: #0a66c2; border-color: #0a66c2; }
+.social-tiktok { color: #111111; border-color: #111111; }
+
+.wa-inline {
+  width: 22px;
+  height: 22px;
+  color: var(--wa-green);
+  flex: none;
+}
+
+.wa-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  min-height: 48px;
+}
+
+.wa-float {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  z-index: 45;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--wa-green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(7, 94, 84, 0.35);
+}
+
+.wa-float-icon {
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 800px) {
+  .wa-float {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .wrap {
+    width: auto;
+    margin-left: 16px;
+    margin-right: 78px;
+  }
+
+  .hero {
+    padding: 8px 0 4px;
+  }
+
+  .hero-logo {
+    width: min(100%, 340px);
+    max-height: none;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    margin-bottom: 8px;
+  }
+
+  .standfirst {
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+
+  .offer-line {
+    font-size: 16px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
   }
 }

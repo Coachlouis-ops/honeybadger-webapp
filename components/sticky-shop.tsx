@@ -9,6 +9,9 @@ export function StickyShop() {
 
   return (
     <div className="sticky">
+      <Link className="btn btn-home" href="/">
+        Home
+      </Link>
       <Link className="btn btn-primary" href={href}>
         See the shop
       </Link>

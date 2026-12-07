@@ -3,7 +3,9 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { StickyShop } from "@/components/sticky-shop";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 import "@/lib/banner";
+import { brandAssets } from "@/lib/site-config";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
     default: "Honey Badger Technologies",
     template: "%s · Honey Badger Technologies",
   },
-  description: site.standfirst,
+  description: `${site.standfirst} ${site.offerLine}`,
   applicationName: site.name,
   manifest: "/manifest.json",
   alternates: {
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: site.headline,
-    description: site.standfirst,
+    description: `${site.standfirst} ${site.offerLine}`,
     url: site.url,
     siteName: site.name,
     locale: "en_ZA",
@@ -51,7 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: site.headline,
-    description: site.standfirst,
+    description: `${site.standfirst} ${site.offerLine}`,
     images: ["/brand/og.webp"],
   },
 };
@@ -64,7 +66,7 @@ const jsonLd = {
   url: site.url,
   email: site.email,
   telephone: "+27607725154",
-  image: `${site.url}/brand/hb-logo.webp`,
+  image: `${site.url}${brandAssets.logo}`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.streetAddress,
@@ -95,6 +97,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <StickyShop />
+        <WhatsAppFloat />
       </body>
     </html>
   );

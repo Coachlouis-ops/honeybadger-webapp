@@ -61,9 +61,10 @@ export default function TermsPage() {
 
         <h2>6. Quotes and payment</h2>
         <p>
-          A quote, a proposal, or a payment plan is sent to you directly before
-          custom work starts. This website does not take card payments, and it
-          does not show fees for running an app until those amounts are set.
+          This website does not take card payments. The businesses in the shop
+          do not ask for an investment, a start-up cost, or a monthly fee
+          contract. If you ask for custom work for a business you already run,
+          that work is agreed in writing before it starts.
         </p>
 
         <h2>7. The website</h2>
@@ -82,8 +83,8 @@ export default function TermsPage() {
 
         <h2>9. Country and currency</h2>
         <p>
-          The business is in South Africa. If a later agreement involves a fee,
-          it is in South African rand unless that agreement says otherwise.
+          The business is in South Africa. The businesses in the shop do not ask
+          for an investment, a start-up cost, or a monthly fee contract.
         </p>
 
         <h2>10. Responsibility</h2>

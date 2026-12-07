@@ -2,10 +2,10 @@ import { ShopCard } from "@/components/shop-card";
 import { shopItemsInOrder } from "@/lib/shop-items";
 
 const chips = [
-  "Business systems",
-  "Shops",
-  "Local",
-  "Coming soon",
+  { label: "Business systems", className: "chip-pink" },
+  { label: "Shops", className: "chip-orange" },
+  { label: "Local", className: "chip-cyan" },
+  { label: "Coming soon", className: "chip-yellow" },
 ] as const;
 
 export function ShopGrid() {
@@ -18,9 +18,9 @@ export function ShopGrid() {
       </p>
       <div className="chips" aria-label="Browse the shop">
         <span className="chip on">All · {items.length}</span>
-        {chips.map((label) => (
-          <span className="chip" key={label}>
-            {label}
+        {chips.map((chip) => (
+          <span className={`chip ${chip.className}`} key={chip.label}>
+            {chip.label}
           </span>
         ))}
       </div>

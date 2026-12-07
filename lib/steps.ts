@@ -16,7 +16,7 @@ export const steps = [
   },
   {
     n: 4,
-    title: "Pay as you grow",
-    body: "No build fee, and no capital to buy in. Your monthly fee starts smaller and steps up as the business grows. The exact amounts are shown on each available item once they are set. Until then they appear as placeholders only, and are not offered to the public.",
+    title: "It is included",
+    body: "No investment, no start-up cost, no monthly fee contracts. All the technology, social pages, and technical support are included.",
   },
 ] as const;
