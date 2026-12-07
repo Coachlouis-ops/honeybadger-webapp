@@ -76,6 +76,8 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   "town-business-directory": {
     name: "Dorpsbesigheidsgids",
     description: "’n Dorpsgids van goedgekeurde plaaslike besighede.",
+    image_alt:
+      "’n Skootrekenaar en ’n foon op ’n koffietafel, wat ’n dorpsgids wys met teëls vir winkels, kos, dienste en meer.",
     built_for:
       "Inwoners en besoekers wat goedgekeurde plaaslike besighede in een dorp wil kry, en besighede wat wil aansoek doen om gelys te word.",
     also_works_for: [
@@ -98,6 +100,8 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   "bookkeeping-system": {
     name: "Boekhoudstelsel",
     description: "Boekhouding: fakture, invoer van bankstate, en verslae.",
+    image_alt:
+      "’n Skootrekenaar wat fakture, geld in en geld uit, en verslae wys, langs ’n notaboek en ’n sakrekenaar.",
     built_for:
       "’n Besigheid wat fakture, ’n manier om bankstate in te bring, en duidelike verslae nodig het, sonder ’n swaar geldstelsel.",
     also_works_for: [
@@ -110,6 +114,8 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
     name: "Sosiale plasings- en navraagstelsel",
     description:
       "’n Stelsel vir plasings en nuwe klante, plus ’n volledige sosiale opstelling.",
+    image_alt:
+      "’n Skootrekenaar wat ’n plasingskalender wys, langs ’n foon met ’n lys vir sosiale bladsye.",
     built_for:
       "’n Besigheid wat profiele, ’n voorkoms, ’n inhoudsplan, gereelde plasings en ’n pad van belangstelling na ’n navraag nodig het.",
     also_works_for: [
@@ -155,6 +161,22 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
       "’n Groothandel",
       "’n Fabriek met ’n produkreeks",
       "’n Winkel wat meer as een soort produk verkoop",
+    ],
+  },
+  "on-demand-local-services": {
+    name: "Plaaslike dienste-op-aanvraag-toep",
+    description:
+      "Mense vind en bespreek betroubare plaaslike hulp vir herstelwerk, skoonmaak, die tuin, verf, loodgieterwerk en elektriese werk.",
+    image_alt:
+      "’n Hand wat ’n foon vashou met teëls vir herstelwerk, skoonmaak, tuinwerk, verf, loodgieterwerk en elektriese werk.",
+    detail:
+      "In gewone woorde: soek die werk, bespreek dit, stuur ’n boodskap aan die helper, en vra ’n kwotasie.",
+    built_for:
+      "’n Huishouding wat een plek wil hê om ’n betroubare plaaslike helper te kry, ’n tyd te bespreek, ’n boodskap te stuur, en ’n kwotasie te vra.",
+    also_works_for: [
+      "’n Skoonmaker of tuinier wat besprekings in een toep wil hê",
+      "’n Verwer of ’n herstelman",
+      "’n Klein loodgieter- of elektrisiënshandel",
     ],
   },
 };

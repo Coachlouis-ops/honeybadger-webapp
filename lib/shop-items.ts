@@ -143,8 +143,10 @@ export const shopItems: readonly ShopItem[] = [
     sort_order: 6,
     name: "Town business directory",
     description: "A town directory of approved local businesses.",
-    image: "/shop/06-town-business-directory.jpg",
-    image_ready: false,
+    image: "/shop/06-town-business-directory.webp",
+    image_ready: true,
+    image_alt:
+      "A laptop and a phone on a cafe table, showing a town directory with tiles for shops, food, services and more.",
     named_with_permission: false,
     apply_enabled: false,
     category: "local",
@@ -179,8 +181,10 @@ export const shopItems: readonly ShopItem[] = [
     sort_order: 8,
     name: "Bookkeeping system",
     description: "Bookkeeping: invoices, bank-statement import and reports.",
-    image: "/shop/08-bookkeeping-system.jpg",
-    image_ready: false,
+    image: "/shop/08-bookkeeping-system.webp",
+    image_ready: true,
+    image_alt:
+      "A laptop showing invoices, money in and money out, and reports, beside a notebook and a calculator.",
     named_with_permission: false,
     apply_enabled: false,
     category: "business_systems",
@@ -198,8 +202,10 @@ export const shopItems: readonly ShopItem[] = [
     name: "Social posting and lead system",
     description:
       "A posting and lead-generating system, plus a full social setup.",
-    image: "/shop/09-social-posting.jpg",
-    image_ready: false,
+    image: "/shop/09-social-posting.webp",
+    image_ready: true,
+    image_alt:
+      "A laptop showing a posting calendar, next to a phone with a checklist for social pages.",
     named_with_permission: false,
     apply_enabled: false,
     category: "business_systems",
@@ -271,6 +277,29 @@ export const shopItems: readonly ShopItem[] = [
       "A wholesaler",
       "A factory with a product range",
       "A shop that sells more than one kind of product",
+    ],
+  },
+  {
+    slug: "on-demand-local-services",
+    sort_order: 13,
+    name: "On-demand local services app",
+    description:
+      "People find and book trusted local help for repairs, cleaning, the garden, painting, plumbing and electrical work.",
+    image: "/shop/13-local-services.webp",
+    image_ready: true,
+    image_alt:
+      "A hand holding a phone with tiles for repairs, cleaning, garden work, painting, plumbing and electrical work.",
+    named_with_permission: false,
+    apply_enabled: false,
+    category: "local",
+    built_for:
+      "A household that wants one place to find a trusted local helper, book a time, send a message, and ask for a quote.",
+    detail:
+      "In plain terms: search for the job, book it, message the helper, and ask for a quote.",
+    also_works_for: [
+      "A cleaner or gardener who wants bookings in one app",
+      "A painter or a repair person",
+      "A small plumbing or electrical trade",
     ],
   },
 ];
