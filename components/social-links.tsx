@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -33,12 +34,13 @@ const networks = [
   },
 ] as const;
 
-export function SocialLinks() {
+export async function SocialLinks() {
+  const t = await getTranslations("aria");
   const visible = networks.filter((network) => network.url.length > 0);
   if (visible.length === 0) return null;
 
   return (
-    <ul className="social-row" aria-label="Social pages">
+    <ul className="social-row" aria-label={t("social")}>
       {visible.map((network) => (
         <li key={network.name}>
           <a

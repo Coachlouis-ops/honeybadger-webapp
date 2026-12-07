@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { site } from "@/lib/site";
 
 type ContactFormProps = {
@@ -29,6 +30,7 @@ const empty = (interest: string): FormState => ({
 });
 
 export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
+  const t = useTranslations("contact");
   const [form, setForm] = useState<FormState>(() => empty(defaultInterest));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -43,7 +45,7 @@ export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
     setError("");
 
     if (!form.consent) {
-      setError("Please tick the box so we may use your details to reply.");
+      setError(t("consentError"));
       return;
     }
 
@@ -62,9 +64,7 @@ export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
       setSent(true);
       setForm(empty(defaultInterest));
     } catch {
-      setError(
-        `The message did not send. Please email ${site.email} or use WhatsApp.`,
-      );
+      setError(t("fail", { email: site.email }));
     } finally {
       setLoading(false);
     }
@@ -73,8 +73,8 @@ export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
   if (sent) {
     return (
       <div className="form-card form-success" role="status">
-        <h2>Message sent</h2>
-        <p>Thank you. We will read it and write back.</p>
+        <h2>{t("sentTitle")}</h2>
+        <p>{t("sentBody")}</p>
       </div>
     );
   }
@@ -83,7 +83,7 @@ export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
     <form className="form-card" onSubmit={onSubmit} noValidate={false}>
       <div className="form-grid two">
         <label className="field">
-          Full name
+          {t("name")}
           <input
             name="name"
             autoComplete="name"
@@ -94,7 +94,7 @@ export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
           />
         </label>
         <label className="field">
-          Email
+          {t("email")}
           <input
             name="email"
             type="email"
@@ -106,7 +106,7 @@ export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
           />
         </label>
         <label className="field">
-          Phone or WhatsApp <span className="optional">(optional)</span>
+          {t("phone")} <span className="optional">{t("optional")}</span>
           <input
             name="phone"
             type="tel"
@@ -117,7 +117,7 @@ export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
           />
         </label>
         <label className="field">
-          Company <span className="optional">(optional)</span>
+          {t("company")} <span className="optional">{t("optional")}</span>
           <input
             name="company"
             autoComplete="organization"
@@ -129,7 +129,7 @@ export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
       </div>
       <div className="form-grid" style={{ marginTop: 14 }}>
         <label className="field">
-          What is this about?
+          {t("about")}
           <input
             name="interest"
             maxLength={200}
@@ -138,7 +138,7 @@ export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
           />
         </label>
         <label className="field">
-          Message
+          {t("message")}
           <textarea
             name="message"
             required
@@ -156,8 +156,8 @@ export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
             onChange={(event) => update("consent", event.target.checked)}
           />
           <span>
-            {site.popia}{" "}
-            <Link href="/privacy">Read the privacy note.</Link>
+            {t("consent", { email: site.email })}{" "}
+            <Link href="/privacy">{t("privacy")}</Link>
           </span>
         </label>
         {error ? (
@@ -166,7 +166,7 @@ export function ContactForm({ defaultInterest = "" }: ContactFormProps) {
           </p>
         ) : null}
         <button className="btn btn-primary" type="submit" disabled={loading}>
-          {loading ? "Sending…" : "Send message"}
+          {loading ? t("sending") : t("send")}
         </button>
       </div>
     </form>

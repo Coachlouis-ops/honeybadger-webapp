@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
 
 const textExtensions = new Set([".ts", ".tsx", ".css", ".json", ".js", ".mjs", ".html"]);
-const roots = ["app", "components", "lib", "public"];
+const roots = ["app", "components", "lib", "messages", "public"];
 
 const rules = [
   { name: "placeholder quote 1", pattern: /without digging through paper lists/i },

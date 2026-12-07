@@ -1,34 +1,72 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { ShopCard } from "@/components/shop-card";
-import { shopItemsInOrder } from "@/lib/shop-items";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { shopItemsInOrder, type ShopCategory } from "@/lib/shop-items";
 
-const chips = [
-  { label: "Business systems", className: "chip-pink" },
-  { label: "Shops", className: "chip-orange" },
-  { label: "Local", className: "chip-cyan" },
-  { label: "Coming soon", className: "chip-yellow" },
-] as const;
+const filters: {
+  id: string;
+  category?: ShopCategory;
+  label: "all" | "business" | "shops" | "local" | "coming";
+  className: string;
+}[] = [
+  { id: "all", label: "all", className: "on" },
+  { id: "business", category: "business_systems", label: "business", className: "chip-pink" },
+  { id: "shops", category: "shops", label: "shops", className: "chip-orange" },
+  { id: "local", category: "local", label: "local", className: "chip-cyan" },
+  { id: "coming-soon", category: "coming_soon", label: "coming", className: "chip-yellow" },
+];
 
-export function ShopGrid() {
-  const items = shopItemsInOrder();
+export function ShopGrid({ previewApply = false }: { previewApply?: boolean }) {
+  const t = useTranslations("shop");
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const selected = searchParams.get("cat") || "all";
+  const active = filters.some((filter) => filter.id === selected) ? selected : "all";
+  const items = shopItemsInOrder().filter((item) => {
+    const filter = filters.find((entry) => entry.id === active);
+    return !filter?.category || item.category === filter.category;
+  });
+
+  function choose(id: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (id === "all") params.delete("cat");
+    else params.set("cat", id);
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname);
+  }
 
   return (
     <>
-      <p className="sr-only">
-        Every item is shown below. The labels are a guide. They do not filter the list yet.
-      </p>
-      <div className="chips" aria-label="Browse the shop">
-        <span className="chip on">All · {items.length}</span>
-        {chips.map((chip) => (
-          <span className={`chip ${chip.className}`} key={chip.label}>
-            {chip.label}
-          </span>
-        ))}
+      <p className="sr-only">{t("filterNote")}</p>
+      <div className="chips" aria-label={t("browse")}>
+        {filters.map((filter) => {
+          const pressed = active === filter.id;
+          return (
+            <button
+              key={filter.id}
+              type="button"
+              className={`chip ${filter.className}`}
+              aria-pressed={pressed}
+              onClick={() => choose(filter.id)}
+            >
+              {filter.id === "all" ? `${t("all")} · ${shopItemsInOrder().length}` : t(filter.label)}
+            </button>
+          );
+        })}
       </div>
-      <div className="grid">
-        {items.map((item) => (
-          <ShopCard key={item.slug} item={item} />
-        ))}
-      </div>
+      {items.length === 0 ? (
+        <p className="lede">{t("empty")}</p>
+      ) : (
+        <div className="grid">
+          {items.map((item) => (
+            <ShopCard key={item.slug} item={item} previewApply={previewApply} />
+          ))}
+        </div>
+      )}
     </>
   );
 }

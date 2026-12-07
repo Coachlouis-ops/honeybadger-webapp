@@ -1,15 +1,19 @@
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getTranslations("notFound");
+  const actions = await getTranslations("actions");
+
   return (
     <section className="section">
       <div className="wrap">
         <div className="page-intro">
-          <h1>That page is not here</h1>
+          <h1>{t("title")}</h1>
         </div>
-        <p className="lede">The shop is still open.</p>
+        <p className="lede">{t("lede")}</p>
         <Link className="btn btn-primary" href="/shop">
-          See the shop
+          {actions("seeShop")}
         </Link>
       </div>
     </section>

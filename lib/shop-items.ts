@@ -1,3 +1,5 @@
+import { shopCopyAf, type ShopAfCopy } from "@/lib/shop-copy-af";
+
 /**
  * The shop. Edit this file to change a public name, a description, or a photo.
  * Keep named_with_permission false until naming is confirmed in writing.
@@ -259,6 +261,32 @@ assertShopSafe(shopItems);
 
 export function getShopItem(slug: string) {
   return shopItems.find((item) => item.slug === slug);
+}
+
+export type LocalizedShopItem = ShopItem & ShopAfCopy;
+
+export function localizedShopItem(item: ShopItem, locale: string): LocalizedShopItem {
+  if (locale !== "af") {
+    return {
+      ...item,
+      name: item.name,
+      description: item.description,
+      built_for: item.built_for,
+      also_works_for: item.also_works_for,
+      detail: item.detail,
+      note: item.note,
+    };
+  }
+  const af = shopCopyAf[item.slug];
+  return {
+    ...item,
+    name: af?.name ?? item.name,
+    description: af?.description ?? item.description,
+    built_for: af?.built_for ?? item.built_for,
+    also_works_for: af?.also_works_for ?? item.also_works_for,
+    detail: af?.detail ?? item.detail,
+    note: af?.note ?? item.note,
+  };
 }
 
 export function shopItemsInOrder() {

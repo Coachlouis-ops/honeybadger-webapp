@@ -14,16 +14,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
   ];
 
+  const locales = ["", "/af"];
   return [
-    ...paths.map((path) => ({
-      url: `${site.url}${path || "/"}`,
-      changeFrequency: "monthly" as const,
-      priority: path === "" ? 1 : 0.7,
-    })),
-    ...shopItems.map((item) => ({
-      url: `${site.url}/shop/${item.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
+    ...locales.flatMap((prefix) =>
+      paths.map((path) => ({
+        url: `${site.url}${prefix}${path || "/"}`.replace(/\/$/, "") || site.url,
+        changeFrequency: "monthly" as const,
+        priority: path === "" ? 1 : 0.7,
+      })),
+    ),
+    ...locales.flatMap((prefix) =>
+      shopItems.map((item) => ({
+        url: `${site.url}${prefix}/shop/${item.slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
+    ),
   ];
 }

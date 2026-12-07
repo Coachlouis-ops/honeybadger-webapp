@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Suspense } from "react";
+import { headers } from "next/headers";
+import { NextIntlClientProvider } from "next-intl";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { StickyShop } from "@/components/sticky-shop";
@@ -76,28 +79,36 @@ const jsonLd = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const headerList = await headers();
+  const locale = headerList.get("x-next-intl-locale") === "af" ? "af" : "en";
+  const messages = (await import(`../messages/${locale}`)).default;
+
   return (
-    <html lang="en" className={`${jakarta.variable} h-full antialiased`}>
+    <html lang={locale} className={`${jakarta.variable} h-full antialiased`}>
       <body className={`${jakarta.className} min-h-full flex flex-col`}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <a className="skip" href="#main">
-          Skip to content
+          {messages.skip}
         </a>
-        <Header />
+        <Suspense>
+          <Header />
+        </Suspense>
         <main id="main" className="flex-1">
           {children}
         </main>
         <Footer />
         <StickyShop />
         <WhatsAppFloat />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

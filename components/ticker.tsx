@@ -1,14 +1,17 @@
-import { bannerLine } from "@/lib/banner";
+import { getTranslations } from "next-intl/server";
 
-export function Ticker({ hidden = false }: { hidden?: boolean }) {
+export async function Ticker({ hidden = false }: { hidden?: boolean }) {
+  const t = await getTranslations();
+  const line = t("ticker");
+
   return (
     <div className="ticker" aria-hidden={hidden ? true : undefined}>
-      {hidden ? null : <p className="sr-only">{bannerLine}</p>}
+      {hidden ? null : <p className="sr-only">{line}</p>}
       <div className="ticker-track" aria-hidden="true">
         {[0, 1].map((copy) => (
           <div className="ticker-group" key={copy}>
             {Array.from({ length: 6 }, (_, index) => (
-              <span key={index}>{bannerLine}</span>
+              <span key={index}>{line}</span>
             ))}
           </div>
         ))}

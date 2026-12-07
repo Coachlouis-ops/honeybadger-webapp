@@ -202,24 +202,31 @@ a:hover {
   flex-shrink: 0;
 }
 
-.lang a {
+.lang a,
+.lang button {
   min-width: 44px;
   min-height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 999px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
   font-size: 12px;
   font-weight: 800;
   color: var(--muted);
+  cursor: pointer;
 }
 
-.lang a.on {
+.lang a.on,
+.lang button.on {
   background: var(--purple);
   color: #fff;
 }
 
-.lang a.on:hover {
+.lang a.on:hover,
+.lang button.on:hover {
   color: #fff;
 }
 
@@ -454,6 +461,15 @@ a:hover {
   gap: 8px;
   padding: 0 0 16px;
   margin: 0 0 8px;
+}
+
+button.chip {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink);
 }
 
 .chip {
@@ -976,7 +992,7 @@ a:hover {
 
 @media (max-width: 800px) {
   body {
-    padding-bottom: 156px;
+    padding-bottom: 96px;
   }
 
   .sticky {
@@ -1357,15 +1373,62 @@ a:hover {
   height: 32px;
 }
 
+.sticky-wa {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--wa-green);
+  color: #fff;
+}
+
+.field-select,
+.time-choice {
+  font: inherit;
+  color: var(--ink);
+}
+
+.field-select {
+  min-height: 52px;
+  border-radius: 14px;
+  border: 1px solid var(--silver);
+  padding: 12px 14px;
+  background: #fff;
+  width: 100%;
+}
+
+.time-choice {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.time-choice legend {
+  font-weight: 800;
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  height: 0;
+  overflow: hidden;
+}
+
 @media (max-width: 800px) {
   .wa-float {
-    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    display: none;
   }
 
-  .wrap {
-    width: auto;
-    margin-left: 16px;
-    margin-right: 78px;
+  .sticky-wa {
+    display: inline-flex;
   }
 
   .hero {

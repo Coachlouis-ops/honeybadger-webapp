@@ -1,7 +1,11 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { itemNumber, type ShopItem } from "@/lib/shop-items";
 
-export function ProductPhoto({ item }: { item: ShopItem }) {
+export function ProductPhoto({ item, name }: { item: ShopItem; name: string }) {
+  const t = useTranslations("shop");
   const number = itemNumber(item.sort_order);
 
   if (item.image_ready) {
@@ -9,7 +13,7 @@ export function ProductPhoto({ item }: { item: ShopItem }) {
       <Image
         className="product-photo"
         src={item.image}
-        alt={`${item.name}. Product photo.`}
+        alt={name}
         width={1200}
         height={900}
       />
@@ -17,14 +21,10 @@ export function ProductPhoto({ item }: { item: ShopItem }) {
   }
 
   return (
-    <div
-      className="ph"
-      role="img"
-      aria-label={`Product photo coming, 1200 by 900, item ${item.sort_order}`}
-    >
-      <span className="ph-item">Item {number}</span>
-      <span className="ph-title">Product photo coming, 1200 × 900</span>
-      <span className="ph-spec">Placeholder for a landscape photo</span>
+    <div className="ph" role="img" aria-label={t("photoLabel", { n: item.sort_order })}>
+      <span className="ph-item">{t("item", { n: number })}</span>
+      <span className="ph-title">{t("photoTitle")}</span>
+      <span className="ph-spec">{t("photoSpec")}</span>
     </div>
   );
 }
