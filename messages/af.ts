@@ -24,6 +24,7 @@ const af = {
     how: "Hoe dit werk",
     whatsapp: "WhatsApp Honey Badger",
     seeTech: "Sien die tegnologie",
+    seeBusiness: "Sien hierdie besigheid",
     applySoon: "Aansoeke maak binnekort oop",
     apply: "Doen aansoek om dit te bestuur",
     backShop: "Terug na die winkel",

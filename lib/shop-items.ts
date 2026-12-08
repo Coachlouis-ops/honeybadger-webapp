@@ -34,14 +34,16 @@ export type ShopItem = {
   features?: readonly string[];
   detail?: string;
   note?: string;
+  business_page?: string;
 };
 
 export const shopItems: readonly ShopItem[] = [
   {
     slug: "multi-supplier-search",
     sort_order: 1,
-    name: "Multi-supplier search",
-    description: "Search and compare across many suppliers.",
+    name: "Furniture supplier search",
+    description: "Shoppers compare furniture prices from many suppliers in one place.",
+    business_page: "/business/furniture-supplier-search",
     image: "/shop/01-multi-supplier.webp",
     image_ready: true,
     image_alt:

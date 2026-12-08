@@ -11,8 +11,8 @@ export type ShopAfCopy = {
 
 export const shopCopyAf: Record<string, ShopAfCopy> = {
   "multi-supplier-search": {
-    name: "Soek oor baie verskaffers",
-    description: "Soek en vergelyk oor baie verskaffers heen.",
+    name: "Meubelverskaffer-soektog",
+    description: "Kopers vergelyk meubelpryse van baie verskaffers op een plek.",
     image_alt:
       "’n Skootrekenaar op ’n tafel wat ’n meubelsoektog wys, met teëls om te soek, verskaffers te vergelyk, en inligting te vra.",
     built_for:

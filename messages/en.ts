@@ -22,6 +22,7 @@ const en = {
     how: "How it works",
     whatsapp: "WhatsApp Honey Badger",
     seeTech: "See the technology",
+    seeBusiness: "See this business",
     applySoon: "Applications opening soon",
     apply: "Apply to run this",
     backShop: "Back to the shop",

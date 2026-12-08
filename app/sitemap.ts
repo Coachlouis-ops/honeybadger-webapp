@@ -12,6 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/privacy",
     "/terms",
+    "/business/furniture-supplier-search",
+    "/business/furniture-supplier-search/test",
+    "/business/terms",
+    "/business/privacy",
   ];
 
   const locales = ["", "/af"];

@@ -40,7 +40,13 @@ export function ShopCard({
         </div>
         <p className="core">{copy.description}</p>
         <div className="card-actions">
-          <ApplyControl item={item} previewApply={previewApply} />
+          {item.business_page ? (
+            <Link className="btn btn-primary" href={item.business_page}>
+              {t("actions.seeBusiness")}
+            </Link>
+          ) : (
+            <ApplyControl item={item} previewApply={previewApply} />
+          )}
           <Link className="card-link" href={`/shop/${item.slug}`}>
             {t("actions.seeTech")} <span aria-hidden="true">→</span>
           </Link>
