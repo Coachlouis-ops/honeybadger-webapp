@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
   fitVerdict,
@@ -44,6 +44,7 @@ export function FitTest() {
   const [shown, setShown] = useState(0);
   const [reveal, setReveal] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const advanceTimer = useRef<number | null>(null);
 
   const order = useMemo(() => {
     const random = mix(seed);
@@ -75,7 +76,8 @@ export function FitTest() {
   function choose(option: FitOption) {
     const next = [...picks.slice(0, step), option];
     setPicks(next);
-    window.setTimeout(() => {
+    if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+    advanceTimer.current = window.setTimeout(() => {
       if (step === furnitureFitQuestions.length - 1) {
         const answers: FitAnswer[] = furnitureFitQuestions.map((item, index) => ({
           question: item.prompt,
@@ -92,7 +94,7 @@ export function FitTest() {
         return;
       }
       setStep(step + 1);
-    }, reduceMotion ? 0 : 220);
+    }, reduceMotion ? 0 : 650);
   }
 
   function goToForm() {
@@ -169,19 +171,36 @@ export function FitTest() {
       <div className="fit-progress" aria-hidden="true">
         <span style={{ width: `${progress}%` }} />
       </div>
-      <h1>{question.prompt}</h1>
+      <h1 className="fit-q">{question.prompt}</h1>
       <div className="fit-options" role="group" aria-label={question.prompt}>
-        {choices.map((option) => (
-          <button key={option.text} type="button" onClick={() => choose(option)}>
-            {option.text}
-          </button>
-        ))}
+        {choices.map((option) => {
+          const picked = picks[step]?.text === option.text;
+          return (
+            <button
+              key={option.text}
+              type="button"
+              className={picked ? "is-on" : undefined}
+              aria-pressed={picked}
+              onClick={() => choose(option)}
+            >
+              {picked ? (
+                <span className="fit-tick" aria-hidden="true">
+                  ✓
+                </span>
+              ) : null}
+              {option.text}
+            </button>
+          );
+        })}
       </div>
       <button
         className="btn btn-secondary"
         type="button"
         disabled={step === 0}
-        onClick={() => setStep((value) => Math.max(0, value - 1))}
+        onClick={() => {
+          if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+          setStep((value) => Math.max(0, value - 1));
+        }}
       >
         Back
       </button>
