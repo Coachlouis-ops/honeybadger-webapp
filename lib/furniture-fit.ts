@@ -7,9 +7,9 @@ export type FitQuestion = {
 
 export const furnitureFitQuestions: readonly FitQuestion[] = [
   {
-    prompt: "How do you feel about phoning or visiting a business owner you have never met?",
+    prompt: "How do you feel about phoning, emailing or WhatsApping a business owner you have never met?",
     options: [
-      { text: "I enjoy it. I like meeting new people", points: 2 },
+      { text: "I enjoy it. I like talking to new people", points: 2 },
       { text: "I can do it if I have a script", points: 1 },
       { text: "I would rather not", points: 0 },
     ],
