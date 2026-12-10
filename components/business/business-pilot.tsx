@@ -67,14 +67,16 @@ function Stack({
   total,
   max,
   suffix,
+  maxPx,
 }: {
   segments: BarSegment[];
   label: string;
   total: number;
   max: number;
   suffix: string;
+  maxPx: number;
 }) {
-  const height = Math.max(48, Math.round((220 * total) / max));
+  const height = Math.max(28, Math.round((maxPx * total) / max));
   return (
     <div className="biz-bar-col">
       <div className="biz-stack" style={{ height }} aria-hidden="true">
@@ -88,7 +90,7 @@ function Stack({
       </div>
       <strong>{label}</strong>
       <span>
-        About {formatRand(total)} {suffix}
+        {formatRand(total)} {suffix}
       </span>
     </div>
   );
@@ -176,64 +178,60 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
             </div>
           ) : null}
           {slide.money ? (
-            <>
+            <div className="biz-money">
               <p className="biz-note">Example only, not a promise</p>
+              <h3>Every month</h3>
               <div
                 className="biz-bars"
-                aria-label={`${slide.money.lowLabel} about ${formatRand(slide.money.lowTotal)} and ${slide.money.highLabel} about ${formatRand(slide.money.highTotal)} ${slide.money.totalSuffix}`}
+                aria-label={`Every month, low ${formatRand(slide.money.lowTotal)} and high ${formatRand(slide.money.highTotal)}`}
               >
                 <Stack
                   segments={slide.money.lowSegments}
-                  label={slide.money.lowLabel}
+                  label="Low"
                   total={slide.money.lowTotal}
                   max={monthlyMax}
-                  suffix={slide.money.totalSuffix}
+                  suffix="a month"
+                  maxPx={64}
                 />
                 <Stack
                   segments={slide.money.highSegments}
-                  label={slide.money.highLabel}
+                  label="High"
                   total={slide.money.highTotal}
                   max={monthlyMax}
-                  suffix={slide.money.totalSuffix}
+                  suffix="a month"
+                  maxPx={64}
                 />
               </div>
-              {slide.money.legend ? (
-                <div className="biz-legend">
-                  {slide.money.legend.map((item) => (
-                    <span key={item.label}>
-                      <i
-                        style={{
-                          background:
-                            item.tone === "purple" ? "#660af7" : item.tone === "orange" ? "#ff6b1a" : "#00d4ff",
-                        }}
-                      />{" "}
-                      {item.label}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
               {slide.money.onceOff ? (
                 <>
-                  <h3>{slide.money.onceOff.heading}</h3>
-                  <div className="biz-bars" aria-label={slide.money.onceOff.heading}>
+                  <h3>Once-off set-up</h3>
+                  <div
+                    className="biz-bars"
+                    aria-label={`Once-off set-up, low ${formatRand(slide.money.onceOff.low)} and high ${formatRand(slide.money.onceOff.high)}`}
+                  >
                     <Stack
                       segments={[{ amount: slide.money.onceOff.low, tone: "orange" }]}
-                      label={slide.money.onceOff.lowLabel}
+                      label="Low"
                       total={slide.money.onceOff.low}
                       max={Math.max(slide.money.onceOff.low, slide.money.onceOff.high)}
                       suffix="once-off"
+                      maxPx={52}
                     />
                     <Stack
                       segments={[{ amount: slide.money.onceOff.high, tone: "orange" }]}
-                      label={slide.money.onceOff.highLabel}
+                      label="High"
                       total={slide.money.onceOff.high}
                       max={Math.max(slide.money.onceOff.low, slide.money.onceOff.high)}
                       suffix="once-off"
+                      maxPx={52}
                     />
                   </div>
                 </>
               ) : null}
-            </>
+              <p className="biz-note">
+                Before costs. Training, data loading, extras and support sit on top.
+              </p>
+            </div>
           ) : null}
           {slide.more || slide.money?.more ? <More>{slide.more ?? slide.money?.more ?? ""}</More> : null}
         </section>

@@ -251,6 +251,39 @@
   align-items: end;
 }
 
+.biz-money {
+  margin-bottom: 8px;
+}
+
+.biz-money h3 {
+  margin: 10px 0 6px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.biz-section h2:focus {
+  outline: 2px solid var(--purple);
+  outline-offset: 6px;
+}
+
+.biz-money .biz-bar-col strong,
+.biz-money .biz-bar-col span {
+  display: block;
+  width: 100%;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.biz-money .biz-bar-col span {
+  min-height: 2.4em;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.biz-money .biz-stack {
+  width: min(100%, 110px);
+}
+
 .biz-bar-col {
   display: flex;
   flex-direction: column;
