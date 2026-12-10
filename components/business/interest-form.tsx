@@ -7,7 +7,15 @@ import { site } from "@/lib/site";
 
 const STORAGE_KEY = "hb-furniture-fit";
 
-export function InterestForm({ scoreFromUrl }: { scoreFromUrl?: string }) {
+export function InterestForm({
+  scoreFromUrl,
+  storageKey = STORAGE_KEY,
+  businessName = "Furniture supplier search",
+}: {
+  scoreFromUrl?: string;
+  storageKey?: string;
+  businessName?: string;
+}) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
 
@@ -18,7 +26,7 @@ export function InterestForm({ scoreFromUrl }: { scoreFromUrl?: string }) {
     const data = new FormData(event.currentTarget);
     let saved: { score?: number; answers?: FitAnswer[] } = {};
     try {
-      saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}");
+      saved = JSON.parse(sessionStorage.getItem(storageKey) || "{}");
     } catch {
       saved = {};
     }
@@ -39,6 +47,7 @@ export function InterestForm({ scoreFromUrl }: { scoreFromUrl?: string }) {
         consent: data.get("consent") === "on",
         terms: data.get("terms") === "on",
         marketing: data.get("marketing") === "on",
+        business: businessName,
         website: data.get("website"),
         score: Number.isFinite(score) ? score : null,
         answers: saved.answers ?? [],

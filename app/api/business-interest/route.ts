@@ -45,6 +45,7 @@ export async function POST(req: Request) {
     const consent = body.consent === true;
     const terms = body.terms === true;
     const marketing = body.marketing === true;
+    const business = asText(body.business, 120) || "Furniture supplier search";
     const score = typeof body.score === "number" && Number.isFinite(body.score) ? body.score : null;
     const answers = Array.isArray(body.answers) ? body.answers.slice(0, 10) : [];
 
@@ -73,9 +74,9 @@ export async function POST(req: Request) {
       from: "Honey Badger <info@honeybadgertech.com>",
       to: ["info@honeybadgertech.com"],
       replyTo: email,
-      subject: "Furniture supplier search interest",
+      subject: `${business} interest`,
       html: `
-        <h2>Furniture supplier search</h2>
+        <h2>${escapeHtml(business)}</h2>
         <p><strong>Name:</strong> ${escapeHtml(name)} ${escapeHtml(surname)}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Cell:</strong> ${escapeHtml(cell)}</p>
@@ -100,7 +101,7 @@ export async function POST(req: Request) {
       from: "Honey Badger <info@honeybadgertech.com>",
       to: [email],
       subject: "We got it",
-      html: `<p>Hello ${escapeHtml(name)},</p><p>We got it. We will contact you within 2 working days about the furniture supplier search business.</p><p>Honey Badger Technologies<br/>info@honeybadgertech.com</p>`,
+      html: `<p>Hello ${escapeHtml(name)},</p><p>We got it. We will contact you within 2 working days about the ${escapeHtml(business)} business.</p><p>Honey Badger Technologies<br/>info@honeybadgertech.com</p>`,
     });
 
     return NextResponse.json({ success: true });

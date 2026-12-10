@@ -19,6 +19,11 @@ test("the old player development item is not in the shop", () => {
   assert.equal(/Badger Sports|SA Badger/i.test(items + af), false);
 });
 
+test("the company tile points at its business page", () => {
+  assert.equal(items.includes('business_page: "/business/company-management-system"'), true);
+  assert.equal(items.includes('name: "Company management system"'), true);
+});
+
 test("the furniture tile points at the pilot business page", () => {
   assert.equal(items.includes('name: "Furniture supplier search"'), true);
   assert.equal(items.includes('business_page: "/business/furniture-supplier-search"'), true);

@@ -65,6 +65,7 @@ export const shopItems: readonly ShopItem[] = [
     name: "Company management system",
     description:
       "A closed-loop company management system, with smart automation from the first lead to the final invoice.",
+    business_page: "/business/company-management-system",
     image: "/shop/02-company-management.webp",
     image_ready: true,
     image_alt:

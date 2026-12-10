@@ -191,6 +191,19 @@
   border-color: #8ed56a;
 }
 
+.biz-card.strong {
+  grid-column: 1 / -1;
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+  min-height: 84px;
+  justify-content: center;
+}
+
+.biz-card.strong span {
+  color: #fff;
+}
+
 .biz-badge {
   display: inline-flex;
   align-items: center;

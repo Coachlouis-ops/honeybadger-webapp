@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     "/business/furniture-supplier-search",
     "/business/furniture-supplier-search/test",
+    "/business/company-management-system",
+    "/business/company-management-system/test",
     "/business/terms",
     "/business/privacy",
   ];

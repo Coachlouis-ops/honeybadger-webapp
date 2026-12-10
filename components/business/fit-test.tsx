@@ -8,6 +8,7 @@ import {
   furnitureFitQuestions,
   type FitAnswer,
   type FitOption,
+  type FitQuestion,
 } from "@/lib/furniture-fit";
 
 const STORAGE_KEY = "hb-furniture-fit";
@@ -35,7 +36,15 @@ function shuffle(options: readonly FitOption[], random: () => number) {
   return copy;
 }
 
-export function FitTest() {
+export function FitTest({
+  questions = furnitureFitQuestions,
+  storageKey = STORAGE_KEY,
+  interestPath = "/business/furniture-supplier-search/interest",
+}: {
+  questions?: readonly FitQuestion[];
+  storageKey?: string;
+  interestPath?: string;
+}) {
   const router = useRouter();
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000_000));
   const [step, setStep] = useState(0);
@@ -48,12 +57,12 @@ export function FitTest() {
 
   const order = useMemo(() => {
     const random = mix(seed);
-    return furnitureFitQuestions.map((question) => shuffle(question.options, random));
-  }, [seed]);
+    return questions.map((question) => shuffle(question.options, random));
+  }, [seed, questions]);
 
   const score = picks.reduce((sum, pick) => sum + pick.points, 0);
   const verdict = fitVerdict(score);
-  const question = furnitureFitQuestions[step];
+  const question = questions[step];
   const choices = order[step];
 
   useEffect(() => {
@@ -78,14 +87,14 @@ export function FitTest() {
     setPicks(next);
     if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
     advanceTimer.current = window.setTimeout(() => {
-      if (step === furnitureFitQuestions.length - 1) {
-        const answers: FitAnswer[] = furnitureFitQuestions.map((item, index) => ({
+      if (step === questions.length - 1) {
+        const answers: FitAnswer[] = questions.map((item, index) => ({
           question: item.prompt,
           answer: next[index]?.text ?? "",
           points: next[index]?.points ?? 0,
         }));
         const total = next.reduce((sum, pick) => sum + pick.points, 0);
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ score: total, answers }));
+        sessionStorage.setItem(storageKey, JSON.stringify({ score: total, answers }));
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         setReduceMotion(reduce);
         setShown(reduce ? total : 0);
@@ -98,7 +107,7 @@ export function FitTest() {
   }
 
   function goToForm() {
-    router.push(`/business/furniture-supplier-search/interest?score=${score}`);
+    router.push(`${interestPath}?score=${score}`);
   }
 
   if (!question || !choices) return null;
@@ -161,12 +170,12 @@ export function FitTest() {
     );
   }
 
-  const progress = ((step + 1) / furnitureFitQuestions.length) * 100;
+  const progress = ((step + 1) / questions.length) * 100;
 
   return (
     <section>
       <p className="biz-kicker">
-        {step + 1} of {furnitureFitQuestions.length}
+        {step + 1} of {questions.length}
       </p>
       <div className="fit-progress" aria-hidden="true">
         <span style={{ width: `${progress}%` }} />
