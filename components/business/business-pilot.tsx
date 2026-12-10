@@ -229,7 +229,7 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
                 </>
               ) : null}
               <p className="biz-note">
-                Before costs. Training, data loading, extras and support sit on top.
+                {slide.money.foot ?? "Before costs."}
               </p>
             </div>
           ) : null}

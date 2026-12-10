@@ -37,15 +37,16 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   },
   "complete-business-system": {
     name: "Volledige besigheidstelsel",
-    description: "’n Volledige besigheidstelsel in een rekenaarprogram.",
+    description:
+      "Verkoop ’n slim stelsel wat ’n maatskappy se bemarking, plasings, navrae en boeke doen.",
     image_alt:
       "’n Skootrekenaar met grafieke vir verkope, voorraad en ’n kaart, langs teëls vir bemarking, verkope, finansies en voorraad.",
     built_for:
-      "Verkope, voorraad, aflewerings en die boeke, saam in een rekenaarstelsel.",
+      "’n Maatskappy wat sy bemarking, plasings, navrae en boeke in een stelsel wil hê, op ’n rekenaar of ’n foon.",
     also_works_for: [
-      "’n Fabriek wat voorraad hou",
-      "’n Groothandel",
-      "’n Handel wat aflewerings doen",
+      "’n Salon, restaurant of plaaslike winkel",
+      "’n Eenpersoon- of familiebesigheid",
+      "’n Groeiende maatskappy wat meer navrae wil hê",
     ],
   },
   "industrial-catalogue": {

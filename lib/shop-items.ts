@@ -87,7 +87,9 @@ export const shopItems: readonly ShopItem[] = [
     slug: "complete-business-system",
     sort_order: 3,
     name: "Complete business system",
-    description: "A complete business system in one desktop app.",
+    description:
+      "Sell a smart system that runs a company’s marketing, posts, leads and books.",
+    business_page: "/business/complete-business-system",
     image: "/shop/03-complete-business-system.webp",
     image_ready: true,
     image_alt:
@@ -96,11 +98,11 @@ export const shopItems: readonly ShopItem[] = [
     apply_enabled: false,
     category: "business_systems",
     built_for:
-      "Sales, stock, deliveries and the books, together in one desktop system.",
+      "A company that wants its marketing, posts, lead follow-ups and books handled in one system, on a computer or a phone.",
     also_works_for: [
-      "A factory that keeps stock",
-      "A wholesale business",
-      "A trade that runs deliveries",
+      "A salon, restaurant or local shop",
+      "A one-person or family business",
+      "A growing company that wants more leads",
     ],
   },
   {

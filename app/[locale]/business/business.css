@@ -49,7 +49,7 @@
 }
 
 .biz-slides {
-  scroll-margin-top: 12px;
+  scroll-margin-top: 188px;
 }
 
 .slide-nav {
@@ -422,6 +422,10 @@
 }
 
 @media (min-width: 800px) {
+  .biz-slides {
+    scroll-margin-top: 120px;
+  }
+
   .slide-nav {
     position: static;
   }

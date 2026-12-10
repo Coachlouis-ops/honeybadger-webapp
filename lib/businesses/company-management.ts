@@ -186,6 +186,7 @@ export const companyBusiness: BusinessPageData = {
           low: low.once,
           high: high.once,
         },
+        foot: "Before costs. Training, data loading, extras and support sit on top.",
         more: `The low example is ${companyExample.low.companies} companies at ${formatRand(companyExample.low.monthlyEach)} a month (${formatRand(low.monthly)} a month), plus set-up of ${companyExample.low.companies} times ${formatRand(companyExample.low.setupEach)} (${formatRand(low.once)} once-off). The high example is ${companyExample.high.companies} companies at ${formatRand(companyExample.high.monthlyEach)} a month (${formatRand(high.monthly)} a month), plus set-up of ${companyExample.high.companies} times ${formatRand(companyExample.high.setupEach)} (${formatRand(high.once)} once-off). These amounts are before costs. Training, data loading, extras and support sit on top. This is an example only, not a promise of income.`,
       },
     },

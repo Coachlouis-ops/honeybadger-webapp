@@ -33,6 +33,8 @@ export type BizMoney = {
     high: number;
   };
   legend?: { label: string; tone: "purple" | "orange" | "cyan" }[];
+  /** Line under the bars. Defaults to “Before costs.” */
+  foot?: string;
   more: string;
 };
 
