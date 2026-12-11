@@ -131,7 +131,9 @@ export const shopItems: readonly ShopItem[] = [
     slug: "branded-storefront-app",
     sort_order: 5,
     name: "Branded storefront app",
-    description: "A branded storefront app.",
+    description:
+      "Sell a shop app in the shop’s own name. Shoppers browse, see specials and send an order.",
+    business_page: "/business/branded-storefront-app",
     image: "/shop/05-branded-storefront.webp",
     image_ready: true,
     image_alt:
@@ -140,11 +142,11 @@ export const shopItems: readonly ShopItem[] = [
     apply_enabled: false,
     category: "shops",
     built_for:
-      "A furniture shopper who wants to browse a branded catalogue on their phone and send an enquiry.",
+      "Any shop that sells to the public and wants its own app, in its name and colours, with ranges, specials and phone alerts.",
     also_works_for: [
       "A clothing boutique",
       "A homeware shop",
-      "Any specialist retailer that wants their own phone storefront",
+      "A furniture shop",
     ],
   },
   {

@@ -41,6 +41,11 @@ test("the industrial catalogue tile points at its business page", () => {
   assert.equal(af.includes("company-product-catalogue"), false);
 });
 
+test("the branded storefront tile points at its business page", () => {
+  assert.equal(items.includes('business_page: "/business/branded-storefront-app"'), true);
+  assert.equal(items.includes('slug: "branded-storefront-app"'), true);
+});
+
 test("the shop list has 11 items and every apply switch is off", () => {
   const slugs = [...items.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
   assert.equal(slugs.length, 11);

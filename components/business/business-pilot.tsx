@@ -46,6 +46,14 @@ function StepIcon({ icon }: { icon: BizStep["icon"] }) {
       </svg>
     );
   }
+  if (icon === "tag") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 12l8-8h6v6l-8 8-6-6z" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="15" cy="9" r="1.2" fill="currentColor" />
+      </svg>
+    );
+  }
   if (icon === "paid") {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">

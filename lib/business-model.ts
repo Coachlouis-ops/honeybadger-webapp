@@ -9,7 +9,7 @@ export type BizStep = {
   label: string;
   hint?: string;
   main?: boolean;
-  icon: "search" | "chart" | "chat" | "lead" | "box" | "paid";
+  icon: "search" | "chart" | "chat" | "lead" | "box" | "paid" | "tag";
 };
 
 export type BarSegment = {

@@ -65,15 +65,16 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   },
   "branded-storefront-app": {
     name: "Handelsmerk-winkeltoep",
-    description: "’n Handelsmerk-winkeltoep.",
+    description:
+      "Verkoop ’n winkeltoep in die winkel se eie naam. Kopers blaai, sien spesiale aanbiedinge en stuur ’n bestelling.",
     image_alt:
       "’n Foon wat ’n meubelwinkel wys, met banke, beddens en eetkamermeubels, langs ’n leerbank in ’n kamer.",
     built_for:
-      "’n Meubelkoper wat ’n handelsmerk-katalogus op ’n foon wil blaai en ’n navraag wil stuur.",
+      "Enige winkel wat aan die publiek verkoop en sy eie toep wil hê, in sy naam en kleure, met reekse, spesiale aanbiedinge en foonwaarskuwings.",
     also_works_for: [
       "’n Klerewinkel",
       "’n Huishoudelike winkel",
-      "Enige spesialiswinkel wat sy eie foonwinkel wil hê",
+      "’n Meubelwinkel",
     ],
   },
   "town-business-directory": {
