@@ -11,10 +11,12 @@ export function InterestForm({
   scoreFromUrl,
   storageKey = STORAGE_KEY,
   businessName = "Furniture supplier search",
+  askTown = false,
 }: {
   scoreFromUrl?: string;
   storageKey?: string;
   businessName?: string;
+  askTown?: boolean;
 }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -40,6 +42,7 @@ export function InterestForm({
         email: data.get("email"),
         cell: data.get("cell"),
         city: data.get("city"),
+        town: data.get("town"),
         work: data.get("work"),
         hours: data.get("hours"),
         sales: data.get("sales"),
@@ -103,6 +106,13 @@ export function InterestForm({
         Which city or area are you in?
         <input name="city" required maxLength={120} />
       </label>
+      {askTown ? (
+        <label className="field">
+          Which town do you want?
+          <input name="town" required maxLength={120} />
+          <span className="fine">One owner per town. Tell us the town you want to run.</span>
+        </label>
+      ) : null}
       <label className="field">
         What do you do now?
         <input name="work" required maxLength={160} />
@@ -130,7 +140,7 @@ export function InterestForm({
         <input type="checkbox" name="consent" required />
         <span>
           I agree that Honey Badger Technologies may keep my name, surname, email address, cellphone
-          number and my test answers, and use them to contact me about this business. I understand my
+          number{askTown ? ", the town I want to run" : ""} and my test answers, and use them to contact me about this business. I understand my
           information is handled under the Protection of Personal Information Act (POPIA). I have read
           the <Link href="/business/privacy">privacy notice</Link>.
         </span>

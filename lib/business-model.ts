@@ -14,7 +14,7 @@ export type BizStep = {
 
 export type BarSegment = {
   amount: number;
-  tone: "purple" | "orange" | "cyan";
+  tone: "purple" | "orange" | "cyan" | "pink";
 };
 
 export type BizMoney = {

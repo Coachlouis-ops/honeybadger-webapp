@@ -91,7 +91,7 @@ function Stack({
         {segments.map((segment) => (
           <div
             key={`${segment.tone}-${segment.amount}`}
-            className={`biz-seg ${segment.tone === "purple" ? "retainers" : segment.tone === "orange" ? "ads" : "leads"}`}
+            className={`biz-seg ${segment.tone === "purple" ? "retainers" : segment.tone === "orange" ? "ads" : segment.tone === "pink" ? "posts" : "leads"}`}
             style={{ flex: segment.amount }}
           />
         ))}

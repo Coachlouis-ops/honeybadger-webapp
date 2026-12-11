@@ -153,7 +153,9 @@ export const shopItems: readonly ShopItem[] = [
     slug: "town-business-directory",
     sort_order: 6,
     name: "Town business directory",
-    description: "A town directory of approved local businesses.",
+    description:
+      "Run the directory for your own town. Local businesses pay to be listed. Residents use it free.",
+    business_page: "/business/town-business-directory",
     image: "/shop/06-town-business-directory.webp",
     image_ready: true,
     image_alt:
@@ -162,11 +164,11 @@ export const shopItems: readonly ShopItem[] = [
     apply_enabled: false,
     category: "local",
     built_for:
-      "Residents and visitors who want to find approved local businesses in one town, and businesses that want to apply to be listed.",
+      "One owner runs the directory for one town or area. Local businesses pay to be listed, featured or to advertise. Residents search free.",
     also_works_for: [
-      "Any other town or suburb",
+      "A small town",
+      "A suburb",
       "A tourism area",
-      "A business-chamber directory",
     ],
   },
   {

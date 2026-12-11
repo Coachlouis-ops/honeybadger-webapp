@@ -74,7 +74,7 @@ export const businessPrivacy = {
     },
     {
       h: "2. What we collect",
-      p: "Your name and surname. Your email address. Your cellphone number. Which city or area you are in, what you do now, how many hours you can give, whether you have sold before, and when you would like to start. Which business you are interested in. Your answers to the fit test and your result. The date and time you sent the form, and a record of the consent you gave. Basic technical details, such as the type of device and browser, and which pages were visited. [confirm against what the site actually records]\n\nWe do not ask for your identity number, your banking information, or a secret login.",
+      p: "Your name and surname. Your email address. Your cellphone number. Which city or area you are in, what you do now, how many hours you can give, whether you have sold before, and when you would like to start. If you ask to run a town directory, which town you want. Which business you are interested in. Your answers to the fit test and your result. The date and time you sent the form, and a record of the consent you gave. Basic technical details, such as the type of device and browser, and which pages were visited. [confirm against what the site actually records]\n\nWe do not ask for your identity number, your banking information, or a secret login.",
     },
     {
       h: "3. Why we collect it",

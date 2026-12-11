@@ -321,6 +321,7 @@
 .biz-seg.retainers { background: var(--purple); color: #fff; }
 .biz-seg.ads { background: var(--neon-orange); }
 .biz-seg.leads { background: var(--neon-cyan); }
+.biz-seg.posts { background: var(--neon-pink); color: var(--ink); }
 
 .biz-note {
   margin: 8px 0 0;

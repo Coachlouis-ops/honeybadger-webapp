@@ -38,6 +38,7 @@ export async function POST(req: Request) {
     const email = asText(body.email, 200);
     const cell = asText(body.cell, 40);
     const city = asText(body.city, 120);
+    const town = asText(body.town, 120);
     const work = asText(body.work, 160);
     const hours = asText(body.hours, 40);
     const sales = body.sales === "yes" || body.sales === "no" ? body.sales : "";
@@ -81,6 +82,7 @@ export async function POST(req: Request) {
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Cell:</strong> ${escapeHtml(cell)}</p>
         <p><strong>City:</strong> ${escapeHtml(city)}</p>
+        ${town ? `<p><strong>Town they want:</strong> ${escapeHtml(town)}</p>` : ""}
         <p><strong>Does now:</strong> ${escapeHtml(work)}</p>
         <p><strong>Hours a week:</strong> ${escapeHtml(hours)}</p>
         <p><strong>Sales experience:</strong> ${escapeHtml(sales)}</p>

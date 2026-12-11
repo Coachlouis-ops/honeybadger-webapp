@@ -22,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/business/industrial-catalogue/test",
     "/business/branded-storefront-app",
     "/business/branded-storefront-app/test",
+    "/business/town-business-directory",
+    "/business/town-business-directory/test",
     "/business/terms",
     "/business/privacy",
   ];

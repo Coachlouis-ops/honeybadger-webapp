@@ -79,15 +79,16 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   },
   "town-business-directory": {
     name: "Dorpsbesigheidsgids",
-    description: "’n Dorpsgids van goedgekeurde plaaslike besighede.",
+    description:
+      "Bestuur die gids vir jou eie dorp. Plaaslike besighede betaal om gelys te word. Inwoners gebruik dit verniet.",
     image_alt:
       "’n Skootrekenaar en ’n foon op ’n koffietafel, wat ’n dorpsgids wys met teëls vir winkels, kos, dienste en meer.",
     built_for:
-      "Inwoners en besoekers wat goedgekeurde plaaslike besighede in een dorp wil kry, en besighede wat wil aansoek doen om gelys te word.",
+      "Een eienaar bestuur die gids vir een dorp of gebied. Plaaslike besighede betaal om gelys, uitgelig of geadverteer te word. Inwoners soek verniet.",
     also_works_for: [
-      "Enige ander dorp of voorstad",
+      "’n Klein dorp",
+      "’n Voorstad",
       "’n Toerismegebied",
-      "’n Sakekamer-gids",
     ],
   },
   "school-community-app": {
