@@ -35,12 +35,18 @@ test("the furniture tile points at the pilot business page", () => {
   assert.equal(items.includes("player-development-app"), false);
 });
 
-test("the shop list has 12 items and every apply switch is off", () => {
+test("the industrial catalogue tile points at its business page", () => {
+  assert.equal(items.includes('business_page: "/business/industrial-catalogue"'), true);
+  assert.equal(items.includes('slug: "company-product-catalogue"'), false);
+  assert.equal(af.includes("company-product-catalogue"), false);
+});
+
+test("the shop list has 11 items and every apply switch is off", () => {
   const slugs = [...items.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(slugs.length, 12);
-  assert.equal(new Set(slugs).size, 12);
+  assert.equal(slugs.length, 11);
+  assert.equal(new Set(slugs).size, 11);
   const orders = [...items.matchAll(/sort_order: (\d+)/g)].map((match) => Number(match[1]));
-  assert.deepEqual(orders, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.deepEqual(orders, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]);
   assert.equal([...items.matchAll(/apply_enabled: true/g)].length, 0);
-  assert.equal([...items.matchAll(/apply_enabled: false/g)].length, 12);
+  assert.equal([...items.matchAll(/apply_enabled: false/g)].length, 11);
 });

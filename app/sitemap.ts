@@ -18,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/business/company-management-system/test",
     "/business/complete-business-system",
     "/business/complete-business-system/test",
+    "/business/industrial-catalogue",
+    "/business/industrial-catalogue/test",
     "/business/terms",
     "/business/privacy",
   ];

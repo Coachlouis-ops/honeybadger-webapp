@@ -128,7 +128,7 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
   return (
     <div className="biz">
       <p className="biz-kicker">{data.kicker}</p>
-      <h1 className="biz-title">{data.title}</h1>
+      <h1 className={data.title.length > 32 ? "biz-title compact" : "biz-title"}>{data.title}</h1>
       <p>{data.lede}</p>
       <div className="biz-strip" aria-label={data.stepsLabel}>
         {data.steps.map((item) => (
@@ -210,7 +210,11 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
                     aria-label={`Once-off set-up, low ${formatRand(slide.money.onceOff.low)} and high ${formatRand(slide.money.onceOff.high)}`}
                   >
                     <Stack
-                      segments={[{ amount: slide.money.onceOff.low, tone: "orange" }]}
+                      segments={
+                        slide.money.onceOff.lowSegments ?? [
+                          { amount: slide.money.onceOff.low, tone: "orange" },
+                        ]
+                      }
                       label="Low"
                       total={slide.money.onceOff.low}
                       max={Math.max(slide.money.onceOff.low, slide.money.onceOff.high)}
@@ -218,7 +222,11 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
                       maxPx={52}
                     />
                     <Stack
-                      segments={[{ amount: slide.money.onceOff.high, tone: "orange" }]}
+                      segments={
+                        slide.money.onceOff.highSegments ?? [
+                          { amount: slide.money.onceOff.high, tone: "orange" },
+                        ]
+                      }
                       label="High"
                       total={slide.money.onceOff.high}
                       max={Math.max(slide.money.onceOff.low, slide.money.onceOff.high)}

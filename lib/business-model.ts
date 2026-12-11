@@ -31,6 +31,9 @@ export type BizMoney = {
     highLabel: string;
     low: number;
     high: number;
+    /** When set, the once-off bars stack these parts. Otherwise one bar. */
+    lowSegments?: BarSegment[];
+    highSegments?: BarSegment[];
   };
   legend?: { label: string; tone: "purple" | "orange" | "cyan" }[];
   /** Line under the bars. Defaults to “Before costs.” */

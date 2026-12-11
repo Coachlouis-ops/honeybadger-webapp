@@ -51,15 +51,16 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   },
   "industrial-catalogue": {
     name: "Nywerheidskatalogus met kwotasie-mandjie",
-    description: "’n Nywerheidskatalogus met ’n kwotasie-mandjie.",
+    description:
+      "Verkoop ’n foonkatalogus sodat ’n koper ’n onderdeel kan soek, voorraad kan sien en ’n kwotasie kan stuur.",
     image_alt:
       "Laers, ratte en ’n ketting op ’n bank, langs ’n foon wat ’n onderdelekatalogus en ’n kwotasie-mandjie wys.",
     built_for:
-      "’n Handel in laers en kragoordrag, sodat ’n koper ’n onderdeel kan kry en ’n kwotasie kan vra.",
+      "Groothandelaars, fabrieke en enige ander verskaffer wat wil hê kopers soek volgens onderdeelnommer, naam of grootte, sien of dit in voorraad is, en een kwotasie stuur.",
     also_works_for: [
-      "Enige verskaffer van onderdele",
-      "Gereedskap en hardeware",
-      "Landboutoerusting",
+      "’n Verskaffer van laers, ratte, bande of gereedskap",
+      "’n Fabriek met ’n produkreeks",
+      "Enige ander verskaffer met ’n lys produkte",
     ],
   },
   "branded-storefront-app": {
@@ -146,21 +147,6 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
       "Nuus en opdaterings",
     ],
     also_works_for: ["’n Sportakademie", "’n Talentagentskap", "’n Klub", "’n Skool"],
-  },
-  "company-product-catalogue": {
-    name: "Maatskappy-produkkatalogus",
-    description: "’n Maatskappy-produkkatalogus met soek en ’n kwotasieversoek.",
-    image_alt:
-      "’n Foon wat produkte volgens kategorie wys, met soek en ’n kwotasieversoek, langs oorfone, skoene en ’n boor.",
-    detail:
-      "In gewone woorde: die produkte word volgens kategorie gewys, ’n koper kan soek, en hulle kan ’n kwotasie vra.",
-    built_for:
-      "Enige maatskappy wat sy produkte aanlyn volgens kategorie wil wys, sodat ’n koper kan soek en ’n kwotasie kan vra.",
-    also_works_for: [
-      "’n Groothandel",
-      "’n Fabriek met ’n produkreeks",
-      "’n Winkel wat meer as een soort produk verkoop",
-    ],
   },
   "on-demand-local-services": {
     name: "Plaaslike dienste-op-aanvraag-toep",

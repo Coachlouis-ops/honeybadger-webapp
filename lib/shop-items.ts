@@ -109,7 +109,9 @@ export const shopItems: readonly ShopItem[] = [
     slug: "industrial-catalogue",
     sort_order: 4,
     name: "Industrial catalogue with quote cart",
-    description: "An industrial catalogue with a quote cart.",
+    description:
+      "Sell a phone catalogue so a buyer can search a part, check stock and send a quote.",
+    business_page: "/business/industrial-catalogue",
     image: "/shop/04-industrial-catalogue.webp",
     image_ready: true,
     image_alt:
@@ -118,11 +120,11 @@ export const shopItems: readonly ShopItem[] = [
     apply_enabled: false,
     category: "shops",
     built_for:
-      "A bearings and power-transmission trade, so a buyer can find a part and send a quote request.",
+      "Wholesalers, factories and any other supplier who want buyers to search by part number, name or size, see if it is in stock, and send one quote.",
     also_works_for: [
-      "Any parts supplier",
-      "Tools and hardware",
-      "Agricultural equipment",
+      "A supplier of bearings, gears, belts or tools",
+      "A factory with a product range",
+      "Any other supplier with a list of products",
     ],
   },
   {
@@ -251,28 +253,6 @@ export const shopItems: readonly ShopItem[] = [
       "News and updates",
     ],
     also_works_for: ["A sports academy", "A talent agency", "A club", "A school"],
-  },
-  {
-    slug: "company-product-catalogue",
-    sort_order: 11,
-    name: "Company product catalogue",
-    description: "A company product catalogue with search and a quote request.",
-    image: "/shop/12-company-product-catalogue.webp",
-    image_ready: true,
-    image_alt:
-      "A phone showing products by category, with search and a quote request, next to headphones, shoes and a drill.",
-    named_with_permission: false,
-    apply_enabled: false,
-    category: "shops",
-    built_for:
-      "Any company that wants its products online by category, so a buyer can search and ask for a quote.",
-    detail:
-      "In plain terms: the products are shown by category, a buyer can search, and they can ask for a quote.",
-    also_works_for: [
-      "A wholesaler",
-      "A factory with a product range",
-      "A shop that sells more than one kind of product",
-    ],
   },
   {
     slug: "on-demand-local-services",
