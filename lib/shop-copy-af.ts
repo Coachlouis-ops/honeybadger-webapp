@@ -93,15 +93,16 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   },
   "school-community-app": {
     name: "Skoolgemeenskap-toep",
-    description: "’n Skoolgemeenskap-toep: nuus, sport, klub en gids.",
+    description:
+      "Verkoop ’n eie toep aan skole en klubs. Ouers sien nuus en wedstryde. Plaaslike besighede betaal om gesien te word.",
     image_alt:
       "’n Foon wat ’n skooltoep wys met teëls vir nuus, geleenthede, sport en die gemeenskap, langs ’n stapel boeke.",
     built_for:
-      "’n Skoolgemeenskap wat nuus, sportnuus, ’n ledeklub en ’n plaaslike gids nodig het, met Afrikaans in gedagte.",
+      "Skole en klubs wat hul eie toep wil hê vir nuus, wedstryde en foonwaarskuwings, in Engels en Afrikaans. Plaaslike besighede betaal om gesien te word. Ouers en lede gebruik dit verniet.",
     also_works_for: [
-      "’n Ander skool",
+      "’n Laer- of hoërskool",
       "’n Sportklub",
-      "’n Kerk of gemeenskapsorganisasie",
+      "’n Kerk of gemeenskapsgroep",
     ],
   },
   "bookkeeping-system": {

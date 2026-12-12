@@ -24,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/business/branded-storefront-app/test",
     "/business/town-business-directory",
     "/business/town-business-directory/test",
+    "/business/school-community-app",
+    "/business/school-community-app/test",
     "/business/terms",
     "/business/privacy",
   ];

@@ -175,7 +175,9 @@ export const shopItems: readonly ShopItem[] = [
     slug: "school-community-app",
     sort_order: 7,
     name: "School community app",
-    description: "A school community app: news, sport, club and directory.",
+    description:
+      "Sell a branded app to schools and clubs. Parents see news and fixtures. Local businesses pay to be seen.",
+    business_page: "/business/school-community-app",
     image: "/shop/07-school-community-app.webp",
     image_ready: true,
     image_alt:
@@ -184,11 +186,11 @@ export const shopItems: readonly ShopItem[] = [
     apply_enabled: false,
     category: "local",
     built_for:
-      "A school community that needs news, sport updates, a members’ club and a local directory, with Afrikaans in mind.",
+      "Schools and clubs that want their own app for news, fixtures and phone alerts, in English and Afrikaans. Local businesses pay to be seen. Parents and members use it free.",
     also_works_for: [
-      "Another school",
+      "A primary or high school",
       "A sports club",
-      "A church or community organisation",
+      "A church or community group",
     ],
   },
   {
