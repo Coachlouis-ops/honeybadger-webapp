@@ -1,0 +1,73 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+const items = readFileSync(new URL("../lib/shop-items.ts", import.meta.url), "utf8");
+const af = readFileSync(new URL("../lib/shop-copy-af.ts", import.meta.url), "utf8");
+
+test("the supplier marketplace is not in the shop", () => {
+  assert.equal(items.includes("supplier-marketplace"), false);
+  assert.equal(af.includes("supplier-marketplace"), false);
+  assert.equal(af.includes("Verskaffersmark"), false);
+});
+
+test("the old player development item is not in the shop", () => {
+  assert.equal(items.includes("player-development-app"), false);
+  assert.equal(af.includes("player-development-app"), false);
+  assert.equal(items.includes("sport-management-talent-agency"), true);
+  assert.equal(af.includes("sport-management-talent-agency"), true);
+  assert.equal(/Badger Sports|SA Badger/i.test(items + af), false);
+});
+
+test("the complete business tile points at its business page", () => {
+  assert.equal(items.includes('business_page: "/business/complete-business-system"'), true);
+  assert.equal(items.includes("one desktop app"), false);
+});
+
+test("the company tile points at its business page", () => {
+  assert.equal(items.includes('business_page: "/business/company-management-system"'), true);
+  assert.equal(items.includes('name: "Company management system"'), true);
+});
+
+test("the furniture tile points at the pilot business page", () => {
+  assert.equal(items.includes('name: "Furniture supplier search"'), true);
+  assert.equal(items.includes('business_page: "/business/furniture-supplier-search"'), true);
+  assert.equal(items.includes("player-development-app"), false);
+});
+
+test("the industrial catalogue tile points at its business page", () => {
+  assert.equal(items.includes('business_page: "/business/industrial-catalogue"'), true);
+  assert.equal(items.includes('slug: "company-product-catalogue"'), false);
+  assert.equal(af.includes("company-product-catalogue"), false);
+});
+
+test("the branded storefront tile points at its business page", () => {
+  assert.equal(items.includes('business_page: "/business/branded-storefront-app"'), true);
+  assert.equal(items.includes('slug: "branded-storefront-app"'), true);
+});
+
+test("the town directory tile points at its business page", () => {
+  assert.equal(items.includes('business_page: "/business/town-business-directory"'), true);
+  assert.equal(items.includes('slug: "town-business-directory"'), true);
+});
+
+test("the school community tile points at its business page", () => {
+  assert.equal(items.includes('business_page: "/business/school-community-app"'), true);
+  assert.equal(items.includes('slug: "school-community-app"'), true);
+});
+
+test("the bookkeeping tile points at its business page", () => {
+  assert.equal(items.includes('business_page: "/business/bookkeeping-system"'), true);
+  assert.equal(items.includes('slug: "bookkeeping-system"'), true);
+  assert.equal(items.includes("TEEZ"), false);
+});
+
+test("the shop list has 11 items and every apply switch is off", () => {
+  const slugs = [...items.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(slugs.length, 11);
+  assert.equal(new Set(slugs).size, 11);
+  const orders = [...items.matchAll(/sort_order: (\d+)/g)].map((match) => Number(match[1]));
+  assert.deepEqual(orders, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]);
+  assert.equal([...items.matchAll(/apply_enabled: true/g)].length, 0);
+  assert.equal([...items.matchAll(/apply_enabled: false/g)].length, 11);
+});

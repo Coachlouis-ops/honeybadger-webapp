@@ -1,0 +1,22 @@
+export const steps = [
+  {
+    n: 1,
+    title: "Pick a business",
+    body: "Browse the shop. Look at what each system does, what it was built for, and where else it can be used.",
+  },
+  {
+    n: 2,
+    title: "Apply to run it",
+    body: "If that item is available, fill in a short form. We talk. If it is a fit, you become the person who runs it.",
+  },
+  {
+    n: 3,
+    title: "Start and grow",
+    body: "You run the business. We look after the system.",
+  },
+  {
+    n: 4,
+    title: "It is included",
+    body: "No investment, no start-up cost, no monthly fee contracts. All the technology, social pages, and technical support are included.",
+  },
+] as const;
