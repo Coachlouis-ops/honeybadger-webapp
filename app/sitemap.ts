@@ -28,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/business/school-community-app/test",
     "/business/bookkeeping-system",
     "/business/bookkeeping-system/test",
+    "/business/social-posting-and-lead-system",
+    "/business/social-posting-and-lead-system/test",
     "/business/terms",
     "/business/privacy",
   ];

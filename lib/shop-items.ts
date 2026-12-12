@@ -220,7 +220,8 @@ export const shopItems: readonly ShopItem[] = [
     sort_order: 9,
     name: "Social posting and lead system",
     description:
-      "A posting and lead-generating system, plus a full social setup.",
+      "Sell a system that posts and follows up every enquiry. Posts and leads only.",
+    business_page: "/business/social-posting-and-lead-system",
     image: "/shop/09-social-posting.webp",
     image_ready: true,
     image_alt:
@@ -229,11 +230,11 @@ export const shopItems: readonly ShopItem[] = [
     apply_enabled: false,
     category: "business_systems",
     built_for:
-      "A business that needs profiles, branding, a content plan, regular posts and a way to turn interest into leads.",
+      "Small businesses that want posts to go out and every enquiry followed up. You sell it. Honey Badger sets each one up. No bookkeeping.",
     also_works_for: [
-      "A local shop",
-      "A professional practice",
-      "Any brand that needs steady posting and a clear path from a comment or message to a lead",
+      "A local shop, restaurant or salon",
+      "A builder, plumber or electrician",
+      "A guest house or event venue",
     ],
   },
   {

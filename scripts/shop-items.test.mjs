@@ -62,6 +62,11 @@ test("the bookkeeping tile points at its business page", () => {
   assert.equal(items.includes("TEEZ"), false);
 });
 
+test("the social posting tile points at its business page", () => {
+  assert.equal(items.includes('business_page: "/business/social-posting-and-lead-system"'), true);
+  assert.equal(items.includes('slug: "social-posting-and-lead-system"'), true);
+});
+
 test("the shop list has 11 items and every apply switch is off", () => {
   const slugs = [...items.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
   assert.equal(slugs.length, 11);

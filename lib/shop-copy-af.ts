@@ -122,15 +122,15 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   "social-posting-and-lead-system": {
     name: "Sosiale plasings- en navraagstelsel",
     description:
-      "’n Stelsel vir plasings en nuwe klante, plus ’n volledige sosiale opstelling.",
+      "Verkoop ’n stelsel wat plaas en elke navraag opvolg. Net plasings en navrae.",
     image_alt:
       "’n Skootrekenaar wat ’n plasingskalender wys, langs ’n foon met ’n lys vir sosiale bladsye.",
     built_for:
-      "’n Besigheid wat profiele, ’n voorkoms, ’n inhoudsplan, gereelde plasings en ’n pad van belangstelling na ’n navraag nodig het.",
+      "Klein besighede wat wil hê plasings gaan uit en elke navraag word opgevolg. Jy verkoop dit. Honey Badger stel elkeen op. Geen boekhouding nie.",
     also_works_for: [
-      "’n Plaaslike winkel",
-      "’n Professionele praktyk",
-      "Enige handelsmerk wat gereelde plasings en ’n duidelike pad van ’n boodskap na ’n navraag nodig het",
+      "’n Plaaslike winkel, restaurant of salon",
+      "’n Bouer, loodgieter of elektrisiën",
+      "’n Gastehuis of geleentheidslokaal",
     ],
   },
   "sport-management-talent-agency": {

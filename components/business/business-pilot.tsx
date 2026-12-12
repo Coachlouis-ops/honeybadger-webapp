@@ -136,7 +136,7 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
   return (
     <div className="biz">
       <p className="biz-kicker">{data.kicker}</p>
-      <h1 className={data.title.length > 32 ? "biz-title compact" : "biz-title"}>{data.title}</h1>
+      <h1 className={data.title.length > 28 ? "biz-title compact" : "biz-title"}>{data.title}</h1>
       <p>{data.lede}</p>
       <div className="biz-strip" aria-label={data.stepsLabel}>
         {data.steps.map((item) => (
