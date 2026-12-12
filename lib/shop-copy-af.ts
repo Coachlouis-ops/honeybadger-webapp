@@ -107,15 +107,16 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   },
   "bookkeeping-system": {
     name: "Boekhoudstelsel",
-    description: "Boekhouding: fakture, invoer van bankstate, en verslae.",
+    description:
+      "Verkoop ’n eenvoudige stelsel net vir boeke. Besighede stuur fakture, bring bankstate in en sien verslae.",
     image_alt:
       "’n Skootrekenaar wat fakture, geld in en geld uit, en verslae wys, langs ’n notaboek en ’n sakrekenaar.",
     built_for:
-      "’n Besigheid wat fakture, ’n manier om bankstate in te bring, en duidelike verslae nodig het, sonder ’n swaar geldstelsel.",
+      "Klein besighede wat hul eie boeke op ’n rekenaar of ’n foon doen. Jy verkoop die stelsel. Honey Badger stel elkeen op. Dit is net boeke.",
     also_works_for: [
-      "’n Klein professionele praktyk",
-      "’n Ambagsbesigheid",
-      "’n Sybesigheid wat skoon boeke nodig het",
+      "’n Klein winkel of familiebesigheid",
+      "’n Bouer, loodgieter of elektrisiën",
+      "’n Nuwe besigheid wat nou begin",
     ],
   },
   "social-posting-and-lead-system": {

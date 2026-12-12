@@ -26,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/business/town-business-directory/test",
     "/business/school-community-app",
     "/business/school-community-app/test",
+    "/business/bookkeeping-system",
+    "/business/bookkeeping-system/test",
     "/business/terms",
     "/business/privacy",
   ];

@@ -197,7 +197,9 @@ export const shopItems: readonly ShopItem[] = [
     slug: "bookkeeping-system",
     sort_order: 8,
     name: "Bookkeeping system",
-    description: "Bookkeeping: invoices, bank-statement import and reports.",
+    description:
+      "Sell a simple system for books only. Businesses send invoices, bring in bank statements and see reports.",
+    business_page: "/business/bookkeeping-system",
     image: "/shop/08-bookkeeping-system.webp",
     image_ready: true,
     image_alt:
@@ -206,11 +208,11 @@ export const shopItems: readonly ShopItem[] = [
     apply_enabled: false,
     category: "business_systems",
     built_for:
-      "A business that needs invoices, a way to bring in bank statements, and clear reports, without a heavy finance system.",
+      "Small businesses that do their own books on a computer or a phone. You sell the system. Honey Badger sets each one up. It is books only.",
     also_works_for: [
-      "A small professional practice",
-      "A trades business",
-      "A side business that needs clean books",
+      "A small shop or family business",
+      "A builder, plumber or electrician",
+      "A new business just starting out",
     ],
   },
   {
