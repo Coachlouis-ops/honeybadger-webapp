@@ -135,22 +135,23 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
   },
   "sport-management-talent-agency": {
     name: "Sportbestuur- en talentagentskapstelsel",
-    description: "Ontwikkel, verteenwoordig, bestuur en laat jou atlete groei in een stelsel.",
+    description:
+      "Bestuur jou eie sportakademie of talentagentskap. Profiele, punte, talentoekers, kampe en ’n winkel vir spanuitrusting.",
     image_alt:
-      "Atlete op ’n sportveld, langs ’n lys van spelerontwikkeling, talent, kontrakte, spanne en soektogte.",
-    built_for: "Sportakademies, talentagentskappe, klubs en skole.",
+      "Atlete op ’n sportveld, langs ’n lys van spelerontwikkeling, talent, spanne en soektogte.",
+    built_for:
+      "Jy bestuur jou eie sportakademie of talentagentskap. Honey Badger stel die stelsel op. Dit is net sport, nie skoolnuus vir ouers nie.",
     features: [
-      "Spelerprofiele met fiksheidstoetsuitslae (naellope, uithouvermoë, krag, spronge), omgesit in ’n eenvoudige punt uit 10",
-      "Ranglyste volgens ouderdomsgroep en posisie, met privaatheidskontroles",
-      "Video-hoogtepunte wat aan toetsuitslae gekoppel is",
-      "Oefen-, kos- en herstelplanne vir elke posisie",
-      "Gekeurde talentoekers en afrigters kan na talent soek; alle kontak gaan deur die agentskap",
-      "Ouertoestemming en beheer vir spelers onder 18",
-      "Bespreek toere en kampe aanlyn",
-      "Spanklerewinkel met ’n mandjie en aflewering",
-      "Nuus en opdaterings",
+      "Atleetprofiele met fiksheidsuitslae as ’n eenvoudige punt uit 10",
+      "Ranglyste volgens ouderdomsgroep en posisie",
+      "Video-hoogtepunte gekoppel aan die punte",
+      "Oefen-, kos- en herstelplanne",
+      "Gekeurde talentoekers en afrigters soek. Alle kontak gaan deur jou",
+      "Ouers keur alles goed vir atlete onder 18",
+      "Kamp- en toerbesprekings",
+      "’n Winkel vir spanuitrusting",
     ],
-    also_works_for: ["’n Sportakademie", "’n Talentagentskap", "’n Klub", "’n Skool"],
+    also_works_for: ["’n Sportakademie", "’n Talentagentskap", "’n Klub wat jong spelers ontwikkel"],
   },
   "on-demand-local-services": {
     name: "Plaaslike dienste-op-aanvraag-toep",

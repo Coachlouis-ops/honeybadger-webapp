@@ -30,6 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/business/bookkeeping-system/test",
     "/business/social-posting-and-lead-system",
     "/business/social-posting-and-lead-system/test",
+    "/business/sport-management-talent-agency",
+    "/business/sport-management-talent-agency/test",
     "/business/terms",
     "/business/privacy",
   ];
