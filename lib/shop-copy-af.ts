@@ -6,6 +6,7 @@ export type ShopAfCopy = {
   features?: readonly string[];
   detail?: string;
   note?: string;
+  tile_badge?: string;
   image_alt?: string;
 };
 
@@ -153,20 +154,20 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
     ],
     also_works_for: ["’n Sportakademie", "’n Talentagentskap", "’n Klub wat jong spelers ontwikkel"],
   },
-  "on-demand-local-services": {
-    name: "Plaaslike dienste-op-aanvraag-toep",
-    description:
-      "Mense vind en bespreek betroubare plaaslike hulp vir herstelwerk, skoonmaak, die tuin, verf, loodgieterwerk en elektriese werk.",
+  sluber: {
+    name: "Sluber",
+    description: "Werk soos Uber, maar vir dienste.",
+    tile_badge: "1 eienaar",
     image_alt:
-      "’n Hand wat ’n foon vashou met teëls vir herstelwerk, skoonmaak, tuinwerk, verf, loodgieterwerk en elektriese werk.",
+      "’n Foon op ’n pers en silwer agtergrond, met die naam Sluber op die skerm en teëls vir ’n herstel, ’n hondestap en padhulp.",
     detail:
-      "In gewone woorde: soek die werk, bespreek dit, stuur ’n boodskap aan die helper, en vra ’n kwotasie.",
+      "Die persoon kies ’n diens. Verskaffers naby kry die versoek, die naaste eerste. Hulle kies die eerste een wat antwoord.",
     built_for:
-      "’n Huishouding wat een plek wil hê om ’n betroubare plaaslike helper te kry, ’n tyd te bespreek, ’n boodskap te stuur, en ’n kwotasie te vra.",
+      "Een eienaar bestuur Sluber. Mense laai die toep af. Diensverskaffers registreer. Enige diens, van hospitale en noodpadhulp tot hondeuitlaters.",
     also_works_for: [
-      "’n Skoonmaker of tuinier wat besprekings in een toep wil hê",
-      "’n Verwer of ’n herstelman",
-      "’n Klein loodgieter- of elektrisiënshandel",
+      "’n Loodgieter of ’n elektrisiën",
+      "Noodpadhulp",
+      "’n Hondeuitlater",
     ],
   },
 };

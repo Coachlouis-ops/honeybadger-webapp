@@ -22,6 +22,16 @@ const nextConfig: NextConfig = {
         destination: "/af/business/industrial-catalogue",
         permanent: true,
       },
+      {
+        source: "/shop/on-demand-local-services",
+        destination: "/business/sluber",
+        permanent: true,
+      },
+      {
+        source: "/af/shop/on-demand-local-services",
+        destination: "/af/business/sluber",
+        permanent: true,
+      },
     ];
   },
 };

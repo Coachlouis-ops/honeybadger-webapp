@@ -59,5 +59,6 @@ export type BusinessPageData = {
   steps: BizStep[];
   testPath: string;
   interestPath: string;
+  hero?: { src: string; alt: string };
   slides: BizSlide[];
 };

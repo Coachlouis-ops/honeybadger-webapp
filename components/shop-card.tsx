@@ -37,6 +37,7 @@ export function ShopCard({
               {t(`status.${item.status}`)}
             </span>
           ) : null}
+          {copy.tile_badge ? <span className="badge badge-owner">{copy.tile_badge}</span> : null}
         </div>
         <p className="core">{copy.description}</p>
         <div className="card-actions">

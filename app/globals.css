@@ -1302,6 +1302,11 @@ button.chip {
   border-color: var(--neon-pink);
 }
 
+.badge-owner {
+  background: var(--purple);
+  color: #fff;
+}
+
 .badge-coming_soon {
   background: var(--neon-yellow);
   color: var(--ink);

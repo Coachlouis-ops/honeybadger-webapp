@@ -72,6 +72,14 @@ test("the sport academy tile points at its business page", () => {
   assert.equal(items.includes('slug: "sport-management-talent-agency"'), true);
 });
 
+test("the sluber tile is the only owner and replaces the old services tile", () => {
+  assert.equal(items.includes('slug: "sluber"'), true);
+  assert.equal(items.includes('business_page: "/business/sluber"'), true);
+  assert.equal(items.includes('name: "Sluber"'), true);
+  assert.equal(items.includes("on-demand-local-services"), false);
+  assert.equal(af.includes("on-demand-local-services"), false);
+});
+
 test("the shop list has 11 items and every apply switch is off", () => {
   const slugs = [...items.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
   assert.equal(slugs.length, 11);

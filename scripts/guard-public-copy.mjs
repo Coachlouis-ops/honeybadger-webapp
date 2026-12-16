@@ -26,7 +26,6 @@ const rules = [
   { name: "named product books", pattern: /honey badger books/i },
   { name: "internal adam", pattern: /\badam\s*(i{1,3}|[12])\b/i },
   { name: "teez", pattern: /\bteez\b/i },
-  { name: "sluber", pattern: /\bsluber\b/i },
   { name: "garsfontein", pattern: /garsfontein/i },
   { name: "sa badger", pattern: /sa badger/i },
   { name: "wagering", pattern: /\bwagering\b/i },

@@ -34,6 +34,8 @@ export type ShopItem = {
   features?: readonly string[];
   detail?: string;
   note?: string;
+  /** Short label on the shop tile, such as “1 owner only”. */
+  tile_badge?: string;
   business_page?: string;
 };
 
@@ -266,26 +268,27 @@ export const shopItems: readonly ShopItem[] = [
     also_works_for: ["A sports academy", "A talent agency", "A club that develops young players"],
   },
   {
-    slug: "on-demand-local-services",
+    slug: "sluber",
     sort_order: 12,
-    name: "On-demand local services app",
-    description:
-      "People find and book trusted local help for repairs, cleaning, the garden, painting, plumbing and electrical work.",
-    image: "/shop/13-local-services.webp",
+    name: "Sluber",
+    description: "Works like Uber, but for services.",
+    business_page: "/business/sluber",
+    tile_badge: "1 owner only",
+    image: "/shop/11-sluber.jpg",
     image_ready: true,
     image_alt:
-      "A hand holding a phone with tiles for repairs, cleaning, garden work, painting, plumbing and electrical work.",
-    named_with_permission: false,
+      "A phone on a purple and silver background, with the name Sluber on the screen and tiles for a repair, a dog walk and road help.",
+    named_with_permission: true,
     apply_enabled: false,
     category: "local",
     built_for:
-      "A household that wants one place to find a trusted local helper, book a time, send a message, and ask for a quote.",
+      "One owner runs Sluber. People download the app. Service providers register. Any service, from hospitals and emergency road help to dog walkers.",
     detail:
-      "In plain terms: search for the job, book it, message the helper, and ask for a quote.",
+      "The person picks a service. Nearby providers get the request, closest first. They choose the first one who responds.",
     also_works_for: [
-      "A cleaner or gardener who wants bookings in one app",
-      "A painter or a repair person",
-      "A small plumbing or electrical trade",
+      "A plumber or an electrician",
+      "Emergency road help",
+      "A dog walker",
     ],
   },
 ];
@@ -324,6 +327,7 @@ export function localizedShopItem(item: ShopItem, locale: string): LocalizedShop
       features: item.features,
       detail: item.detail,
       note: item.note,
+      tile_badge: item.tile_badge,
       image_alt: item.image_alt,
     };
   }
@@ -337,6 +341,7 @@ export function localizedShopItem(item: ShopItem, locale: string): LocalizedShop
     features: af?.features ?? item.features,
     detail: af?.detail ?? item.detail,
     note: af?.note ?? item.note,
+    tile_badge: af?.tile_badge ?? item.tile_badge,
     image_alt: af?.image_alt ?? item.image_alt,
   };
 }

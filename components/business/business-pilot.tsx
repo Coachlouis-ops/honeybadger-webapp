@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import type { BarSegment, BizStep, BusinessPageData } from "@/lib/business-model";
 import { formatRand } from "@/lib/furniture-earnings";
@@ -138,6 +139,17 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
       <p className="biz-kicker">{data.kicker}</p>
       <h1 className={data.title.length > 28 ? "biz-title compact" : "biz-title"}>{data.title}</h1>
       <p>{data.lede}</p>
+      {data.hero ? (
+        <Image
+          className="biz-hero"
+          src={data.hero.src}
+          alt={data.hero.alt}
+          width={1200}
+          height={900}
+          sizes="(max-width: 800px) 100vw, 640px"
+          priority
+        />
+      ) : null}
       <div className="biz-strip" aria-label={data.stepsLabel}>
         {data.steps.map((item) => (
           <div key={item.label} className={item.main ? "biz-step main" : "biz-step"}>
