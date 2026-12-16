@@ -70,6 +70,13 @@ function StepIcon({ icon }: { icon: BizStep["icon"] }) {
   );
 }
 
+function amountText(total: number, suffix: string, kind: "money" | "sales") {
+  if (kind === "sales") {
+    return `${total} ${total === 1 ? "sale" : "sales"} ${suffix}`;
+  }
+  return `${formatRand(total)} ${suffix}`;
+}
+
 function Stack({
   segments,
   label,
@@ -77,6 +84,7 @@ function Stack({
   max,
   suffix,
   maxPx,
+  kind,
 }: {
   segments: BarSegment[];
   label: string;
@@ -84,6 +92,7 @@ function Stack({
   max: number;
   suffix: string;
   maxPx: number;
+  kind: "money" | "sales";
 }) {
   const height = Math.max(28, Math.round((maxPx * total) / max));
   return (
@@ -98,9 +107,7 @@ function Stack({
         ))}
       </div>
       <strong>{label}</strong>
-      <span>
-        {formatRand(total)} {suffix}
-      </span>
+      <span>{amountText(total, suffix, kind)}</span>
     </div>
   );
 }
@@ -133,6 +140,7 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
   const monthlyMax = slide.money
     ? Math.max(slide.money.lowTotal, slide.money.highTotal)
     : 1;
+  const moneyKind = slide.money?.kind ?? "money";
 
   return (
     <div className="biz">
@@ -141,11 +149,11 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
       <p>{data.lede}</p>
       {data.hero ? (
         <Image
-          className="biz-hero"
+          className={data.hero.frame === "poster" ? "biz-hero poster" : "biz-hero"}
           src={data.hero.src}
           alt={data.hero.alt}
-          width={1200}
-          height={900}
+          width={data.hero.frame === "poster" ? 1080 : 1200}
+          height={data.hero.frame === "poster" ? 1920 : 900}
           sizes="(max-width: 800px) 100vw, 640px"
           priority
         />
@@ -203,7 +211,7 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
               <h3>Every month</h3>
               <div
                 className="biz-bars"
-                aria-label={`Every month, low ${formatRand(slide.money.lowTotal)} and high ${formatRand(slide.money.highTotal)}`}
+                aria-label={`Every month, low ${amountText(slide.money.lowTotal, "a month", moneyKind)} and high ${amountText(slide.money.highTotal, "a month", moneyKind)}`}
               >
                 <Stack
                   segments={slide.money.lowSegments}
@@ -212,6 +220,7 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
                   max={monthlyMax}
                   suffix="a month"
                   maxPx={64}
+                  kind={moneyKind}
                 />
                 <Stack
                   segments={slide.money.highSegments}
@@ -220,6 +229,7 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
                   max={monthlyMax}
                   suffix="a month"
                   maxPx={64}
+                  kind={moneyKind}
                 />
               </div>
               {slide.money.onceOff ? (
@@ -227,7 +237,7 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
                   <h3>Once-off set-up</h3>
                   <div
                     className="biz-bars"
-                    aria-label={`Once-off set-up, low ${formatRand(slide.money.onceOff.low)} and high ${formatRand(slide.money.onceOff.high)}`}
+                    aria-label={`Once-off set-up, low ${amountText(slide.money.onceOff.low, "once-off", moneyKind)} and high ${amountText(slide.money.onceOff.high, "once-off", moneyKind)}`}
                   >
                     <Stack
                       segments={
@@ -240,6 +250,7 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
                       max={Math.max(slide.money.onceOff.low, slide.money.onceOff.high)}
                       suffix="once-off"
                       maxPx={52}
+                      kind={moneyKind}
                     />
                     <Stack
                       segments={
@@ -252,6 +263,7 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
                       max={Math.max(slide.money.onceOff.low, slide.money.onceOff.high)}
                       suffix="once-off"
                       maxPx={52}
+                      kind={moneyKind}
                     />
                   </div>
                 </>

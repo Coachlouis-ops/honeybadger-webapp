@@ -11,6 +11,22 @@ export type ShopAfCopy = {
 };
 
 export const shopCopyAf: Record<string, ShopAfCopy> = {
+  "vector-agents": {
+    name: "Vector-agente",
+    description: "Verkoop gholfkarre en e-fietse op kommissie, oral in Suid-Afrika.",
+    tile_badge: "Landwyd",
+    image_alt:
+      "’n Swart gholfkar en ’n e-fiets, met die woorde word ’n Vector-agent, verkoopstelsel en kontrolepaneel ingesluit.",
+    detail:
+      "Jy teken aan, kry ’n wagkode, haal aan en volg op van jou kontrolepaneel, en verdien kommissie wanneer jy verkoop.",
+    built_for:
+      "Mense wat Vector-gholfkarre en e-fietse op kommissie wil verkoop, oral in Suid-Afrika.",
+    also_works_for: [
+      "Gholflandgoedere en gholfklubs",
+      "Wildplase, lodges en gastehuise",
+      "Plase, landgoedere en groot werksterreine",
+    ],
+  },
   "multi-supplier-search": {
     name: "Meubelverskaffer-soektog",
     description: "Kopers vergelyk meubelpryse van baie verskaffers op een plek.",

@@ -41,6 +41,30 @@ export type ShopItem = {
 
 export const shopItems: readonly ShopItem[] = [
   {
+    slug: "vector-agents",
+    sort_order: 0,
+    name: "Vector agents",
+    description: "Sell golf carts and e-bikes on commission, anywhere in South Africa.",
+    business_page: "/business/vector-agents",
+    tile_badge: "Countrywide",
+    image: "/shop/00-vector-agents.jpg",
+    image_ready: true,
+    image_alt:
+      "A black golf cart and an e-bike, with the words become a Vector agent, sales system and dashboard included.",
+    named_with_permission: true,
+    apply_enabled: false,
+    category: "shops",
+    built_for:
+      "People who want to sell Vector golf carts and e-bikes on commission, anywhere in South Africa.",
+    detail:
+      "You sign up, get a passcode, quote and follow up from your dashboard, and earn commission when you sell.",
+    also_works_for: [
+      "Golf estates and golf clubs",
+      "Game farms, lodges and guest houses",
+      "Farms, estates and big work sites",
+    ],
+  },
+  {
     slug: "multi-supplier-search",
     sort_order: 1,
     name: "Furniture supplier search",

@@ -33,6 +33,13 @@
   border-radius: 18px;
 }
 
+.biz-hero.poster {
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  object-position: center top;
+}
+
 .btn-pulse {
   box-shadow:
     0 0 0 3px #fff,

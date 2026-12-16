@@ -24,7 +24,12 @@ export function ShopCard({
     "accent-orange",
     "accent-purple",
   ] as const;
-  const accent = accents[(item.sort_order - 1) % accents.length];
+  const accent =
+    accents[
+      item.sort_order <= 0
+        ? accents.length - 1
+        : (item.sort_order - 1) % accents.length
+    ];
 
   return (
     <article className={`card ${accent}`}>

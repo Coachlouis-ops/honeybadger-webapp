@@ -38,6 +38,8 @@ export type BizMoney = {
   legend?: { label: string; tone: "purple" | "orange" | "cyan" }[];
   /** Line under the bars. Defaults to “Before costs.” */
   foot?: string;
+  /** Rand amounts, or a count of sales with no rand figure. */
+  kind?: "money" | "sales";
   more: string;
 };
 
@@ -59,6 +61,6 @@ export type BusinessPageData = {
   steps: BizStep[];
   testPath: string;
   interestPath: string;
-  hero?: { src: string; alt: string };
+  hero?: { src: string; alt: string; frame?: "poster" };
   slides: BizSlide[];
 };
