@@ -86,24 +86,25 @@ test("the vector agents tile is first and sluber stays last", () => {
   assert.equal(items.includes('name: "Vector agents"'), true);
   const orders = [...items.matchAll(/sort_order: (\d+)/g)].map((match) => Number(match[1]));
   assert.equal(orders[0], 0);
-  assert.equal(orders[orders.length - 1], 12);
+  assert.equal(orders[orders.length - 1], 13);
 });
 
-test("the birdiebook tile sits just before sluber", () => {
-  assert.equal(items.includes('slug: "birdiebook"'), true);
-  assert.equal(items.includes('business_page: "/business/birdiebook"'), true);
-  assert.equal(items.includes('name: "Birdiebook"'), true);
+test("the salon tile sits just before birdiebook, and birdiebook just before sluber", () => {
+  assert.equal(items.includes('slug: "salon-booking"'), true);
+  assert.equal(items.includes('business_page: "/business/salon-booking"'), true);
+  assert.equal(items.includes('name: "Hair and Beauty Salon Booking & Admin Systems"'), true);
   const orders = [...items.matchAll(/sort_order: (\d+)/g)].map((match) => Number(match[1]));
-  assert.equal(orders[orders.length - 2], 11);
-  assert.equal(orders[orders.length - 1], 12);
+  assert.equal(orders[orders.length - 3], 11);
+  assert.equal(orders[orders.length - 2], 12);
+  assert.equal(orders[orders.length - 1], 13);
 });
 
-test("the shop list has 13 items and every apply switch is off", () => {
+test("the shop list has 14 items and every apply switch is off", () => {
   const slugs = [...items.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(slugs.length, 13);
-  assert.equal(new Set(slugs).size, 13);
+  assert.equal(slugs.length, 14);
+  assert.equal(new Set(slugs).size, 14);
   const orders = [...items.matchAll(/sort_order: (\d+)/g)].map((match) => Number(match[1]));
-  assert.deepEqual(orders, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.deepEqual(orders, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
   assert.equal([...items.matchAll(/apply_enabled: true/g)].length, 0);
-  assert.equal([...items.matchAll(/apply_enabled: false/g)].length, 13);
+  assert.equal([...items.matchAll(/apply_enabled: false/g)].length, 14);
 });

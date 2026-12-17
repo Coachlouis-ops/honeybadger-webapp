@@ -292,8 +292,32 @@ export const shopItems: readonly ShopItem[] = [
     also_works_for: ["A sports academy", "A talent agency", "A club that develops young players"],
   },
   {
-    slug: "birdiebook",
+    slug: "salon-booking",
     sort_order: 11,
+    name: "Hair and Beauty Salon Booking & Admin Systems",
+    description:
+      "Clients book on their phones. WhatsApp reminders go to the client and the salon.",
+    business_page: "/business/salon-booking",
+    image: "/shop/16-salon-booking.webp",
+    image_ready: true,
+    image_alt:
+      "A purple poster for hair and beauty booking, with scissors, a calendar, and the words book, remind, grow.",
+    named_with_permission: false,
+    apply_enabled: false,
+    category: "business_systems",
+    built_for:
+      "Hair salons, nail and beauty salons, and barbers. You sign them up. Honey Badger sets each one up.",
+    detail:
+      "Clients book on their phones, WhatsApp reminders go to the client and the salon, and the salon also gets books and social media.",
+    also_works_for: [
+      "A hair salon",
+      "A barber",
+      "A nail salon, spa, or home stylist",
+    ],
+  },
+  {
+    slug: "birdiebook",
+    sort_order: 12,
     name: "Birdiebook",
     description: "Own the golf app. Golfers pay R50 a year.",
     business_page: "/business/birdiebook",
@@ -316,7 +340,7 @@ export const shopItems: readonly ShopItem[] = [
   },
   {
     slug: "sluber",
-    sort_order: 12,
+    sort_order: 13,
     name: "Sluber",
     description: "Works like Uber, but for services.",
     business_page: "/business/sluber",

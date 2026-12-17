@@ -170,6 +170,22 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
     ],
     also_works_for: ["’n Sportakademie", "’n Talentagentskap", "’n Klub wat jong spelers ontwikkel"],
   },
+  "salon-booking": {
+    name: "Haarkapper- en skoonheidssalon-bespreking en administrasie",
+    description:
+      "Kliënte bespreek op hul fone. WhatsApp-herinnerings gaan na die kliënt en die salon.",
+    image_alt:
+      "’n Pers plakkaat vir haarkapper- en skoonheidsbesprekings, met ’n skêr, ’n kalender, en die woorde bespreek, herinner, groei.",
+    detail:
+      "Kliënte bespreek op hul fone, WhatsApp-herinnerings gaan na die kliënt en die salon, en die salon kry ook boeke en sosiale media.",
+    built_for:
+      "Haarsalonne, nael- en skoonheidssalonne, en haarkappers. Jy teken hulle aan. Honey Badger stel elkeen op.",
+    also_works_for: [
+      "’n Haarsalon",
+      "’n Haarkapper",
+      "’n Naelsalon, spa, of tuisstilis",
+    ],
+  },
   birdiebook: {
     name: "Birdiebook",
     description: "Besit die gholftoep. Gholfspelers betaal R50 ’n jaar.",

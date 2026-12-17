@@ -34,6 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/business/sport-management-talent-agency/test",
     "/business/sluber",
     "/business/sluber/test",
+    "/business/salon-booking",
+    "/business/salon-booking/test",
     "/business/birdiebook",
     "/business/birdiebook/test",
     "/business/vector-agents",
