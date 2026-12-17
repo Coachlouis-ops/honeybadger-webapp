@@ -106,8 +106,9 @@ export const sluberBusiness: BusinessPageData = {
   testPath: "/business/sluber/test",
   interestPath: "/business/sluber/interest",
   hero: {
-    src: "/shop/11-sluber.jpg",
-    alt: "A phone showing the name Sluber, with tiles for a repair, a dog walk and road help.",
+    src: "/shop/11-sluber-poster.webp",
+    alt: "Sluber: local help close by",
+    frame: "poster",
   },
   steps: [
     { label: "Pick the service you need", icon: "search" },

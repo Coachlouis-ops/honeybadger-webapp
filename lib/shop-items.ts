@@ -298,10 +298,9 @@ export const shopItems: readonly ShopItem[] = [
     description: "Works like Uber, but for services.",
     business_page: "/business/sluber",
     tile_badge: "1 owner only",
-    image: "/shop/11-sluber.jpg",
+    image: "/shop/11-sluber.webp",
     image_ready: true,
-    image_alt:
-      "A phone on a purple and silver background, with the name Sluber on the screen and tiles for a repair, a dog walk and road help.",
+    image_alt: "Sluber: local help close by",
     named_with_permission: true,
     apply_enabled: false,
     category: "local",

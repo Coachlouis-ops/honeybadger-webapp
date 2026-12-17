@@ -174,8 +174,7 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
     name: "Sluber",
     description: "Werk soos Uber, maar vir dienste.",
     tile_badge: "1 eienaar",
-    image_alt:
-      "’n Foon op ’n pers en silwer agtergrond, met die naam Sluber op die skerm en teëls vir ’n herstel, ’n hondestap en padhulp.",
+    image_alt: "Sluber: plaaslike hulp naby",
     detail:
       "Die persoon kies ’n diens. Verskaffers naby kry die versoek, die naaste eerste. Hulle kies die eerste een wat antwoord.",
     built_for:
