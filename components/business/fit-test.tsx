@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
   fitVerdict,
-  furnitureFitDisclaimer,
   furnitureFitQuestions,
   type FitAnswer,
   type FitOption,
@@ -45,6 +45,7 @@ export function FitTest({
   storageKey?: string;
   interestPath?: string;
 }) {
+  const t = useTranslations("biz");
   const router = useRouter();
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000_000));
   const [step, setStep] = useState(0);
@@ -129,43 +130,43 @@ export function FitTest({
             ))}
           </div>
         ) : null}
-        <p className="biz-kicker">Your score</p>
+        <p className="biz-kicker">{t("score")}</p>
         <p className="fit-score" aria-live="polite">
           {shown}
           <span style={{ fontSize: 28 }}>/20</span>
         </p>
         {reveal && verdict === "natural" ? (
           <>
-            <h1 className="fit-verdict">YOU&apos;RE A NATURAL FIT!</h1>
-            <p className="biz-badge">Strong fit</p>
-            <p>You have what it takes to run this business.</p>
+            <h1 className="fit-verdict">{t("natural")}</h1>
+            <p className="biz-badge">{t("strong")}</p>
+            <p>{t("naturalBody")}</p>
             <button className="btn btn-primary" type="button" onClick={goToForm}>
-              Yes, I want this business
+              {t("yes")}
             </button>
           </>
         ) : null}
         {reveal && verdict === "even" ? (
           <>
-            <h1 className="fit-verdict">IT&apos;S A 50/50</h1>
-            <p>You could make it work with training and support from HB. Let&apos;s talk.</p>
+            <h1 className="fit-verdict">{t("even")}</h1>
+            <p>{t("evenBody")}</p>
             <button className="btn btn-primary" type="button" onClick={goToForm}>
-              Talk to us
+              {t("talk")}
             </button>
           </>
         ) : null}
         {reveal && verdict === "not-now" ? (
           <>
-            <h1 className="fit-verdict">NOT THE RIGHT FIT RIGHT NOW</h1>
-            <p>This business may not suit you today. Have a look at our other businesses.</p>
+            <h1 className="fit-verdict">{t("notNow")}</h1>
+            <p>{t("notNowBody")}</p>
             <Link className="btn btn-primary" href="/shop">
-              See other businesses
+              {t("other")}
             </Link>
             <button className="btn btn-secondary" type="button" onClick={goToForm}>
-              Talk to us anyway
+              {t("anyway")}
             </button>
           </>
         ) : null}
-        {reveal ? <p className="fine">{furnitureFitDisclaimer}</p> : null}
+        {reveal ? <p className="fine">{t("guide")}</p> : null}
       </section>
     );
   }
@@ -175,7 +176,7 @@ export function FitTest({
   return (
     <section>
       <p className="biz-kicker">
-        {step + 1} of {questions.length}
+        {t("count", { n: step + 1, total: questions.length })}
       </p>
       <div className="fit-progress" aria-hidden="true">
         <span style={{ width: `${progress}%` }} />
@@ -211,7 +212,7 @@ export function FitTest({
           setStep((value) => Math.max(0, value - 1));
         }}
       >
-        Back
+        {t("back")}
       </button>
     </section>
   );

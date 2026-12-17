@@ -2,14 +2,15 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { BarSegment, BizStep, BusinessPageData } from "@/lib/business-model";
 import { formatRand } from "@/lib/furniture-earnings";
 
-function More({ children }: { children: string }) {
+function More({ children, label }: { children: string; label: string }) {
   return (
     <details className="biz-more">
-      <summary>Read more</summary>
+      <summary>{label}</summary>
       <p>{children}</p>
     </details>
   );
@@ -70,9 +71,15 @@ function StepIcon({ icon }: { icon: BizStep["icon"] }) {
   );
 }
 
-function amountText(total: number, suffix: string, kind: "money" | "sales") {
+function amountText(
+  total: number,
+  suffix: string,
+  kind: "money" | "sales",
+  sale: string,
+  sales: string,
+) {
   if (kind === "sales") {
-    return `${total} ${total === 1 ? "sale" : "sales"} ${suffix}`;
+    return `${total} ${total === 1 ? sale : sales} ${suffix}`;
   }
   return `${formatRand(total)} ${suffix}`;
 }
@@ -85,6 +92,8 @@ function Stack({
   suffix,
   maxPx,
   kind,
+  sale,
+  sales,
 }: {
   segments: BarSegment[];
   label: string;
@@ -93,6 +102,8 @@ function Stack({
   suffix: string;
   maxPx: number;
   kind: "money" | "sales";
+  sale: string;
+  sales: string;
 }) {
   const height = Math.max(28, Math.round((maxPx * total) / max));
   return (
@@ -107,12 +118,13 @@ function Stack({
         ))}
       </div>
       <strong>{label}</strong>
-      <span>{amountText(total, suffix, kind)}</span>
+      <span>{amountText(total, suffix, kind, sale, sales)}</span>
     </div>
   );
 }
 
 export function BusinessPilot({ data }: { data: BusinessPageData }) {
+  const t = useTranslations("biz");
   const [step, setStep] = useState(0);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const slide = data.slides[step];
@@ -141,8 +153,10 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
     ? Math.max(slide.money.lowTotal, slide.money.highTotal)
     : 1;
   const moneyKind = slide.money?.kind ?? "money";
-  const periodHeading = slide.money?.periodHeading ?? "Every month";
-  const amountSuffix = slide.money?.totalSuffix || "a month";
+  const periodHeading = slide.money?.periodHeading ?? t("everyMonth");
+  const amountSuffix = slide.money?.totalSuffix || t("perMonth");
+  const said = (total: number, suffix: string) =>
+    amountText(total, suffix, moneyKind, t("sale"), t("sales"));
 
   return (
     <div className="biz">
@@ -179,18 +193,18 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
         ))}
       </div>
       <Link className="btn btn-primary btn-pulse" href={data.testPath}>
-        Are you suitable for this business? Take a 1-minute test
+        {t("testCta")}
       </Link>
       <div
         className="biz-slides"
         role="region"
         aria-roledescription="slideshow"
-        aria-label="About this business"
+        aria-label={t("about")}
         tabIndex={0}
         onKeyDown={onKeys}
       >
         <p className="biz-kicker" aria-live="polite">
-          {step + 1} of {data.slides.length}
+          {t("count", { n: step + 1, total: data.slides.length })}
         </p>
         <div className="fit-progress" aria-hidden="true">
           <span style={{ width: `${((step + 1) / data.slides.length) * 100}%` }} />
@@ -218,37 +232,41 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
           ) : null}
           {slide.money ? (
             <div className="biz-money">
-              <p className="biz-note">Example only, not a promise</p>
+              <p className="biz-note">{t("example")}</p>
               <h3>{periodHeading}</h3>
               <div
                 className="biz-bars"
-                aria-label={`${periodHeading}, low ${amountText(slide.money.lowTotal, amountSuffix, moneyKind)} and high ${amountText(slide.money.highTotal, amountSuffix, moneyKind)}`}
+                aria-label={`${periodHeading}, ${t("low")} ${said(slide.money.lowTotal, amountSuffix)} ${t("high")} ${said(slide.money.highTotal, amountSuffix)}`}
               >
                 <Stack
                   segments={slide.money.lowSegments}
-                  label="Low"
+                  label={t("low")}
                   total={slide.money.lowTotal}
                   max={monthlyMax}
                   suffix={amountSuffix}
                   maxPx={64}
                   kind={moneyKind}
+                  sale={t("sale")}
+                  sales={t("sales")}
                 />
                 <Stack
                   segments={slide.money.highSegments}
-                  label="High"
+                  label={t("high")}
                   total={slide.money.highTotal}
                   max={monthlyMax}
                   suffix={amountSuffix}
                   maxPx={64}
                   kind={moneyKind}
+                  sale={t("sale")}
+                  sales={t("sales")}
                 />
               </div>
               {slide.money.onceOff ? (
                 <>
-                  <h3>Once-off set-up</h3>
+                  <h3>{slide.money.onceOff.heading || t("onceHeading")}</h3>
                   <div
                     className="biz-bars"
-                    aria-label={`Once-off set-up, low ${amountText(slide.money.onceOff.low, "once-off", moneyKind)} and high ${amountText(slide.money.onceOff.high, "once-off", moneyKind)}`}
+                    aria-label={`${slide.money.onceOff.heading || t("onceHeading")}, ${t("low")} ${said(slide.money.onceOff.low, t("once"))} ${t("high")} ${said(slide.money.onceOff.high, t("once"))}`}
                   >
                     <Stack
                       segments={
@@ -256,12 +274,14 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
                           { amount: slide.money.onceOff.low, tone: "orange" },
                         ]
                       }
-                      label="Low"
+                      label={t("low")}
                       total={slide.money.onceOff.low}
                       max={Math.max(slide.money.onceOff.low, slide.money.onceOff.high)}
-                      suffix="once-off"
+                      suffix={t("once")}
                       maxPx={52}
                       kind={moneyKind}
+                      sale={t("sale")}
+                      sales={t("sales")}
                     />
                     <Stack
                       segments={
@@ -269,22 +289,26 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
                           { amount: slide.money.onceOff.high, tone: "orange" },
                         ]
                       }
-                      label="High"
+                      label={t("high")}
                       total={slide.money.onceOff.high}
                       max={Math.max(slide.money.onceOff.low, slide.money.onceOff.high)}
-                      suffix="once-off"
+                      suffix={t("once")}
                       maxPx={52}
                       kind={moneyKind}
+                      sale={t("sale")}
+                      sales={t("sales")}
                     />
                   </div>
                 </>
               ) : null}
               <p className="biz-note">
-                {slide.money.foot ?? "Before costs."}
+                {slide.money.foot ?? t("beforeCosts")}
               </p>
             </div>
           ) : null}
-          {slide.more || slide.money?.more ? <More>{slide.more ?? slide.money?.more ?? ""}</More> : null}
+          {slide.more || slide.money?.more ? (
+            <More label={t("more")}>{slide.more ?? slide.money?.more ?? ""}</More>
+          ) : null}
         </section>
         <div className="slide-nav">
           <button
@@ -293,27 +317,27 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
             disabled={step === 0}
             onClick={() => setStep((value) => Math.max(0, value - 1))}
           >
-            Back
+            {t("back")}
           </button>
           {last ? (
             <Link className="btn btn-primary" href={data.interestPath}>
-              Leave your details
+              {t("details")}
             </Link>
           ) : (
             <button className="btn btn-primary" type="button" onClick={() => setStep(step + 1)}>
-              Next
+              {t("next")}
             </button>
           )}
         </div>
         {last ? (
           <Link className="btn btn-primary btn-pulse" href={data.testPath}>
-            Take the 1-minute test
+            {t("testShort")}
           </Link>
         ) : null}
         <p className="fine">
-          <Link href="/business/terms">Terms</Link>
+          <Link href="/business/terms">{t("terms")}</Link>
           {" · "}
-          <Link href="/business/privacy">Privacy notice</Link>
+          <Link href="/business/privacy">{t("privacy")}</Link>
         </p>
       </div>
     </div>

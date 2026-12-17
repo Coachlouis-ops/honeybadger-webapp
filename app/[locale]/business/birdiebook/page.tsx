@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { birdiebookBusinessAf } from "@/lib/businesses/af/birdiebook";
 import { BusinessPilot } from "@/components/business/business-pilot";
 import { birdiebookBusiness } from "@/lib/businesses/birdiebook";
 
@@ -16,5 +17,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <BusinessPilot data={birdiebookBusiness} />;
+  return <BusinessPilot data={locale === "af" ? birdiebookBusinessAf : birdiebookBusiness} />;
 }

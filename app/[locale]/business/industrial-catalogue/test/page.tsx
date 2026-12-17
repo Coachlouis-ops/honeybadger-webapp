@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { FitTest } from "@/components/business/fit-test";
 import { industrialFitQuestions } from "@/lib/businesses/industrial-catalogue";
+import { industrialFitQuestionsAf } from "@/lib/businesses/af/rest";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -14,7 +15,7 @@ export default async function Page({ params }: PageProps) {
   setRequestLocale(locale);
   return (
     <FitTest
-      questions={industrialFitQuestions}
+      questions={locale === "af" ? industrialFitQuestionsAf : industrialFitQuestions}
       storageKey="hb-industrial-fit"
       interestPath="/business/industrial-catalogue/interest"
     />

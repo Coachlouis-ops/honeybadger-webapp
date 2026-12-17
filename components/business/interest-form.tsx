@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { FitAnswer } from "@/lib/furniture-fit";
 import { site } from "@/lib/site";
@@ -18,6 +19,7 @@ export function InterestForm({
   businessName?: string;
   askTown?: boolean;
 }) {
+  const t = useTranslations("biz");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
 
@@ -64,18 +66,18 @@ export function InterestForm({
     setStatus("error");
     setMessage(
       body.error === "email_not_configured"
-        ? "Email is not set up on this preview yet. The missing setting is RESEND_API_KEY. You can still email info@honeybadgertech.com."
-        : "Please check the form and try again. If it still fails, email info@honeybadgertech.com.",
+        ? t("emailMissing")
+        : t("formFail"),
     );
   }
 
   if (status === "sent") {
     return (
       <section>
-        <h1>We got it</h1>
-        <p>We will contact you within 2 working days.</p>
+        <h1>{t("got")}</h1>
+        <p>{t("gotBody")}</p>
         <Link className="btn btn-primary" href="/shop">
-          Back to the shop
+          {t("backShop")}
         </Link>
       </section>
     );
@@ -83,80 +85,79 @@ export function InterestForm({
 
   return (
     <form className="biz-form" onSubmit={onSubmit}>
-      <h1>Tell us who you are</h1>
-      <p>We will use these details only to talk to you about this business.</p>
+      <h1>{t("who")}</h1>
+      <p>{t("whoBody")}</p>
       <label className="field">
-        Name
+        {t("name")}
         <input name="name" required autoComplete="given-name" maxLength={80} />
       </label>
       <label className="field">
-        Surname
+        {t("surname")}
         <input name="surname" required autoComplete="family-name" maxLength={80} />
       </label>
       <label className="field">
-        Email address
+        {t("email")}
         <input name="email" type="email" required autoComplete="email" maxLength={200} />
       </label>
       <label className="field">
-        Cellphone number
+        {t("cell")}
         <input name="cell" type="tel" required autoComplete="tel" maxLength={40} />
-        <span className="fine">So we can reach you on WhatsApp or by phone. We never show it on the website.</span>
+        <span className="fine">{t("cellFine")}</span>
       </label>
       <label className="field">
-        Which city or area are you in?
+        {t("city")}
         <input name="city" required maxLength={120} />
       </label>
       {askTown ? (
         <label className="field">
-          Which town do you want?
+          {t("town")}
           <input name="town" required maxLength={120} />
-          <span className="fine">One owner per town. Tell us the town you want to run.</span>
+          <span className="fine">{t("townFine")}</span>
         </label>
       ) : null}
       <label className="field">
-        What do you do now?
+        {t("work")}
         <input name="work" required maxLength={160} />
       </label>
       <label className="field">
-        Hours per week you can give
+        {t("hours")}
         <input name="hours" required maxLength={40} />
       </label>
       <fieldset className="field">
-        <legend>Any sales experience?</legend>
+        <legend>{t("salesQ")}</legend>
         <div className="biz-choice">
           <label>
-            <input type="radio" name="sales" value="yes" required /> Yes
+            <input type="radio" name="sales" value="yes" required /> {t("yesShort")}
           </label>
           <label>
-            <input type="radio" name="sales" value="no" /> No
+            <input type="radio" name="sales" value="no" /> {t("noShort")}
           </label>
         </div>
       </fieldset>
       <label className="field">
-        When would you like to start?
+        {t("start")}
         <input name="start" required maxLength={80} />
       </label>
       <label className="check">
         <input type="checkbox" name="consent" required />
         <span>
-          I agree that Honey Badger Technologies may keep my name, surname, email address, cellphone
-          number{askTown ? ", the town I want to run" : ""} and my test answers, and use them to contact me about this business. I understand my
-          information is handled under the Protection of Personal Information Act (POPIA). I have read
-          the <Link href="/business/privacy">privacy notice</Link>.
+          {t.rich("consent", {
+            town: askTown ? t("townBit") : "",
+            privacy: (chunks) => <Link href="/business/privacy">{chunks}</Link>,
+          })}
         </span>
       </label>
       <label className="check">
         <input type="checkbox" name="terms" required />
         <span>
-          I have read and agree to the <Link href="/business/terms">terms and conditions</Link>.
+          {t.rich("termsAgree", {
+            terms: (chunks) => <Link href="/business/terms">{chunks}</Link>,
+          })}
         </span>
       </label>
       <label className="check">
         <input type="checkbox" name="marketing" />
-        <span>
-          I would also like to hear about other Honey Badger Technologies businesses and news by email
-          or WhatsApp. I can say stop at any time.
-        </span>
+        <span>{t("marketing")}</span>
       </label>
       <div className="hp" aria-hidden="true">
         <label>
@@ -170,11 +171,9 @@ export function InterestForm({
         </p>
       ) : null}
       <button className="btn btn-primary" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Send my details"}
+        {status === "sending" ? t("sending") : t("send")}
       </button>
-      <p className="fine">
-        Or email <a href={`mailto:${site.email}`}>{site.email}</a> or WhatsApp {site.whatsappDisplay}.
-      </p>
+      <p className="fine">{t("orEmail", { email: site.email, phone: site.whatsappDisplay })}</p>
     </form>
   );
 }
