@@ -170,6 +170,21 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
     ],
     also_works_for: ["’n Sportakademie", "’n Talentagentskap", "’n Klub wat jong spelers ontwikkel"],
   },
+  birdiebook: {
+    name: "Birdiebook",
+    description: "Besit die gholftoep. Gholfspelers betaal R50 ’n jaar.",
+    tile_badge: "1 eienaar",
+    image_alt: "Birdiebook: sien waar jy slae verloor",
+    detail:
+      "’n Gholfspeler teken ’n ronde aan, sien waar die slae verlore gaan, en oefen dan en klim die matchplay-leer.",
+    built_for:
+      "Een eienaar bestuur Birdiebook. Gholfspelers betaal R50 ’n jaar om te sien waar hulle slae verloor.",
+    also_works_for: [
+      "Klubgholfspelers wat elke week speel",
+      "Gholfspelers wat wil verbeter",
+      "Gholfspelers wat dikwels alleen speel",
+    ],
+  },
   sluber: {
     name: "Sluber",
     description: "Werk soos Uber, maar vir dienste.",

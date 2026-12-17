@@ -141,10 +141,21 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
     ? Math.max(slide.money.lowTotal, slide.money.highTotal)
     : 1;
   const moneyKind = slide.money?.kind ?? "money";
+  const periodHeading = slide.money?.periodHeading ?? "Every month";
+  const amountSuffix = slide.money?.totalSuffix || "a month";
 
   return (
     <div className="biz">
       <p className="biz-kicker">{data.kicker}</p>
+      {data.mark ? (
+        <Image
+          className="biz-mark"
+          src={data.mark.src}
+          alt={data.mark.alt}
+          width={64}
+          height={64}
+        />
+      ) : null}
       <h1 className={data.title.length > 28 ? "biz-title compact" : "biz-title"}>{data.title}</h1>
       <p>{data.lede}</p>
       {data.hero ? (
@@ -208,17 +219,17 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
           {slide.money ? (
             <div className="biz-money">
               <p className="biz-note">Example only, not a promise</p>
-              <h3>Every month</h3>
+              <h3>{periodHeading}</h3>
               <div
                 className="biz-bars"
-                aria-label={`Every month, low ${amountText(slide.money.lowTotal, "a month", moneyKind)} and high ${amountText(slide.money.highTotal, "a month", moneyKind)}`}
+                aria-label={`${periodHeading}, low ${amountText(slide.money.lowTotal, amountSuffix, moneyKind)} and high ${amountText(slide.money.highTotal, amountSuffix, moneyKind)}`}
               >
                 <Stack
                   segments={slide.money.lowSegments}
                   label="Low"
                   total={slide.money.lowTotal}
                   max={monthlyMax}
-                  suffix="a month"
+                  suffix={amountSuffix}
                   maxPx={64}
                   kind={moneyKind}
                 />
@@ -227,7 +238,7 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
                   label="High"
                   total={slide.money.highTotal}
                   max={monthlyMax}
-                  suffix="a month"
+                  suffix={amountSuffix}
                   maxPx={64}
                   kind={moneyKind}
                 />

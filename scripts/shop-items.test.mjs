@@ -89,12 +89,21 @@ test("the vector agents tile is first and sluber stays last", () => {
   assert.equal(orders[orders.length - 1], 12);
 });
 
-test("the shop list has 12 items and every apply switch is off", () => {
-  const slugs = [...items.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(slugs.length, 12);
-  assert.equal(new Set(slugs).size, 12);
+test("the birdiebook tile sits just before sluber", () => {
+  assert.equal(items.includes('slug: "birdiebook"'), true);
+  assert.equal(items.includes('business_page: "/business/birdiebook"'), true);
+  assert.equal(items.includes('name: "Birdiebook"'), true);
   const orders = [...items.matchAll(/sort_order: (\d+)/g)].map((match) => Number(match[1]));
-  assert.deepEqual(orders, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]);
+  assert.equal(orders[orders.length - 2], 11);
+  assert.equal(orders[orders.length - 1], 12);
+});
+
+test("the shop list has 13 items and every apply switch is off", () => {
+  const slugs = [...items.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(slugs.length, 13);
+  assert.equal(new Set(slugs).size, 13);
+  const orders = [...items.matchAll(/sort_order: (\d+)/g)].map((match) => Number(match[1]));
+  assert.deepEqual(orders, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   assert.equal([...items.matchAll(/apply_enabled: true/g)].length, 0);
-  assert.equal([...items.matchAll(/apply_enabled: false/g)].length, 12);
+  assert.equal([...items.matchAll(/apply_enabled: false/g)].length, 13);
 });

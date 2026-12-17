@@ -25,6 +25,8 @@ export type BizMoney = {
   lowTotal: number;
   highTotal: number;
   totalSuffix: string;
+  /** Heading above the main bars. Defaults to “Every month”. */
+  periodHeading?: string;
   onceOff?: {
     heading: string;
     lowLabel: string;
@@ -62,5 +64,7 @@ export type BusinessPageData = {
   testPath: string;
   interestPath: string;
   hero?: { src: string; alt: string; frame?: "poster" };
+  /** Small picture beside the heading, such as an app icon. */
+  mark?: { src: string; alt: string };
   slides: BizSlide[];
 };

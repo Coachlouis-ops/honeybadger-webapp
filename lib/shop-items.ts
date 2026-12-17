@@ -292,6 +292,29 @@ export const shopItems: readonly ShopItem[] = [
     also_works_for: ["A sports academy", "A talent agency", "A club that develops young players"],
   },
   {
+    slug: "birdiebook",
+    sort_order: 11,
+    name: "Birdiebook",
+    description: "Own the golf app. Golfers pay R50 a year.",
+    business_page: "/business/birdiebook",
+    tile_badge: "1 owner only",
+    image: "/shop/15-birdiebook.webp",
+    image_ready: true,
+    image_alt: "Birdiebook: see where you lose shots",
+    named_with_permission: true,
+    apply_enabled: false,
+    category: "sport",
+    built_for:
+      "One owner runs Birdiebook. Golfers pay R50 a year to see where they lose shots.",
+    detail:
+      "A golfer logs a round, sees where the shots are lost, then practises and climbs the matchplay ladder.",
+    also_works_for: [
+      "Club golfers who play every week",
+      "Golfers who want to improve",
+      "Golfers who often play alone",
+    ],
+  },
+  {
     slug: "sluber",
     sort_order: 12,
     name: "Sluber",
