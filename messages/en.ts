@@ -116,6 +116,8 @@ const en = {
     sentTitle: "Message sent",
     sentBody: "Thank you. We will read it and write back.",
     fail: "The message did not send. Please email {email} or use WhatsApp.",
+    send: "Send message",
+    sending: "Sending…",
     whatsappLine: "WhatsApp {phone}",
   },
   product: {

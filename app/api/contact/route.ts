@@ -43,7 +43,7 @@ export async function POST(req: Request) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
     const response = await resend.emails.send({
-      from: "Honey Badger <noreply@mail.honeybadgertech.com>",
+      from: "Honey Badger <noreply@honeybadgertech.com>",
       to: ["info@honeybadgertech.com"],
       replyTo: email,
       subject: "New Contact Form Submission",

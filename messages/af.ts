@@ -118,6 +118,8 @@ const af = {
     sentTitle: "Boodskap gestuur",
     sentBody: "Dankie. Ons sal dit lees en terugskryf.",
     fail: "Die boodskap is nie gestuur nie. E-pos asseblief {email} of gebruik WhatsApp.",
+    send: "Stuur boodskap",
+    sending: "Besig om te stuur…",
     whatsappLine: "WhatsApp {phone}",
   },
   product: {
