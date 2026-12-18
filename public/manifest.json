@@ -1,25 +1,25 @@
 {
   "name": "Honey Badger Technologies",
-  "short_name": "HoneyBadger",
-  "description": "We build scalable platforms, systems, and AI-driven solutions.",
+  "short_name": "Honey Badger",
+  "description": "Want a business of your own? Pick one off our shelf and start. Pretoria.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#FCFAFE",
+  "theme_color": "#FCFAFE",
   "icons": [
     {
       "src": "/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
