@@ -17,7 +17,7 @@ function escapeHtml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
-const fromAddress = "Honey Badger <noreply@mail.honeybadgertech.com>";
+const fromAddress = "Honey Badger <noreply@honeybadgertech.com>";
 
 export async function POST(req: Request) {
   try {

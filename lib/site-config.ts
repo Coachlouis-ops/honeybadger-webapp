@@ -1,7 +1,7 @@
 /**
  * Public links and brand files.
  * Header, hero, and footer use logo.webp (1200×400, 3:1).
- * Favicon, app icon, and the manifest use the square badger icon.
+ * Favicon, app icon, and the manifest use the square badger-and-laptop mark.
  */
 export const siteConfig = {
   facebookUrl: "https://www.facebook.com/profile.php?id=61588790934630",
