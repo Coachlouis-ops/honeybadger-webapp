@@ -160,7 +160,7 @@ const en = {
     sections: [
       {
         h: "1. What we do",
-        p: "{name} is a Pretoria software company. We build apps and systems, we show that technology in a public shop, and we still build systems to order. When an item is open, one person may apply to run it. No item on this site is open for applications yet.\n\n{notPromise} The pages describe the technology. They are not an offer of a job, a salary, or a guaranteed result.",
+        p: "{name} is a Pretoria software company. We build apps and systems, we show that technology in a public shop, and we still build systems to order.\n\n{notPromise} The pages describe the technology. They are not an offer of a job, a salary, or a guaranteed result. Any earnings figures shown are examples only, not a promise.",
       },
       {
         h: "2. Delivery",
@@ -242,7 +242,7 @@ const en = {
     error: "Please check the form and try again.",
     fail: "The application did not send. Please email {email} or use WhatsApp.",
     missingEmail:
-      "Email is not set up on this preview yet. The missing setting is RESEND_API_KEY.",
+      "Email is not set up on this preview yet. You can still email info@honeybadgertech.com.",
     closedApi: "Applications are not open.",
   },
   biz: {
@@ -286,7 +286,8 @@ const en = {
     anyway: "Talk to us anyway",
     guide: "This test is a guide only, not a promise of success or income.",
     who: "Tell us who you are",
-    whoBody: "We will use these details only to talk to you about this business.",
+    whoBody:
+      "We will use these details to talk to you about this business. See the <privacy>privacy notice</privacy>.",
     name: "Name",
     surname: "Surname",
     email: "Email address",
@@ -302,7 +303,7 @@ const en = {
     noShort: "No",
     start: "When would you like to start?",
     consent:
-      "I agree that Honey Badger Technologies may keep my name, surname, email address, cellphone number{town} and my test answers, and use them to contact me about this business. I understand my information is handled under the Protection of Personal Information Act (POPIA). I have read the <privacy>privacy notice</privacy>.",
+      "I agree that Honey Badger Technologies may keep the details I give on this form, including my contact details and my test answers, and use them to contact me about this business, as explained in the <privacy>privacy notice</privacy>.",
     townBit: ", the town I want to run",
     termsAgree: "I have read and agree to the <terms>terms and conditions</terms>.",
     marketing:
@@ -314,10 +315,8 @@ const en = {
     backShop: "Back to the shop",
     orEmail: "Or email {email} or WhatsApp {phone}.",
     emailMissing:
-      "Email is not set up on this preview yet. The missing setting is RESEND_API_KEY. You can still email info@honeybadgertech.com.",
+      "Email is not set up on this preview yet. You can still email info@honeybadgertech.com.",
     formFail: "Please check the form and try again. If it still fails, email info@honeybadgertech.com.",
-    draft:
-      "Draft. A lawyer must check this before it goes on the public site. Items in [square brackets] still need to be filled in or confirmed.",
   },
 };
 

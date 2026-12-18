@@ -36,7 +36,7 @@ export const vectorBusinessAf: BusinessPageData = {
   },
   steps: [
     { label: "Teken aan en kry jou wagkode", icon: "lead" },
-    { label: "Haal aan en volg op van jou beheerpaneel", main: true, icon: "chart" },
+    { label: "Stuur kwotasies en volg op van jou beheerpaneel", main: true, icon: "chart" },
     { label: "Verkoop en verdien kommissie", icon: "paid" },
   ],
   slides: [

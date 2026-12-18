@@ -81,7 +81,7 @@ export const completeBusinessAf: BusinessPageData = {
         { title: "Jou eie besigheid", text: "Die stelsel doen ook jou plasings, navrae en boeke" },
         { title: "Opleiding", text: "Hoe om dit te verkoop" },
       ],
-      more: "Jy betaal niks om te begin nie. Geen opstartkoste en geen maandelikse fooikontrak nie.",
+      more: "Jy betaal niks om te begin nie. Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie.",
     },
     afMonthlyBill,
     {

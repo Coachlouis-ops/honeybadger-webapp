@@ -145,7 +145,7 @@ export const companyBusinessAf: BusinessPageData = {
         { title: "’n Demo", text: "Wys dit op ’n foon of skootrekenaar" },
         { title: "Jou eie stelsel", text: "Bestuur jou verkope en jou kliënte" },
       ],
-      more: "Jy betaal niks om te begin nie. Jy kry die stelsel gereed om te verkoop, ’n demo om aan maatskappye te wys, en jou eie bestuurstelsel. Daar is geen webwerf en geen sosiale bladsye in hierdie een nie. Geen opstartkoste en geen maandelikse fooikontrak nie.",
+      more: "Jy betaal niks om te begin nie. Jy kry die stelsel gereed om te verkoop, ’n demo om aan maatskappye te wys, en jou eie bestuurstelsel. Daar is geen webwerf en geen sosiale bladsye in hierdie een nie. Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie.",
     },
     afMonthlyBill,
     {

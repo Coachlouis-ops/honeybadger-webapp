@@ -18,7 +18,7 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
     image_alt:
       "’n Swart gholfkar en ’n e-fiets, met die woorde word ’n Vector-agent, verkoopstelsel en kontrolepaneel ingesluit.",
     detail:
-      "Jy teken aan, kry ’n wagkode, haal aan en volg op van jou kontrolepaneel, en verdien kommissie wanneer jy verkoop.",
+      "Jy teken aan, kry ’n wagkode, stuur kwotasies en volg op van jou kontrolepaneel, en verdien kommissie wanneer jy verkoop.",
     built_for:
       "Mense wat Vector-gholfkarre en e-fietse op kommissie wil verkoop, oral in Suid-Afrika.",
     also_works_for: [

@@ -1,5 +1,12 @@
-import { setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
+import { LocaleHtml } from "@/components/locale-html";
+import { StickyShop } from "@/components/sticky-shop";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { routing, type AppLocale } from "@/i18n/routing";
 
 export function generateStaticParams() {
@@ -18,5 +25,23 @@ export default async function LocaleLayout({
     notFound();
   }
   setRequestLocale(locale);
-  return children;
+  const messages = await getMessages();
+
+  return (
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <LocaleHtml />
+      <a className="skip" href="#main">
+        {messages.skip as string}
+      </a>
+      <Suspense>
+        <Header />
+      </Suspense>
+      <main id="main" className="flex-1">
+        {children}
+      </main>
+      <Footer />
+      <StickyShop />
+      <WhatsAppFloat />
+    </NextIntlClientProvider>
+  );
 }

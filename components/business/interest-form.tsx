@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { FitAnswer } from "@/lib/furniture-fit";
 import { site } from "@/lib/site";
@@ -20,6 +20,7 @@ export function InterestForm({
   askTown?: boolean;
 }) {
   const t = useTranslations("biz");
+  const locale = useLocale();
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
 
@@ -53,6 +54,7 @@ export function InterestForm({
         terms: data.get("terms") === "on",
         marketing: data.get("marketing") === "on",
         business: businessName,
+        locale,
         website: data.get("website"),
         score: Number.isFinite(score) ? score : null,
         answers: saved.answers ?? [],
@@ -86,7 +88,11 @@ export function InterestForm({
   return (
     <form className="biz-form" onSubmit={onSubmit}>
       <h1>{t("who")}</h1>
-      <p>{t("whoBody")}</p>
+      <p>
+        {t.rich("whoBody", {
+          privacy: (chunks) => <Link href="/privacy">{chunks}</Link>,
+        })}
+      </p>
       <label className="field">
         {t("name")}
         <input name="name" required autoComplete="given-name" maxLength={80} />
@@ -142,8 +148,7 @@ export function InterestForm({
         <input type="checkbox" name="consent" required />
         <span>
           {t.rich("consent", {
-            town: askTown ? t("townBit") : "",
-            privacy: (chunks) => <Link href="/business/privacy">{chunks}</Link>,
+            privacy: (chunks) => <Link href="/privacy">{chunks}</Link>,
           })}
         </span>
       </label>
@@ -151,7 +156,7 @@ export function InterestForm({
         <input type="checkbox" name="terms" required />
         <span>
           {t.rich("termsAgree", {
-            terms: (chunks) => <Link href="/business/terms">{chunks}</Link>,
+            terms: (chunks) => <Link href="/terms">{chunks}</Link>,
           })}
         </span>
       </label>

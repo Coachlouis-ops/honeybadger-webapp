@@ -13,7 +13,7 @@ const af = {
     home: "Tuis",
     shop: "Winkel",
     how: "Hoe dit werk",
-    custom: "Werk op bestelling",
+    custom: "Bou enige stelsel, toepassing of idee",
     about: "Oor ons",
     contact: "Kontak",
     privacy: "Privaatheid",
@@ -29,7 +29,7 @@ const af = {
     apply: "Doen aansoek om dit te bestuur",
     backShop: "Terug na die winkel",
     ask: "Vra ’n vraag",
-    custom: "Vra oor werk op bestelling",
+    custom: "Vra om enige stelsel, toepassing of idee te bou",
     send: "Stuur boodskap",
     sending: "Besig om te stuur…",
     submitApply: "Stuur aansoek",
@@ -48,9 +48,9 @@ const af = {
     h1e: ".",
     standfirst:
       "Ons bied jou ’n besigheid wat ons reeds gebou het. Jou toekomstige maatskappy lê in die winkelvenster en wag net dat jy begin. Al die tegnologie, sosiale bladsye en tegniese ondersteuning is ingesluit.",
-    offer: "Geen belegging, geen opstartkoste, geen maandelikse fooikontrakte nie.",
+    offer: "Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie.",
     description:
-      "Ons bied jou ’n besigheid wat ons reeds gebou het. Jou toekomstige maatskappy lê in die winkelvenster en wag net dat jy begin. Al die tegnologie, sosiale bladsye en tegniese ondersteuning is ingesluit. Geen belegging, geen opstartkoste, geen maandelikse fooikontrakte nie.",
+      "Ons bied jou ’n besigheid wat ons reeds gebou het. Jou toekomstige maatskappy lê in die winkelvenster en wag net dat jy begin. Al die tegnologie, sosiale bladsye en tegniese ondersteuning is ingesluit. Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie.",
   },
   ticker: "55 stelsels verkoop in ons eerste jaar!",
   shop: {
@@ -69,7 +69,7 @@ const af = {
     photoSpec: "Plekhouer vir ’n landskapfoto",
     photoLabel: "Produkfoto op pad, 1200 by 900, item {n}",
     item: "Item {n}",
-    legal: "Dit is nie ’n belofte van inkomste nie. Om ’n toep te vat is nie ’n werk nie.",
+    legal: "Dit is nie ’n belofte van inkomste nie.",
   },
   status: {
     in_development: "Nog in aanbou",
@@ -81,7 +81,7 @@ const af = {
     notPromise:
       "Dit is nie ’n belofte van ’n salaris, ’n omset, of ’n tydlyn tot sukses nie.",
     custom:
-      "As jy reeds ’n besigheid het en iets vir jou gebou wil hê, sien <link>Werk op bestelling</link>.",
+      "As jy reeds ’n besigheid het en iets vir jou gebou wil hê, sien <link>Bou enige stelsel, toepassing of idee</link>.",
     s1t: "Kies ’n besigheid",
     s1b: "Blaai deur die winkel. Kyk wat elke stelsel doen, waarvoor dit gebou is, en waar anders dit gebruik kan word.",
     s2t: "Doen aansoek om dit te bestuur",
@@ -89,12 +89,12 @@ const af = {
     s3t: "Begin en groei",
     s3b: "Jy bestuur die besigheid. Ons kyk na die stelsel.",
     s4t: "Dit is ingesluit",
-    s4b: "Geen belegging, geen opstartkoste, geen maandelikse fooikontrakte nie. Al die tegnologie, sosiale bladsye en tegniese ondersteuning is ingesluit.",
+    s4b: "Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie. Al die tegnologie, sosiale bladsye en tegniese ondersteuning is ingesluit.",
   },
   custom: {
-    title: "Werk op bestelling",
+    title: "Bou enige stelsel, toepassing of idee",
     body: "As jy reeds ’n besigheid bestuur en ’n stelsel of ’n webwerf vir jou gebou wil hê, doen ons nog daardie werk. Vertel ons van die een proses wat jou die meeste tyd kos.",
-    interest: "Werk op bestelling",
+    interest: "Bou enige stelsel, toepassing of idee",
   },
   about: {
     title: "Oor ons",
@@ -163,11 +163,11 @@ const af = {
     sections: [
       {
         h: "1. Wat ons doen",
-        p: "{name} is ’n sagtewaremaatskappy in Pretoria. Ons bou toeppe en stelsels, ons wys daardie tegnologie in ’n openbare winkel, en ons bou steeds stelsels op bestelling. Wanneer ’n item oop is, kan een persoon aansoek doen om dit te bestuur. Geen item op hierdie webwerf is nog oop vir aansoeke nie.\n\n{notPromise} Die bladsye beskryf die tegnologie. Dit is nie ’n aanbod van ’n werk, ’n salaris, of ’n gewaarborgde resultaat nie.",
+        p: "{name} is ’n sagtewaremaatskappy in Pretoria. Ons bou toeppe en stelsels, ons wys daardie tegnologie in ’n openbare winkel, en ons bou steeds enige stelsel, toepassing of idee.\n\n{notPromise} Die bladsye beskryf die tegnologie. Dit is nie ’n aanbod van ’n werk, ’n salaris, of ’n gewaarborgde resultaat nie. Enige verdienste-syfers wat gewys word, is slegs voorbeelde, nie ’n belofte nie.",
       },
       {
         h: "2. Aflewering",
-        p: "Die tyd hang van die werk af. Vir werk op bestelling word die stappe en datums met jou ooreengekom voordat die werk begin. Klaargemaakte items word nie oorhandig voordat ’n aansoek oop is en albei kante saamstem nie.",
+        p: "Die tyd hang van die werk af. As ons enige stelsel, toepassing of idee vir jou bou, word die stappe en datums met jou ooreengekom voordat die werk begin. Klaargemaakte items word nie oorhandig voordat albei kante saamstem nie.",
       },
       {
         h: "3. Waar ons werk",
@@ -175,7 +175,7 @@ const af = {
       },
       {
         h: "4. Terugbetalings",
-        p: "Werk op bestelling volg die ooreenkoms vir daardie werk, die werk wat reeds gedoen is, en die Suid-Afrikaanse reg. As ons ooreengekome werk nie kan lewer om ’n rede binne ons beheer nie, praat ons met jou oor ’n regverdige oplossing.",
+        p: "As ons enige stelsel, toepassing of idee vir jou bou, volg dit die ooreenkoms vir daardie werk, die werk wat reeds gedoen is, en die Suid-Afrikaanse reg. As ons ooreengekome werk nie kan lewer om ’n rede binne ons beheer nie, praat ons met jou oor ’n regverdige oplossing.",
       },
       {
         h: "5. Privaatheid",
@@ -183,7 +183,7 @@ const af = {
       },
       {
         h: "6. Kwotasies en betaling",
-        p: "Hierdie webwerf neem nie kaartbetalings nie. Die besighede in die winkel vra nie ’n belegging, ’n opstartkoste, of ’n maandelikse fooikontrak nie. As jy werk op bestelling vra vir ’n besigheid wat jy reeds bestuur, word daardie werk skriftelik ooreengekom voordat dit begin.",
+        p: "Hierdie webwerf neem nie kaartbetalings nie. Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie. As jy vra dat ons enige stelsel, toepassing of idee vir ’n besigheid bou wat jy reeds bestuur, word daardie werk skriftelik ooreengekom voordat dit begin.",
       },
       {
         h: "7. Die webwerf",
@@ -195,7 +195,7 @@ const af = {
       },
       {
         h: "9. Land",
-        p: "Die besigheid is in Suid-Afrika. Die besighede in die winkel vra nie ’n belegging, ’n opstartkoste, of ’n maandelikse fooikontrak nie.",
+        p: "Die besigheid is in Suid-Afrika. Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie.",
       },
       {
         h: "10. Verantwoordelikheid",
@@ -245,7 +245,7 @@ const af = {
     error: "Kyk asseblief na die vorm en probeer weer.",
     fail: "Die aansoek is nie gestuur nie. E-pos asseblief {email} of gebruik WhatsApp.",
     missingEmail:
-      "E-pos is nog nie op hierdie voorskou opgestel nie. Die ontbrekende instelling is RESEND_API_KEY.",
+      "E-pos is nog nie op hierdie voorskou opgestel nie. Jy kan steeds ’n e-pos stuur na info@honeybadgertech.com.",
     closedApi: "Aansoeke is nie oop nie.",
   },
   biz: {
@@ -289,7 +289,8 @@ const af = {
     anyway: "Praat tog met ons",
     guide: "Hierdie toets is net ’n riglyn, nie ’n belofte van sukses of inkomste nie.",
     who: "Sê vir ons wie jy is",
-    whoBody: "Ons gebruik hierdie besonderhede net om met jou oor hierdie besigheid te praat.",
+    whoBody:
+      "Ons gebruik hierdie besonderhede om met jou oor hierdie besigheid te praat. Sien die <privacy>privaatheidnota</privacy>.",
     name: "Naam",
     surname: "Van",
     email: "E-posadres",
@@ -305,11 +306,11 @@ const af = {
     noShort: "Nee",
     start: "Wanneer wil jy begin?",
     consent:
-      "Ek stem in dat Honey Badger Technologies my naam, van, e-posadres, selfoonnommer{town} en my toetsantwoorde mag hou, en dit gebruik om my oor hierdie besigheid te kontak. Ek verstaan my inligting word hanteer onder die Wet op die Beskerming van Persoonlike Inligting (POPIA). Ek het die <privacy>privaatheidnota</privacy> gelees.",
+      "Ek stem in dat Honey Badger Technologies die besonderhede wat ek op hierdie vorm gee, insluitend my kontakbesonderhede en my toetsantwoorde, mag hou en dit gebruik om my oor hierdie besigheid te kontak, soos in die <privacy>privaatheidnota</privacy> verduidelik.",
     townBit: ", die dorp wat ek wil bestuur",
     termsAgree: "Ek het die <terms>bepalings en voorwaardes</terms> gelees en ek stem saam.",
     marketing:
-      "Ek wil ook van ander Honey Badger Technologies-besighede en nuus hoor per e-pos of WhatsApp. Ek kan enige tyd sê stop.",
+      "Ek wil ook van ander Honey Badger Technologies-besighede en nuus hoor per e-pos of WhatsApp. Jy kan enige tyd vra dat ons ophou.",
     send: "Stuur my besonderhede",
     sending: "Besig om te stuur…",
     got: "Ons het dit",
@@ -317,11 +318,9 @@ const af = {
     backShop: "Terug na die winkel",
     orEmail: "Of e-pos {email} of WhatsApp {phone}.",
     emailMissing:
-      "E-pos is nog nie op hierdie voorskou opgestel nie. Die ontbrekende instelling is RESEND_API_KEY. Jy kan steeds e-pos na info@honeybadgertech.com.",
+      "E-pos is nog nie op hierdie voorskou opgestel nie. Jy kan steeds ’n e-pos stuur na info@honeybadgertech.com.",
     formFail:
       "Kyk asseblief na die vorm en probeer weer. As dit steeds nie werk nie, e-pos info@honeybadgertech.com.",
-    draft:
-      "Konsep. ’n Prokureur moet dit nagaan voor dit op die openbare webwerf kom. Dinge in [vierkantige hakies] moet nog ingevul of bevestig word.",
   },
 } satisfies Messages;
 

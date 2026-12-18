@@ -157,7 +157,7 @@ export function FurniturePage() {
       <More label={t("more")}>
         {tx(
           "You do not pay to start. The website, the app, the social pages and the management system are included and ready. There is no start-up cost and no monthly fee contract.",
-          "Jy betaal niks om te begin nie. Die webwerf, die toep, die sosiale bladsye en die bestuurstelsel is ingesluit en gereed. Daar is geen opstartkoste en geen maandelikse fooikontrak nie.",
+          "Jy betaal niks om te begin nie. Die webwerf, die toep, die sosiale bladsye en die bestuurstelsel is ingesluit en gereed. Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie.",
         )}
       </More>
     </section>,

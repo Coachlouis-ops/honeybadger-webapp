@@ -33,6 +33,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: true });
     }
 
+    const locale = asText(body.locale, 5) === "af" ? "af" : "en";
     const name = asText(body.name, 80);
     const surname = asText(body.surname, 80);
     const email = asText(body.email, 200);
@@ -102,8 +103,11 @@ export async function POST(req: Request) {
     await resend.emails.send({
       from: "Honey Badger <info@honeybadgertech.com>",
       to: [email],
-      subject: "We got it",
-      html: `<p>Hello ${escapeHtml(name)},</p><p>We got it. We will contact you within 2 working days about the ${escapeHtml(business)} business.</p><p>Honey Badger Technologies<br/>info@honeybadgertech.com</p>`,
+      subject: locale === "af" ? "Ons het dit" : "We got it",
+      html:
+        locale === "af"
+          ? `<p>Hallo ${escapeHtml(name)},</p><p>Ons het dit. Ons kontak jou binne 2 werksdae oor die ${escapeHtml(business)}-besigheid.</p><p>Honey Badger Technologies<br/>info@honeybadgertech.com</p>`
+          : `<p>Hello ${escapeHtml(name)},</p><p>We got it. We will contact you within 2 working days about the ${escapeHtml(business)} business.</p><p>Honey Badger Technologies<br/>info@honeybadgertech.com</p>`,
     });
 
     return NextResponse.json({ success: true });

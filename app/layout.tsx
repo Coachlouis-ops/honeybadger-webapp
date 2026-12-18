@@ -1,12 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { Suspense } from "react";
 import { headers } from "next/headers";
-import { NextIntlClientProvider } from "next-intl";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { StickyShop } from "@/components/sticky-shop";
-import { WhatsAppFloat } from "@/components/whatsapp-float";
 import "@/lib/banner";
 import { brandAssets } from "@/lib/site-config";
 import { site } from "@/lib/site";
@@ -59,6 +53,9 @@ export const metadata: Metadata = {
     description: `${site.standfirst} ${site.offerLine}`,
     images: ["/brand/og.webp"],
   },
+  other: {
+    google: "notranslate",
+  },
 };
 
 const jsonLd = {
@@ -86,29 +83,15 @@ export default async function RootLayout({
 }) {
   const headerList = await headers();
   const locale = headerList.get("x-next-intl-locale") === "af" ? "af" : "en";
-  const messages = (await import(`../messages/${locale}`)).default;
 
   return (
-    <html lang={locale} className={`${jakarta.variable} h-full antialiased`}>
+    <html lang={locale} translate="no" className={`${jakarta.variable} h-full antialiased`}>
       <body className={`${jakarta.className} min-h-full flex flex-col`}>
-        <NextIntlClientProvider locale={locale} messages={messages}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <a className="skip" href="#main">
-          {messages.skip}
-        </a>
-        <Suspense>
-          <Header />
-        </Suspense>
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <StickyShop />
-        <WhatsAppFloat />
-        </NextIntlClientProvider>
+        {children}
       </body>
     </html>
   );
