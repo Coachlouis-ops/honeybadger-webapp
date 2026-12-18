@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { headers } from "next/headers";
 import "@/lib/banner";
-import { brandAssets } from "@/lib/site-config";
+import { shareImage } from "@/lib/site-config";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -28,6 +28,15 @@ export const metadata: Metadata = {
   description: `${site.standfirst} ${site.offerLine}`,
   applicationName: site.name,
   manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icons/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icons/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   alternates: {
     canonical: "/",
   },
@@ -38,20 +47,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_ZA",
     type: "website",
-    images: [
-      {
-        url: "/brand/og.webp",
-        width: 1200,
-        height: 630,
-        alt: "Honey Badger Technologies",
-      },
-    ],
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: site.headline,
     description: `${site.standfirst} ${site.offerLine}`,
-    images: ["/brand/og.webp"],
+    images: [shareImage.url],
   },
   other: {
     google: "notranslate",
@@ -66,7 +68,8 @@ const jsonLd = {
   url: site.url,
   email: site.email,
   telephone: "+27607725154",
-  image: `${site.url}${brandAssets.logo}`,
+  logo: `${site.url}/icons/icon-512.png`,
+  image: `${site.url}${shareImage.url}`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.streetAddress,

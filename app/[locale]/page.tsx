@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { ShopGrid } from "@/components/shop-grid";
 import { Steps } from "@/components/steps";
 import { Ticker } from "@/components/ticker";
+import { shareImage } from "@/lib/site-config";
 import { site } from "@/lib/site";
 import { applyPreviewEnabled } from "@/lib/preview-apply";
 
@@ -29,6 +30,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: t("title"),
       description: t("description"),
       url: path,
+      // Root openGraph is replaced, not merged, when a page sets its own.
+      images: [shareImage],
     },
   };
 }
