@@ -62,7 +62,7 @@ export async function POST(req: Request) {
     const copy = localizedShopItem(item, "en");
     const resend = new Resend(process.env.RESEND_API_KEY);
     const sent = await resend.emails.send({
-      from: "Honey Badger <info@honeybadgertech.com>",
+      from: "Honey Badger <noreply@mail.honeybadgertech.com>",
       to: ["info@honeybadgertech.com"],
       replyTo: email,
       subject: "New shop application",
@@ -91,8 +91,9 @@ export async function POST(req: Request) {
         : `<p>Thank you, ${escapeHtml(name)}. We have your application for ${escapeHtml(copy.name)}. We will read it and contact you. This is not an acceptance, and it is not a promise of income.</p>`;
 
     await resend.emails.send({
-      from: "Honey Badger <info@honeybadgertech.com>",
+      from: "Honey Badger <noreply@mail.honeybadgertech.com>",
       to: [email],
+      replyTo: "info@honeybadgertech.com",
       subject: locale === "af" ? "Ons het jou aansoek" : "We have your application",
       html: thanks,
     });

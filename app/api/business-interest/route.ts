@@ -17,12 +17,10 @@ function escapeHtml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
+const fromAddress = "Honey Badger <noreply@mail.honeybadgertech.com>";
+
 export async function POST(req: Request) {
   try {
-    if (process.env.VERCEL_ENV === "production") {
-      return NextResponse.json({ success: false, error: "closed" }, { status: 403 });
-    }
-
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
     if (!rateLimit(`business:${ip}`)) {
       return NextResponse.json({ success: false, error: "slow" }, { status: 429 });
@@ -73,7 +71,7 @@ export async function POST(req: Request) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
     const sent = await resend.emails.send({
-      from: "Honey Badger <info@honeybadgertech.com>",
+      from: fromAddress,
       to: ["info@honeybadgertech.com"],
       replyTo: email,
       subject: `${business} interest`,
@@ -101,8 +99,9 @@ export async function POST(req: Request) {
     }
 
     await resend.emails.send({
-      from: "Honey Badger <info@honeybadgertech.com>",
+      from: fromAddress,
       to: [email],
+      replyTo: "info@honeybadgertech.com",
       subject: locale === "af" ? "Ons het dit" : "We got it",
       html:
         locale === "af"
