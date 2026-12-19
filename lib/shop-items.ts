@@ -361,6 +361,30 @@ export const shopItems: readonly ShopItem[] = [
       "A dog walker",
     ],
   },
+  {
+    slug: "memorial-bloom",
+    sort_order: 14,
+    name: "Memorial Bloom - Rest with Dignity",
+    description: "Memorial Bloom. Rest in dignity and love.",
+    business_page: "/business/memorial-bloom",
+    tile_badge: "Multiple areas",
+    image: "/shop/17-memorial-bloom.jpg",
+    image_ready: true,
+    image_alt:
+      "The Memorial Bloom logo, a lotus flower in a sunny landscape, with the words Memorial Bloom and Rest in dignity and love.",
+    named_with_permission: true,
+    apply_enabled: false,
+    category: "local",
+    built_for:
+      "Families who want a loved one's resting place kept clean and dignified, including families living in other cities or overseas.",
+    detail:
+      "Families choose care on their phone. A local team cleans the grave and places flowers. Photos are sent to the family.",
+    also_works_for: [
+      "Local families",
+      "Families living in other cities",
+      "Families living overseas",
+    ],
+  },
 ];
 
 const allowedStatus = new Set<ShopStatus>(["in_development", "coming_soon"]);
