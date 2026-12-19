@@ -80,31 +80,40 @@ test("the sluber tile is the only owner and replaces the old services tile", () 
   assert.equal(af.includes("on-demand-local-services"), false);
 });
 
-test("the vector agents tile is first and sluber stays last", () => {
+test("the vector agents tile is first and memorial bloom stays last", () => {
   assert.equal(items.includes('slug: "vector-agents"'), true);
   assert.equal(items.includes('business_page: "/business/vector-agents"'), true);
   assert.equal(items.includes('name: "Vector agents"'), true);
   const orders = [...items.matchAll(/sort_order: (\d+)/g)].map((match) => Number(match[1]));
   assert.equal(orders[0], 0);
-  assert.equal(orders[orders.length - 1], 13);
+  assert.equal(orders[orders.length - 1], 14);
 });
 
-test("the salon tile sits just before birdiebook, and birdiebook just before sluber", () => {
+test("the salon tile sits just before birdiebook, birdiebook just before sluber, and memorial bloom last", () => {
   assert.equal(items.includes('slug: "salon-booking"'), true);
   assert.equal(items.includes('business_page: "/business/salon-booking"'), true);
   assert.equal(items.includes('name: "Hair and Beauty Salon Booking & Admin Systems"'), true);
   const orders = [...items.matchAll(/sort_order: (\d+)/g)].map((match) => Number(match[1]));
-  assert.equal(orders[orders.length - 3], 11);
-  assert.equal(orders[orders.length - 2], 12);
-  assert.equal(orders[orders.length - 1], 13);
+  assert.equal(orders[orders.length - 4], 11);
+  assert.equal(orders[orders.length - 3], 12);
+  assert.equal(orders[orders.length - 2], 13);
+  assert.equal(orders[orders.length - 1], 14);
 });
 
-test("the shop list has 14 items and every apply switch is off", () => {
+test("the memorial bloom tile is last and named with permission", () => {
+  assert.equal(items.includes('slug: "memorial-bloom"'), true);
+  assert.equal(items.includes('business_page: "/business/memorial-bloom"'), true);
+  assert.equal(items.includes('name: "Memorial Bloom - Rest with Dignity"'), true);
+  assert.equal(af.includes("Memorial Bloom - Rus met Waardigheid"), true);
+  assert.equal(items.includes("named_with_permission: true"), true);
+});
+
+test("the shop list has 15 items and every apply switch is off", () => {
   const slugs = [...items.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(slugs.length, 14);
-  assert.equal(new Set(slugs).size, 14);
+  assert.equal(slugs.length, 15);
+  assert.equal(new Set(slugs).size, 15);
   const orders = [...items.matchAll(/sort_order: (\d+)/g)].map((match) => Number(match[1]));
-  assert.deepEqual(orders, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+  assert.deepEqual(orders, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
   assert.equal([...items.matchAll(/apply_enabled: true/g)].length, 0);
-  assert.equal([...items.matchAll(/apply_enabled: false/g)].length, 14);
+  assert.equal([...items.matchAll(/apply_enabled: false/g)].length, 15);
 });

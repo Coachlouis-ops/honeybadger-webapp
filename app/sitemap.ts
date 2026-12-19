@@ -40,6 +40,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/business/birdiebook/test",
     "/business/vector-agents",
     "/business/vector-agents/test",
+    "/business/memorial-bloom",
+    "/business/memorial-bloom/test",
     "/business/terms",
     "/business/privacy",
   ];

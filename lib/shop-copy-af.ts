@@ -216,4 +216,20 @@ export const shopCopyAf: Record<string, ShopAfCopy> = {
       "’n Hondeuitlater",
     ],
   },
+  "memorial-bloom": {
+    name: "Memorial Bloom - Rus met Waardigheid",
+    description: "Memorial Bloom. Rus in waardigheid en liefde.",
+    tile_badge: "Baie areas",
+    image_alt:
+      "Die Memorial Bloom-logo, ’n lotusblom in ’n sonnige landskap, met die woorde Memorial Bloom en Rest in dignity and love.",
+    detail:
+      "Families kies sorg op hul foon. ’n Plaaslike span maak die graf skoon en plaas blomme. Foto’s word na die familie gestuur.",
+    built_for:
+      "Families wat wil hê ’n geliefde se rusplek moet skoon en waardig bly, ook families wat in ander stede of oorsee woon.",
+    also_works_for: [
+      "Plaaslike families",
+      "Families wat in ander stede woon",
+      "Families wat oorsee woon",
+    ],
+  },
 };
