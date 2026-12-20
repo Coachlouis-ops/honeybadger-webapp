@@ -27,4 +27,4 @@ export const shareImage = {
 export const whatsappMessage =
   "Hi Honey Badger, I saw your shop and want to know more.";
 
-export const whatsappHref = `https://wa.me/27607725154?text=${encodeURIComponent(whatsappMessage)}`;
+export const whatsappHref = `https://wa.me/27828370266?text=${encodeURIComponent(whatsappMessage)}`;

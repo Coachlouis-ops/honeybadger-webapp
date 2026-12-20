@@ -6,7 +6,7 @@ export const site = {
   registration: "2026/102722/07",
   url: "https://www.honeybadgertech.com",
   email: "info@honeybadgertech.com",
-  whatsappDisplay: "060 772 5154",
+  whatsappDisplay: "082 837 0266",
   whatsappHref,
   address: "71 Silver Stream Estate, Silver Lakes, Pretoria, 0081",
   streetAddress: "71 Silver Stream Estate",
