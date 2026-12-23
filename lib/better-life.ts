@@ -26,20 +26,20 @@ export const betterLifeScenes = [
   {
     id: "beachFamily",
     src: "/better-life/05-beach-family.jpg",
-    width: 1675,
-    height: 939,
+    width: 1080,
+    height: 1350,
   },
   {
     id: "campingFamily",
     src: "/better-life/06-camping-family.jpg",
-    width: 1672,
-    height: 941,
+    width: 1080,
+    height: 1350,
   },
   {
     id: "familyDining",
     src: "/better-life/07-family-dining.jpg",
-    width: 1440,
-    height: 1092,
+    width: 1080,
+    height: 1350,
   },
   {
     id: "beachCrowd",
