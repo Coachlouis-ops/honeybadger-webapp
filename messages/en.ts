@@ -50,7 +50,23 @@ const en = {
     description:
       "We offer you a business that we already built. Your potential company lies in the shop window, just waiting for you to get started. All the technology, social pages, and technical support are included. No investment, no start-up cost, no monthly fee contracts.",
   },
-  ticker: "55 systems sold in our first year!",
+  life: {
+    label: "Pictures of family life",
+    prev: "Previous picture",
+    next: "Next picture",
+    alts: {
+      fillingUp: "A woman filling her car at a petrol station",
+      christmas: "A Christmas tree with presents in a living room",
+      newMotorbike: "A family standing with a new red motorbike",
+      schoolSupplies: "A mother and two children choosing school supplies",
+      beachFamily: "A family building sandcastles on the beach",
+      campingFamily: "Friends sitting around a campfire by a caravan",
+      familyDining: "A family eating together at a restaurant",
+      beachCrowd: "People enjoying a busy beach day",
+      lagoonChildren: "Children playing on the sand by the water",
+      caravanParkBraai: "Friends having a braai at a caravan park",
+    },
+  },
   shop: {
     title: "The shop",
     lede: "The technology we have already built. Look at what each system does, and what it was built for.",

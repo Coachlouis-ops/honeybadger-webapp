@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Ticker } from "@/components/ticker";
+import { BetterLifeRow } from "@/components/better-life-row";
 import { Link } from "@/i18n/navigation";
 import { site } from "@/lib/site";
 
@@ -24,7 +24,7 @@ export default async function AboutPage({ params }: PageProps) {
 
   return (
     <>
-      <Ticker />
+      <BetterLifeRow />
       <section className="section">
         <div className="wrap">
           <div className="page-intro">
@@ -34,9 +34,6 @@ export default async function AboutPage({ params }: PageProps) {
           <div className="lang-line left">
             <b>{site.languageLine}</b>
           </div>
-          <p className="standfirst" style={{ marginLeft: 0 }}>
-            {t("ticker")}
-          </p>
           <p className="secondary-path">
             <Link href="/shop">{t("actions.seeShop")}</Link>
             {" · "}

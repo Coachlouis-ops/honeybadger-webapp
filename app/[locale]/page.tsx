@@ -5,7 +5,7 @@ import { BrandLogo } from "@/components/brand-logo";
 import { Link } from "@/i18n/navigation";
 import { ShopGrid } from "@/components/shop-grid";
 import { Steps } from "@/components/steps";
-import { Ticker } from "@/components/ticker";
+import { BetterLifeRow } from "@/components/better-life-row";
 import { shareImage } from "@/lib/site-config";
 import { site } from "@/lib/site";
 import { applyPreviewEnabled } from "@/lib/preview-apply";
@@ -78,7 +78,7 @@ export default async function HomePage({ params, searchParams }: PageProps) {
           </div>
         </div>
       </section>
-      <Ticker />
+      <BetterLifeRow />
       <section className="section" id="shop">
         <div className="wrap">
           <h2>{shop("title")}</h2>
@@ -115,7 +115,6 @@ export default async function HomePage({ params, searchParams }: PageProps) {
           </div>
         </div>
       </section>
-      <Ticker hidden />
     </>
   );
 }
