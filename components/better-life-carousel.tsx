@@ -25,8 +25,8 @@ export function BetterLifeCarousel({
 }) {
   const [index, setIndex] = useState(0);
   const [offset, setOffset] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [autoplayEpoch, setAutoplayEpoch] = useState(0);
   const viewportRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<Array<HTMLElement | null>>([]);
   const touchStartX = useRef<number | null>(null);
@@ -78,23 +78,22 @@ export function BetterLifeCarousel({
   const maxIndex = Math.max(0, slides.length - 1);
 
   useEffect(() => {
-    if (paused || reduceMotion || slides.length <= 1) return;
+    if (reduceMotion || slides.length <= 1) return;
     const timer = window.setInterval(() => {
       setIndex((current) => (current >= maxIndex ? 0 : current + 1));
     }, INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [paused, reduceMotion, slides.length, maxIndex]);
+  }, [reduceMotion, slides.length, maxIndex, autoplayEpoch]);
 
   function go(next: number) {
     if (next < 0) {
       setIndex(maxIndex);
-      return;
-    }
-    if (next > maxIndex) {
+    } else if (next > maxIndex) {
       setIndex(0);
-      return;
+    } else {
+      setIndex(next);
     }
-    setIndex(next);
+    setAutoplayEpoch((epoch) => epoch + 1);
   }
 
   return (
@@ -102,30 +101,20 @@ export function BetterLifeCarousel({
       className="life-row"
       aria-roledescription="carousel"
       aria-label={label}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setPaused(false);
-        }
-      }}
-      onPointerDown={() => setPaused(true)}
-      onPointerUp={() => setPaused(false)}
-      onPointerCancel={() => setPaused(false)}
       onTouchStart={(event) => {
         touchStartX.current = event.changedTouches[0]?.clientX ?? null;
-        setPaused(true);
       }}
       onTouchEnd={(event) => {
         const start = touchStartX.current;
         const end = event.changedTouches[0]?.clientX;
         touchStartX.current = null;
-        setPaused(false);
         if (start == null || end == null) return;
         const delta = end - start;
         if (Math.abs(delta) < 40) return;
         go(delta < 0 ? index + 1 : index - 1);
+      }}
+      onTouchCancel={() => {
+        touchStartX.current = null;
       }}
     >
       <div className="life-row-inner">
