@@ -52,7 +52,23 @@ const af = {
     description:
       "Ons bied jou ’n besigheid wat ons reeds gebou het. Jou toekomstige maatskappy lê in die winkelvenster en wag net dat jy begin. Al die tegnologie, sosiale bladsye en tegniese ondersteuning is ingesluit. Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie.",
   },
-  ticker: "55 stelsels verkoop in ons eerste jaar!",
+  life: {
+    label: "Foto's van die gesinslewe",
+    prev: "Vorige foto",
+    next: "Volgende foto",
+    alts: {
+      fillingUp: "'n Vrou wat haar motor by 'n vulstasie volmaak",
+      christmas: "'n Kersboom met presente in 'n sitkamer",
+      newMotorbike: "'n Gesin by 'n nuwe rooi motorfiets",
+      schoolSupplies: "'n Ma en twee kinders wat skoolgoed kies",
+      beachFamily: "'n Gesin wat sandkastele op die strand bou",
+      campingFamily: "Vriende om 'n kampvuur by 'n karavaan",
+      familyDining: "'n Gesin wat saam in 'n restaurant eet",
+      beachCrowd: "Mense wat 'n besige stranddag geniet",
+      lagoonChildren: "Kinders wat op die sand by die water speel",
+      caravanParkBraai: "Vriende wat by 'n karavaanpark braai",
+    },
+  },
   shop: {
     title: "Die winkel",
     lede: "Die tegnologie wat ons reeds gebou het. Kyk wat elke stelsel doen, en waarvoor dit gebou is.",

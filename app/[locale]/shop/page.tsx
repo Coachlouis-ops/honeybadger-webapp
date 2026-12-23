@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ShopGrid } from "@/components/shop-grid";
-import { Ticker } from "@/components/ticker";
+import { BetterLifeRow } from "@/components/better-life-row";
 import { applyPreviewEnabled } from "@/lib/preview-apply";
 
 type PageProps = {
@@ -29,7 +29,7 @@ export default async function ShopPage({ params, searchParams }: PageProps) {
 
   return (
     <>
-      <Ticker />
+      <BetterLifeRow />
       <section className="section" id="shop">
         <div className="wrap">
           <div className="page-intro">
