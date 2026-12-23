@@ -47,7 +47,7 @@ export async function POST(req: Request) {
     const marketing = body.marketing === true;
     const business = asText(body.business, 120) || "Furniture supplier search";
     const score = typeof body.score === "number" && Number.isFinite(body.score) ? body.score : null;
-    const answers = Array.isArray(body.answers) ? body.answers.slice(0, 10) : [];
+    const answers = Array.isArray(body.answers) ? body.answers.slice(0, 15) : [];
 
     if (!name || !surname || !email || !cell || !city || !work || !hours || !sales || !start || !consent || !terms) {
       return NextResponse.json({ success: false, error: "invalid" }, { status: 400 });
@@ -86,7 +86,7 @@ export async function POST(req: Request) {
         <p><strong>Hours a week:</strong> ${escapeHtml(hours)}</p>
         <p><strong>Sales experience:</strong> ${escapeHtml(sales)}</p>
         <p><strong>Wants to start:</strong> ${escapeHtml(start)}</p>
-        <p><strong>Fit test score:</strong> ${score === null ? "Not taken" : escapeHtml(String(score))}</p>
+        <p><strong>Fit test score:</strong> ${score === null ? "Not taken" : `${escapeHtml(String(score))}%`}</p>
         <p><strong>Consent:</strong> Yes</p>
         <p><strong>Terms:</strong> Yes</p>
         <p><strong>Marketing:</strong> ${marketing ? "Yes" : "No"}</p>

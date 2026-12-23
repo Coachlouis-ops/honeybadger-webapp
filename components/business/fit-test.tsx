@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
-import { Link, useRouter } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
+import { sharedFitQuestionsAf } from "@/lib/businesses/af/furniture-fit";
 import {
+  fitPercent,
   fitVerdict,
   furnitureFitQuestions,
+  sharedFitQuestions,
+  withSharedFitQuestions,
   type FitAnswer,
   type FitOption,
   type FitQuestion,
@@ -46,6 +50,7 @@ export function FitTest({
   interestPath?: string;
 }) {
   const t = useTranslations("biz");
+  const locale = useLocale();
   const router = useRouter();
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000_000));
   const [step, setStep] = useState(0);
@@ -56,14 +61,24 @@ export function FitTest({
   const [reduceMotion, setReduceMotion] = useState(false);
   const advanceTimer = useRef<number | null>(null);
 
+  const allQuestions = useMemo(
+    () =>
+      withSharedFitQuestions(
+        questions,
+        locale === "af" ? sharedFitQuestionsAf : sharedFitQuestions,
+      ),
+    [locale, questions],
+  );
+
   const order = useMemo(() => {
     const random = mix(seed);
-    return questions.map((question) => shuffle(question.options, random));
-  }, [seed, questions]);
+    return allQuestions.map((question) => shuffle(question.options, random));
+  }, [seed, allQuestions]);
 
-  const score = picks.reduce((sum, pick) => sum + pick.points, 0);
-  const verdict = fitVerdict(score);
-  const question = questions[step];
+  const rawScore = picks.reduce((sum, pick) => sum + pick.points, 0);
+  const percent = fitPercent(rawScore, allQuestions);
+  const verdict = fitVerdict(percent);
+  const question = allQuestions[step];
   const choices = order[step];
 
   useEffect(() => {
@@ -72,7 +87,7 @@ export function FitTest({
     let frame = 0;
     const tick = (now: number) => {
       const progress = Math.min(1, (now - started) / 900);
-      setShown(Math.round(score * progress));
+      setShown(Math.round(percent * progress));
       if (progress < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -81,24 +96,25 @@ export function FitTest({
       cancelAnimationFrame(frame);
       window.clearTimeout(revealTimer);
     };
-  }, [done, reduceMotion, score]);
+  }, [done, reduceMotion, percent]);
 
   function choose(option: FitOption) {
     const next = [...picks.slice(0, step), option];
     setPicks(next);
     if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
     advanceTimer.current = window.setTimeout(() => {
-      if (step === questions.length - 1) {
-        const answers: FitAnswer[] = questions.map((item, index) => ({
+      if (step === allQuestions.length - 1) {
+        const answers: FitAnswer[] = allQuestions.map((item, index) => ({
           question: item.prompt,
           answer: next[index]?.text ?? "",
           points: next[index]?.points ?? 0,
         }));
         const total = next.reduce((sum, pick) => sum + pick.points, 0);
-        sessionStorage.setItem(storageKey, JSON.stringify({ score: total, answers }));
+        const score = fitPercent(total, allQuestions);
+        sessionStorage.setItem(storageKey, JSON.stringify({ score, answers }));
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         setReduceMotion(reduce);
-        setShown(reduce ? total : 0);
+        setShown(reduce ? score : 0);
         setReveal(reduce);
         setDone(true);
         return;
@@ -108,7 +124,7 @@ export function FitTest({
   }
 
   function goToForm() {
-    router.push(`${interestPath}?score=${score}`);
+    router.push(`${interestPath}?score=${percent}`);
   }
 
   if (!question || !choices) return null;
@@ -116,7 +132,7 @@ export function FitTest({
   if (done) {
     return (
       <section className={`fit-result ${verdict}`}>
-        {reveal && verdict === "natural" && !reduceMotion ? (
+        {reveal && !reduceMotion ? (
           <div className="fit-confetti" aria-hidden="true">
             {Array.from({ length: 28 }, (_, index) => (
               <i
@@ -133,50 +149,27 @@ export function FitTest({
         <p className="biz-kicker">{t("score")}</p>
         <p className="fit-score" aria-live="polite">
           {shown}
-          <span style={{ fontSize: 28 }}>/20</span>
+          <span style={{ fontSize: 28 }}>%</span>
         </p>
-        {reveal && verdict === "natural" ? (
+        {reveal ? (
           <>
-            <h1 className="fit-verdict">{t("natural")}</h1>
-            <p className="biz-badge">{t("strong")}</p>
-            <p>{t("naturalBody")}</p>
+            <h1 className="fit-verdict">{t(verdict)}</h1>
             <button className="btn btn-primary" type="button" onClick={goToForm}>
               {t("yes")}
             </button>
+            <p className="fine">{t("guide")}</p>
           </>
         ) : null}
-        {reveal && verdict === "even" ? (
-          <>
-            <h1 className="fit-verdict">{t("even")}</h1>
-            <p>{t("evenBody")}</p>
-            <button className="btn btn-primary" type="button" onClick={goToForm}>
-              {t("talk")}
-            </button>
-          </>
-        ) : null}
-        {reveal && verdict === "not-now" ? (
-          <>
-            <h1 className="fit-verdict">{t("notNow")}</h1>
-            <p>{t("notNowBody")}</p>
-            <Link className="btn btn-primary" href="/shop">
-              {t("other")}
-            </Link>
-            <button className="btn btn-secondary" type="button" onClick={goToForm}>
-              {t("anyway")}
-            </button>
-          </>
-        ) : null}
-        {reveal ? <p className="fine">{t("guide")}</p> : null}
       </section>
     );
   }
 
-  const progress = ((step + 1) / questions.length) * 100;
+  const progress = ((step + 1) / allQuestions.length) * 100;
 
   return (
     <section>
       <p className="biz-kicker">
-        {t("count", { n: step + 1, total: questions.length })}
+        {t("count", { n: step + 1, total: allQuestions.length })}
       </p>
       <div className="fit-progress" aria-hidden="true">
         <span style={{ width: `${progress}%` }} />

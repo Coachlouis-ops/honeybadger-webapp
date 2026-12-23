@@ -88,13 +88,82 @@ export const furnitureFitQuestions: readonly FitQuestion[] = [
   },
 ];
 
+export const sharedFitQuestions: readonly FitQuestion[] = [
+  {
+    prompt: "Do you want financial freedom to do the nice things in life?",
+    options: [
+      { text: "Yes", points: 2 },
+      { text: "Sometimes", points: 1 },
+      { text: "No", points: 0 },
+    ],
+  },
+  {
+    prompt: "Do you consider yourself a motivated person?",
+    options: [
+      { text: "Yes", points: 2 },
+      { text: "Sometimes", points: 1 },
+      { text: "No", points: 0 },
+    ],
+  },
+  {
+    prompt: "Have you ever overcome a challenge in life?",
+    options: [
+      { text: "Yes", points: 2 },
+      { text: "Sometimes", points: 1 },
+      { text: "No", points: 0 },
+    ],
+  },
+  {
+    prompt: "Can you see yourself building your business and getting more from life?",
+    options: [
+      { text: "Yes", points: 2 },
+      { text: "Sometimes", points: 1 },
+      { text: "No", points: 0 },
+    ],
+  },
+  {
+    prompt: "Do you want to own your own business?",
+    options: [
+      { text: "Yes", points: 2 },
+      { text: "Sometimes", points: 1 },
+      { text: "No", points: 0 },
+    ],
+  },
+];
+
+export function withSharedFitQuestions(
+  questions: readonly FitQuestion[],
+  extra: readonly FitQuestion[] = sharedFitQuestions,
+): FitQuestion[] {
+  return [...questions, ...extra];
+}
+
 export const furnitureFitDisclaimer =
   "This test is a guide only, not a promise of success or income.";
 
 export type FitAnswer = { question: string; answer: string; points: 0 | 1 | 2 };
 
-export function fitVerdict(score: number) {
-  if (score >= 16) return "natural" as const;
-  if (score >= 10) return "even" as const;
-  return "not-now" as const;
+export function fitRawBounds(questions: readonly FitQuestion[]) {
+  let min = 0;
+  let max = 0;
+  for (const question of questions) {
+    const points = question.options.map((option) => option.points);
+    min += Math.min(...points);
+    max += Math.max(...points);
+  }
+  return { min, max };
+}
+
+/** Lowest raw score maps to 75%, a perfect raw score maps to 100%. */
+export function fitPercent(raw: number, questions: readonly FitQuestion[]) {
+  const { min, max } = fitRawBounds(questions);
+  if (max <= min) return 100;
+  const scaled = 75 + ((raw - min) / (max - min)) * 25;
+  return Math.round(Math.min(100, Math.max(75, scaled)));
+}
+
+export function fitVerdict(percent: number) {
+  if (percent >= 100) return "success" as const;
+  if (percent >= 90) return "excellent" as const;
+  return "good" as const;
 }

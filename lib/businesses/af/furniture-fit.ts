@@ -18,3 +18,11 @@ export const furnitureFitQuestionsAf: readonly FitQuestion[] = [
   { prompt: "’n Verskaffer bel met ’n klagte. Wat doen jy?", options: opt("Luister, maak dit vinnig reg en hou hulle tevrede", "Gee dit aan iemand anders", "Vermy die oproep") },
   { prompt: "Hoekom wil jy hierdie besigheid hê?", options: opt("Ek wil my eie inkomste bou en ek is gereed om daarvoor te werk", "Ek is nuuskierig en wil iets nuuts probeer", "Ek wil maklike geld sonder veel moeite hê") },
 ];
+
+export const sharedFitQuestionsAf: readonly FitQuestion[] = [
+  { prompt: "Wil jy finansiële vryheid hê om die lekker dinge in die lewe te doen?", options: opt("Ja", "Soms", "Nee") },
+  { prompt: "Sien jy jouself as ’n gemotiveerde mens?", options: opt("Ja", "Soms", "Nee") },
+  { prompt: "Het jy al ooit ’n uitdaging in die lewe oorkom?", options: opt("Ja", "Soms", "Nee") },
+  { prompt: "Kan jy jou voorstel dat jy jou besigheid bou en meer uit die lewe kry?", options: opt("Ja", "Soms", "Nee") },
+  { prompt: "Wil jy jou eie besigheid hê?", options: opt("Ja", "Soms", "Nee") },
+];
