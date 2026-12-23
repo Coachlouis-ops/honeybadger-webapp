@@ -416,9 +416,9 @@
   margin: 8px 0;
 }
 
-.fit-result.natural .fit-score { color: #1e7a10; }
-.fit-result.even .fit-score { color: #8a5a00; }
-.fit-result.not-now .fit-score { color: #8d2030; }
+.fit-result.good .fit-score,
+.fit-result.excellent .fit-score,
+.fit-result.success .fit-score { color: #1e7a10; }
 
 .fit-verdict {
   font-size: clamp(28px, 8vw, 40px);
