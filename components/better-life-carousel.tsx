@@ -10,7 +10,7 @@ export type BetterLifeSlide = {
   alt: string;
 };
 
-const INTERVAL_MS = 5200;
+const INTERVAL_MS = 2000;
 
 export function BetterLifeCarousel({
   slides,
