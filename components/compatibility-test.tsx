@@ -6,7 +6,8 @@ import {
   compatibilityCopy,
   compatibilityQuestions,
   formatCount,
-  scoreCompatibility,
+  formatPercent,
+  rankAnswers,
   SHOP_LOOKUP_SLUG,
   showsShopNote,
   type CompatibilityLocale,
@@ -21,14 +22,10 @@ export function CompatibilityTest({ locale }: { locale: CompatibilityLocale }) {
   const [picks, setPicks] = useState<number[]>([]);
   const [done, setDone] = useState(false);
 
-  const match = useMemo(() => {
+  const ranking = useMemo(() => {
     if (!done || picks.length !== questions.length) return null;
-    return scoreCompatibility(locale, picks);
+    return rankAnswers(locale, picks);
   }, [done, locale, picks, questions.length]);
-
-  const matchItem = match
-    ? localizedShopItem(getShopItem(SHOP_LOOKUP_SLUG[match])!, locale)
-    : null;
 
   function start() {
     setStarted(true);
@@ -48,11 +45,6 @@ export function CompatibilityTest({ locale }: { locale: CompatibilityLocale }) {
   }
 
   function goBack() {
-    if (done) {
-      setDone(false);
-      setStep(questions.length - 1);
-      return;
-    }
     setStep((value) => Math.max(0, value - 1));
   }
 
@@ -73,21 +65,44 @@ export function CompatibilityTest({ locale }: { locale: CompatibilityLocale }) {
     );
   }
 
-  if (done && match && matchItem) {
-    const note = showsShopNote(match) ? matchItem.tile_badge : undefined;
+  if (done && ranking) {
     return (
-      <section className="compat">
+      <section className="compat compat-result">
         <div className="compat-main">
           <p className="compat-kicker">{copy.resultKicker}</p>
-          <h1>{matchItem.name}</h1>
-          {note ? <p className="compat-note">{note}</p> : null}
-          <p className="lede">{copy.resultLead}</p>
+          <h1>{copy.resultLead}</h1>
           <p className="compat-disclaimer">{copy.disclaimer}</p>
+          <ol className="compat-rank">
+            {ranking.map((entry, index) => {
+              const item = localizedShopItem(
+                getShopItem(SHOP_LOOKUP_SLUG[entry.slug])!,
+                locale,
+              );
+              const note = showsShopNote(entry.slug) ? item.tile_badge : undefined;
+              return (
+                <li key={entry.slug} className="compat-rank-item">
+                  <p className="compat-rank-place">{index + 1}</p>
+                  <div className="compat-rank-body">
+                    <div className="compat-rank-top">
+                      <h2>{item.name}</h2>
+                      <p className="compat-rank-percent">
+                        {formatPercent(copy.percent, entry.percent)}
+                      </p>
+                    </div>
+                    {note ? <p className="compat-note">{note}</p> : null}
+                    <Link
+                      className="btn btn-primary"
+                      href={`/business/${entry.slug}`}
+                    >
+                      {copy.seeBusiness}
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
-        <div className="compat-actions">
-          <Link className="btn btn-primary" href={`/business/${match}`}>
-            {copy.seeBusiness}
-          </Link>
+        <div className="compat-actions compat-actions-inline">
           <button className="btn btn-secondary" type="button" onClick={start}>
             {copy.retake}
           </button>

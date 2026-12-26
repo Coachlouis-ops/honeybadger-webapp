@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 20px;
   min-height: calc(100dvh - 220px);
-  padding: 20px 0 12px;
+  padding: 20px 0 28px;
 }
 
 .compat-main {
@@ -30,6 +30,10 @@
   color: var(--ink);
 }
 
+.compat-result h1 {
+  font-size: clamp(24px, 6vw, 34px);
+}
+
 .compat .lede {
   margin: 0;
   max-width: 38em;
@@ -53,6 +57,7 @@
 .compat-options {
   display: grid;
   gap: 10px;
+  padding-bottom: 12px;
 }
 
 .compat-options button {
@@ -100,6 +105,64 @@
   font-size: 15px;
 }
 
+.compat-rank {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.compat-rank-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 10px;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.compat-rank-place {
+  margin: 0;
+  font-weight: 900;
+  color: var(--purple);
+  font-size: 20px;
+}
+
+.compat-rank-body {
+  display: grid;
+  gap: 10px;
+}
+
+.compat-rank-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.compat-rank-top h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.compat-rank-percent {
+  margin: 0;
+  flex: none;
+  font-weight: 900;
+  color: var(--purple-deep);
+  font-size: 20px;
+}
+
+.compat-rank .btn {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 16px;
+}
+
 .compat-actions {
   display: grid;
   gap: 10px;
@@ -120,6 +183,12 @@
   width: 100%;
   min-height: 56px;
   border-radius: 16px;
+}
+
+@media (max-width: 799px) {
+  .compat {
+    padding-bottom: 120px;
+  }
 }
 
 @media (min-width: 800px) {
