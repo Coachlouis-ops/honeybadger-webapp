@@ -127,16 +127,13 @@ export function CompatibilityTest({ locale }: { locale: CompatibilityLocale }) {
           })}
         </div>
       </div>
-      <div className="compat-actions">
-        <button
-          className="btn btn-secondary"
-          type="button"
-          disabled={step === 0}
-          onClick={goBack}
-        >
-          {copy.back}
-        </button>
-      </div>
+      {step > 0 ? (
+        <div className="compat-actions compat-actions-inline">
+          <button className="btn btn-secondary" type="button" onClick={goBack}>
+            {copy.back}
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

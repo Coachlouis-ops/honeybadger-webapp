@@ -10,6 +10,7 @@
   display: grid;
   gap: 14px;
   flex: 1;
+  align-content: start;
 }
 
 .compat-kicker {
@@ -78,7 +79,11 @@
 
 .compat-note {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
   width: fit-content;
+  height: auto;
   margin: 0;
   padding: 6px 12px;
   border-radius: 999px;
@@ -86,6 +91,7 @@
   color: var(--purple-deep);
   font-size: 14px;
   font-weight: 800;
+  line-height: 1.2;
 }
 
 .compat-disclaimer {
@@ -104,6 +110,12 @@
   background: linear-gradient(180deg, rgba(252, 250, 254, 0), var(--bg) 28%);
 }
 
+.compat-actions-inline {
+  position: static;
+  padding: 4px 0 0;
+  background: none;
+}
+
 .compat-actions .btn {
   width: 100%;
   min-height: 56px;
@@ -120,6 +132,10 @@
   .compat-actions {
     bottom: 16px;
     max-width: 420px;
+  }
+
+  .compat-actions-inline {
+    max-width: none;
   }
 
   .compat-options {
