@@ -408,6 +408,11 @@ export function getShopItem(slug: string) {
   return shopItems.find((item) => item.slug === slug);
 }
 
+/** Card-size shop picture. WebP tiles use the existing -600 file. */
+export function shopCardPicture(image: string) {
+  return image.replace(/\.webp$/, "-600.webp");
+}
+
 export type LocalizedShopItem = ShopItem & ShopAfCopy;
 
 export function localizedShopItem(item: ShopItem, locale: string): LocalizedShopItem {

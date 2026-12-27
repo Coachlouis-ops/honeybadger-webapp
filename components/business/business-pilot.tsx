@@ -174,7 +174,13 @@ export function BusinessPilot({ data }: { data: BusinessPageData }) {
       <p>{data.lede}</p>
       {data.hero ? (
         <Image
-          className={data.hero.frame === "poster" ? "biz-hero poster" : "biz-hero"}
+          className={
+            data.hero.frame === "poster"
+              ? "biz-hero poster"
+              : data.hero.frame === "shop"
+                ? "biz-hero shop"
+                : "biz-hero"
+          }
           src={data.hero.src}
           alt={data.hero.alt}
           width={data.hero.frame === "poster" ? 1080 : 1200}

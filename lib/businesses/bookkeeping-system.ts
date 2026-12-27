@@ -138,6 +138,11 @@ export const booksBusiness: BusinessPageData = {
   stepsLabel: "Three steps",
   testPath: "/business/bookkeeping-system/test",
   interestPath: "/business/bookkeeping-system/interest",
+  hero: {
+    src: "/shop/08-bookkeeping-system-600.webp",
+    alt: "A laptop showing invoices, money in and money out, and reports, beside a notebook and a calculator.",
+    frame: "shop",
+  },
   steps: [
     { label: "Send your invoices", icon: "chat" },
     { label: "Bring in your bank statement", hint: "See what came in and went out", main: true, icon: "box" },

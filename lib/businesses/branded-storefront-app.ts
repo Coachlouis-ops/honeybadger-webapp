@@ -134,6 +134,11 @@ export const storefrontBusiness: BusinessPageData = {
   stepsLabel: "Three steps",
   testPath: "/business/branded-storefront-app/test",
   interestPath: "/business/branded-storefront-app/interest",
+  hero: {
+    src: "/shop/05-branded-storefront-600.webp",
+    alt: "A phone showing a furniture shop with sofas, beds and dining, next to a leather sofa in a room.",
+    frame: "shop",
+  },
   steps: [
     { label: "Browse the range", icon: "search" },
     { label: "See the specials", hint: "New stock and offers", main: true, icon: "tag" },

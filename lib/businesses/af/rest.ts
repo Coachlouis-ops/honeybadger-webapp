@@ -99,6 +99,11 @@ export const industrialBusinessAf: BusinessPageData = {
   stepsLabel: "Drie stappe",
   testPath: "/business/industrial-catalogue/test",
   interestPath: "/business/industrial-catalogue/interest",
+  hero: {
+    src: "/shop/04-industrial-catalogue-600.webp",
+    alt: "Laers, ratte en ’n ketting op ’n bank, langs ’n foon wat ’n onderdelekatalogus en ’n kwotasie-mandjie wys.",
+    frame: "shop",
+  },
   steps: [
     { label: "Soek die onderdeel", icon: "search" },
     { label: "Kyk voorraad", main: true, icon: "box" },
@@ -166,6 +171,11 @@ export const storefrontBusinessAf: BusinessPageData = {
   stepsLabel: "Drie stappe",
   testPath: "/business/branded-storefront-app/test",
   interestPath: "/business/branded-storefront-app/interest",
+  hero: {
+    src: "/shop/05-branded-storefront-600.webp",
+    alt: "’n Foon wat ’n meubelwinkel wys, met banke, beddens en eetkamermeubels, langs ’n leerbank in ’n kamer.",
+    frame: "shop",
+  },
   steps: [
     { label: "Blaai deur die reeks", icon: "search" },
     { label: "Sien die spesiale aanbiedinge", main: true, icon: "tag" },
@@ -217,6 +227,11 @@ export const townBusinessAf: BusinessPageData = {
   stepsLabel: "Drie stappe",
   testPath: "/business/town-business-directory/test",
   interestPath: "/business/town-business-directory/interest",
+  hero: {
+    src: "/shop/06-town-business-directory-600.webp",
+    alt: "’n Skootrekenaar en ’n foon op ’n koffietafel, wat ’n dorpsgids wys met teëls vir winkels, kos, dienste en meer.",
+    frame: "shop",
+  },
   steps: [
     { label: "Soek wat jy nodig het", icon: "search" },
     { label: "Kies ’n betroubare besigheid", main: true, icon: "lead" },
@@ -273,6 +288,11 @@ export const schoolBusinessAf: BusinessPageData = {
   stepsLabel: "Drie stappe",
   testPath: "/business/school-community-app/test",
   interestPath: "/business/school-community-app/interest",
+  hero: {
+    src: "/shop/07-school-community-app-600.webp",
+    alt: "’n Foon wat ’n skooltoep wys met teëls vir nuus, geleenthede, sport en die gemeenskap, langs ’n stapel boeke.",
+    frame: "shop",
+  },
   steps: [
     { label: "Maak jou skool se toep oop", icon: "search" },
     { label: "Sien nuus en wedstryde", main: true, icon: "lead" },
@@ -329,6 +349,11 @@ export const booksBusinessAf: BusinessPageData = {
   stepsLabel: "Drie stappe",
   testPath: "/business/bookkeeping-system/test",
   interestPath: "/business/bookkeeping-system/interest",
+  hero: {
+    src: "/shop/08-bookkeeping-system-600.webp",
+    alt: "’n Skootrekenaar wat fakture, geld in en geld uit, en verslae wys, langs ’n notaboek en ’n sakrekenaar.",
+    frame: "shop",
+  },
   steps: [
     { label: "Stuur jou fakture", icon: "paid" },
     { label: "Bring jou bankstaat in", main: true, icon: "chart" },
@@ -385,6 +410,11 @@ export const socialBusinessAf: BusinessPageData = {
   stepsLabel: "Drie stappe",
   testPath: "/business/social-posting-and-lead-system/test",
   interestPath: "/business/social-posting-and-lead-system/interest",
+  hero: {
+    src: "/shop/09-social-posting-600.webp",
+    alt: "’n Skootrekenaar wat ’n plasingskalender wys, langs ’n foon met ’n lys vir sosiale bladsye.",
+    frame: "shop",
+  },
   steps: [
     { label: "Plasings gaan vir jou uit", icon: "chat" },
     { label: "Elke navraag kry ’n antwoord", main: true, icon: "lead" },
@@ -435,6 +465,11 @@ export const sportBusinessAf: BusinessPageData = {
   stepsLabel: "Drie stappe",
   testPath: "/business/sport-management-talent-agency/test",
   interestPath: "/business/sport-management-talent-agency/interest",
+  hero: {
+    src: "/shop/14-sport-management-600.webp",
+    alt: "Atlete op ’n sportveld, langs ’n lys van spelerontwikkeling, talent, spanne en soektogte.",
+    frame: "shop",
+  },
   steps: [
     { label: "Bou elke atleet se profiel en punte", icon: "lead" },
     { label: "Talentoekers en afrigters kry hulle deur jou", main: true, icon: "search" },

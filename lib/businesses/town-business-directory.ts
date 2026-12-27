@@ -138,6 +138,11 @@ export const townBusiness: BusinessPageData = {
   stepsLabel: "Three steps",
   testPath: "/business/town-business-directory/test",
   interestPath: "/business/town-business-directory/interest",
+  hero: {
+    src: "/shop/06-town-business-directory-600.webp",
+    alt: "A laptop and a phone on a cafe table, showing a town directory with tiles for shops, food, services and more.",
+    frame: "shop",
+  },
   steps: [
     { label: "Search what you need", icon: "search" },
     { label: "Pick a trusted business", hint: "Reviews, hours and a map", main: true, icon: "lead" },

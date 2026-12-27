@@ -63,7 +63,7 @@ export type BusinessPageData = {
   steps: BizStep[];
   testPath: string;
   interestPath: string;
-  hero?: { src: string; alt: string; frame?: "poster" };
+  hero?: { src: string; alt: string; frame?: "poster" | "shop" };
   /** Small picture beside the heading, such as an app icon. */
   mark?: { src: string; alt: string };
   slides: BizSlide[];

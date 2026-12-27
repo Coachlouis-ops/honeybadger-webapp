@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import {
@@ -422,6 +423,18 @@ export function FurniturePage() {
           "Kopers vergelyk meubelpryse van baie verskaffers op een plek, en stuur dan ’n navraag direk na die verskaffer.",
         )}
       </p>
+      <Image
+        className="biz-hero shop"
+        src="/shop/01-multi-supplier-600.webp"
+        alt={tx(
+          "A laptop on a desk showing a furniture search, with tiles for searching, comparing suppliers, and asking for information.",
+          "’n Skootrekenaar op ’n tafel wat ’n meubelsoektog wys, met teëls om te soek, verskaffers te vergelyk, en inligting te vra.",
+        )}
+        width={600}
+        height={450}
+        sizes="(max-width: 800px) 100vw, 640px"
+        priority
+      />
 
       <div className="biz-strip" aria-label={tx("Three steps", "Drie stappe")}>
         <div className="biz-step">

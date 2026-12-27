@@ -136,6 +136,11 @@ export const schoolBusiness: BusinessPageData = {
   stepsLabel: "Three steps",
   testPath: "/business/school-community-app/test",
   interestPath: "/business/school-community-app/interest",
+  hero: {
+    src: "/shop/07-school-community-app-600.webp",
+    alt: "A phone showing a school app with tiles for news, events, sport and the community, next to a stack of books.",
+    frame: "shop",
+  },
   steps: [
     { label: "Open your school’s app", icon: "box" },
     { label: "See news and fixtures", hint: "Results and events", main: true, icon: "chart" },

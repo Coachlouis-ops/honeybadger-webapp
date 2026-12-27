@@ -108,6 +108,11 @@ export const companyBusiness: BusinessPageData = {
   stepsLabel: "Three steps",
   testPath: "/business/company-management-system/test",
   interestPath: "/business/company-management-system/interest",
+  hero: {
+    src: "/shop/02-company-management-600.webp",
+    alt: "A dark screen for leads, quotes, invoices, stock, visits, sales and cashflow, next to a person in a suit.",
+    frame: "shop",
+  },
   steps: [
     { label: "Lead", icon: "lead" },
     { label: "Sale and stock", hint: "The work in the middle", main: true, icon: "box" },

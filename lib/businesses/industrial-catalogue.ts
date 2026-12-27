@@ -132,6 +132,11 @@ export const industrialBusiness: BusinessPageData = {
   stepsLabel: "Three steps",
   testPath: "/business/industrial-catalogue/test",
   interestPath: "/business/industrial-catalogue/interest",
+  hero: {
+    src: "/shop/04-industrial-catalogue-600.webp",
+    alt: "Bearings, gears and a chain on a bench, next to a phone showing a parts catalogue and a quote cart.",
+    frame: "shop",
+  },
   steps: [
     { label: "Search the part", icon: "search" },
     { label: "Check stock", hint: "See if it is in stock", main: true, icon: "box" },

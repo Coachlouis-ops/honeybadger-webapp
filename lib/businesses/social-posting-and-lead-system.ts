@@ -138,6 +138,11 @@ export const socialBusiness: BusinessPageData = {
   stepsLabel: "Three steps",
   testPath: "/business/social-posting-and-lead-system/test",
   interestPath: "/business/social-posting-and-lead-system/interest",
+  hero: {
+    src: "/shop/09-social-posting-600.webp",
+    alt: "A laptop showing a posting calendar, next to a phone with a checklist for social pages.",
+    frame: "shop",
+  },
   steps: [
     { label: "Posts go out for you", icon: "chat" },
     { label: "Every enquiry gets a reply", hint: "Even after hours", main: true, icon: "lead" },
