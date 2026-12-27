@@ -125,6 +125,11 @@ export const completeBusiness: BusinessPageData = {
   stepsLabel: "Three steps",
   testPath: "/business/complete-business-system/test",
   interestPath: "/business/complete-business-system/interest",
+  hero: {
+    src: "/shop/03-complete-business-system-600.webp",
+    alt: "A laptop showing charts for sales, stock and a map, next to tiles for marketing, sales, finance and stock.",
+    frame: "shop",
+  },
   steps: [
     { label: "Marketing and posts", icon: "chat" },
     { label: "Leads followed up", hint: "So they do not go cold", main: true, icon: "lead" },

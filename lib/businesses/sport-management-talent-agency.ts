@@ -132,6 +132,11 @@ export const sportBusiness: BusinessPageData = {
   stepsLabel: "Three steps",
   testPath: "/business/sport-management-talent-agency/test",
   interestPath: "/business/sport-management-talent-agency/interest",
+  hero: {
+    src: "/shop/14-sport-management-600.webp",
+    alt: "Athletes on a sports field, next to a list of player development, talent, teams and scouting.",
+    frame: "shop",
+  },
   steps: [
     { label: "Build each athlete’s profile and scores", icon: "lead" },
     { label: "Scouts and coaches find them through you", main: true, icon: "search" },

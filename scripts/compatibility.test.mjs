@@ -63,6 +63,13 @@ test("English questions match the approved rewrite and stay separate from Afrika
   }
 });
 
+test("shop card pictures use the existing -600 files", () => {
+  assert.equal(shop.includes('return image.replace(/\\.webp$/, "-600.webp");'), true);
+  assert.equal(shop.includes('image: "/shop/01-multi-supplier.webp"'), true);
+  assert.equal(shop.includes('image: "/shop/00-vector-agents.jpg"'), true);
+  assert.equal(shop.includes('image: "/shop/17-memorial-bloom.jpg"'), true);
+});
+
 test("shop names used on the result exist in both languages", () => {
   assert.equal(shop.includes('name: "Vector agents"'), true);
   assert.equal(shop.includes('tile_badge: "1 owner only"'), true);

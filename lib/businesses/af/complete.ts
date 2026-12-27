@@ -37,6 +37,11 @@ export const completeBusinessAf: BusinessPageData = {
   stepsLabel: "Drie stappe",
   testPath: "/business/complete-business-system/test",
   interestPath: "/business/complete-business-system/interest",
+  hero: {
+    src: "/shop/03-complete-business-system-600.webp",
+    alt: "’n Skootrekenaar met grafieke vir verkope, voorraad en ’n kaart, langs teëls vir bemarking, verkope, finansies en voorraad.",
+    frame: "shop",
+  },
   steps: [
     { label: "Bemarking en plasings", icon: "chat" },
     { label: "Navrae word opgevolg", main: true, icon: "lead" },

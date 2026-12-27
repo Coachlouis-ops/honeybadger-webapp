@@ -12,7 +12,8 @@ import {
   showsShopNote,
   type CompatibilityLocale,
 } from "@/lib/compatibility";
-import { getShopItem, localizedShopItem } from "@/lib/shop-items";
+import { getShopItem, localizedShopItem, shopCardPicture } from "@/lib/shop-items";
+import Image from "next/image";
 
 export function CompatibilityTest({ locale }: { locale: CompatibilityLocale }) {
   const copy = compatibilityCopy[locale];
@@ -83,6 +84,14 @@ export function CompatibilityTest({ locale }: { locale: CompatibilityLocale }) {
                 <li key={entry.slug} className="compat-rank-item">
                   <p className="compat-rank-place">{index + 1}</p>
                   <div className="compat-rank-body">
+                    <Image
+                      className="compat-rank-photo"
+                      src={shopCardPicture(item.image)}
+                      alt={item.image_alt || item.name}
+                      width={600}
+                      height={450}
+                      sizes="(max-width: 800px) 100vw, 640px"
+                    />
                     <div className="compat-rank-top">
                       <h2>{item.name}</h2>
                       <p className="compat-rank-percent">

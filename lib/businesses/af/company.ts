@@ -99,6 +99,11 @@ export const companyBusinessAf: BusinessPageData = {
   stepsLabel: "Drie stappe",
   testPath: "/business/company-management-system/test",
   interestPath: "/business/company-management-system/interest",
+  hero: {
+    src: "/shop/02-company-management-600.webp",
+    alt: "’n Donker skerm vir navrae, kwotasies, fakture, voorraad, besoeke, verkope en kontantvloei, langs ’n persoon in ’n pak.",
+    frame: "shop",
+  },
   steps: [
     { label: "Navraag", icon: "lead" },
     { label: "Verkoop en voorraad", hint: "Die werk in die middel", main: true, icon: "box" },
