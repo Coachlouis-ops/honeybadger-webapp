@@ -23,7 +23,7 @@ const af = {
     seeShop: "Sien die winkel",
     how: "Hoe dit werk",
     whatsapp: "WhatsApp Honey Badger",
-    seeTech: "Sien die tegnologie",
+    seeTech: "Sien die besigheid",
     seeBusiness: "Sien hierdie besigheid",
     applySoon: "Aansoeke maak binnekort oop",
     apply: "Doen aansoek om dit te bestuur",
@@ -47,10 +47,10 @@ const af = {
     h1start: "dadelik",
     h1e: " verdien.",
     standfirst:
-      "Ons bied jou ’n besigheid wat ons reeds gebou het. Jou toekomstige maatskappy lê in die winkelvenster en wag net dat jy begin. Al die tegnologie, sosiale bladsye en tegniese ondersteuning is ingesluit.",
+      "Jy wil jou eie besigheid hê, maar jy kan nie alles bou wat 'n besigheid nodig het om te loop nie. Honey Badger Technologies skep besighede en gee dit in jou hande. Ons bou die besigheid. Jy kies die een wat by jou pas, ons koppel jou daaraan, en dit word jou besigheid. Ons noem dit omgekeerde besigheidseienaarskap!",
     offer: "Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie.",
     description:
-      "Ons bied jou ’n besigheid wat ons reeds gebou het. Jou toekomstige maatskappy lê in die winkelvenster en wag net dat jy begin. Al die tegnologie, sosiale bladsye en tegniese ondersteuning is ingesluit. Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie.",
+      "Jy wil jou eie besigheid hê, maar jy kan nie alles bou wat 'n besigheid nodig het om te loop nie. Honey Badger Technologies skep besighede en gee dit in jou hande. Ons bou die besigheid. Jy kies die een wat by jou pas, ons koppel jou daaraan, en dit word jou besigheid. Ons noem dit omgekeerde besigheidseienaarskap!",
   },
   life: {
     label: "Foto's van die gesinslewe",
@@ -71,7 +71,7 @@ const af = {
   },
   shop: {
     title: "Die winkel",
-    lede: "Die tegnologie wat ons reeds gebou het. Kyk wat elke stelsel doen, en waarvoor dit gebou is.",
+    lede: "Die besighede wat ons reeds gebou het. Kyk wat elke besigheid doen, en waarvoor dit gebou is.",
     all: "Alles",
     business: "Besigheidstelsels",
     shops: "Winkels",
@@ -99,13 +99,13 @@ const af = {
     custom:
       "As jy reeds ’n besigheid het en iets vir jou gebou wil hê, sien <link>Bou enige stelsel, toepassing of idee</link>.",
     s1t: "Kies ’n besigheid",
-    s1b: "Blaai deur die winkel. Kyk wat elke stelsel doen, waarvoor dit gebou is, en waar anders dit gebruik kan word.",
+    s1b: "Blaai deur die winkel. Kyk wat elke besigheid doen, waarvoor dit gebou is, en waar anders dit gebruik kan word.",
     s2t: "Doen aansoek om dit te bestuur",
     s2b: "As daardie item beskikbaar is, vul ’n kort vorm in. Ons praat. As dit pas, word jy die persoon wat dit bestuur.",
     s3t: "Begin en groei",
-    s3b: "Jy bestuur die besigheid. Ons kyk na die stelsel.",
+    s3b: "Jy bestuur die besigheid. Ons kyk saam met jou daarna.",
     s4t: "Dit is ingesluit",
-    s4b: "Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie. Al die tegnologie, sosiale bladsye en tegniese ondersteuning is ingesluit.",
+    s4b: "Geen begin koste, geen kapitaal benodig, geen vaste kontrak fooie. Die webwerf, sosiale bladsye en ondersteuning is ingesluit.",
   },
   custom: {
     title: "Bou enige stelsel, toepassing of idee",
@@ -114,7 +114,7 @@ const af = {
   },
   about: {
     title: "Oor ons",
-    body: "Honey Badger Technologies is ’n sagtewaremaatskappy in Pretoria. Ons bou die toeppe en stelsels waarop Suid-Afrikaanse besighede werklik loop, en ons sit nou ook klaar stelsels op ’n rak vir mense wat hul eie besigheid wil hê, voltyds of as ’n sylyn.",
+    body: "Jy wil jou eie besigheid hê, maar jy kan nie alles bou wat 'n besigheid nodig het om te loop nie. Honey Badger Technologies skep besighede en gee dit in jou hande. Ons bou die besigheid. Jy kies die een wat by jou pas, ons koppel jou daaraan, en dit word jou besigheid. Ons noem dit omgekeerde besigheidseienaarskap!",
   },
   contact: {
     title: "Kontak",

@@ -21,7 +21,7 @@ const en = {
     seeShop: "See the shop",
     how: "How it works",
     whatsapp: "WhatsApp Honey Badger",
-    seeTech: "See the technology",
+    seeTech: "See the business",
     seeBusiness: "See this business",
     applySoon: "Applications opening soon",
     apply: "Apply to run this",
@@ -45,10 +45,10 @@ const en = {
     h1start: "immediately",
     h1e: ".",
     standfirst:
-      "We offer you a business that we already built. Your potential company lies in the shop window, just waiting for you to get started. All the technology, social pages, and technical support are included.",
+      "You want a business of your own, but you can't build everything a business needs to run. Honey Badger Technologies creates businesses and puts them in your hands. We build the business. You choose the one that fits you, we pair you with it, and it becomes your business. We call it reverse business ownership!",
     offer: "No investment, no start-up cost, no monthly fee contracts.",
     description:
-      "We offer you a business that we already built. Your potential company lies in the shop window, just waiting for you to get started. All the technology, social pages, and technical support are included. No investment, no start-up cost, no monthly fee contracts.",
+      "You want a business of your own, but you can't build everything a business needs to run. Honey Badger Technologies creates businesses and puts them in your hands. We build the business. You choose the one that fits you, we pair you with it, and it becomes your business. We call it reverse business ownership!",
   },
   life: {
     label: "Pictures of family life",
@@ -69,7 +69,7 @@ const en = {
   },
   shop: {
     title: "The shop",
-    lede: "The technology we have already built. Look at what each system does, and what it was built for.",
+    lede: "The businesses we have already built. Look at what each business does, and what it was built for.",
     all: "All",
     business: "Business systems",
     shops: "Shops",
@@ -97,13 +97,13 @@ const en = {
     custom:
       "If you already have a business and need something built for you, see <link>Custom builds</link>.",
     s1t: "Pick a business",
-    s1b: "Browse the shop. Look at what each system does, what it was built for, and where else it can be used.",
+    s1b: "Browse the shop. Look at what each business does, what it was built for, and where else it can be used.",
     s2t: "Apply to run it",
     s2b: "If that item is available, fill in a short form. We talk. If it is a fit, you become the person who runs it.",
     s3t: "Start and grow",
-    s3b: "You run the business. We look after the system.",
+    s3b: "You run the business. We look after it with you.",
     s4t: "It is included",
-    s4b: "No investment, no start-up cost, no monthly fee contracts. All the technology, social pages, and technical support are included.",
+    s4b: "No investment, no start-up cost, no monthly fee contracts. The website, social pages, and support are included.",
   },
   custom: {
     title: "Custom builds",
@@ -112,7 +112,7 @@ const en = {
   },
   about: {
     title: "About",
-    body: "Honey Badger Technologies is a Pretoria software company. We build the apps and systems South African businesses actually run on, and we now also put ready systems on a shelf for people who want a business of their own, full-time or as a side hustle.",
+    body: "You want a business of your own, but you can't build everything a business needs to run. Honey Badger Technologies creates businesses and puts them in your hands. We build the business. You choose the one that fits you, we pair you with it, and it becomes your business. We call it reverse business ownership!",
   },
   contact: {
     title: "Contact",
