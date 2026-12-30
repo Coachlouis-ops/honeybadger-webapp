@@ -75,7 +75,7 @@ const jsonLd = {
   legalName: site.legalName,
   url: site.url,
   email: site.email,
-  telephone: "+27828370266",
+  telephone: "+27607725154",
   logo: `${site.url}/icons/icon-512.png`,
   image: `${site.url}${shareImage.url}`,
   address: {
